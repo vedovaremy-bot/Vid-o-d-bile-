@@ -1,0 +1,29 @@
+{
+  "title": "C'est pas profond",
+  "format": "court-boucle",
+  "length_scale": 0.8,
+  "tail": 0.15,
+  "segments": [
+    {"scene": "hook",   "text": "Ton pote te dit : vas-y, saute... c'est *pas profond*."},
+    {"scene": "fish",   "text": "Tu sautes. Un mètre. Deux mètres. Un *poisson* te regarde *bizarrement*."},
+    {"scene": "sub",    "text": "Dix mètres. Un *sous-marin* te double. Le capitaine te fait *coucou*."},
+    {"scene": "dark",   "text": "Cent mètres. Il fait *noir*. Un poisson avec une *lampe* te demande son chemin."},
+    {"scene": "bottom", "text": "Tu touches enfin le fond. Il y a la cité perdue de l'*Atlantide*. Et ton pote... qui fait un *barbecue*."},
+    {"scene": "loop",   "text": "Il te tend une saucisse. Il te montre un *trou* dans le sol. Et il dit :"}
+  ],
+  "sfx": [
+    {"word": "saute", "in": "hook", "type": "jump", "gain": 0.6},
+    {"word": "sautes", "type": "splash", "gain": 0.9},
+    {"word": "mètre", "type": "bubbles", "dur": 2.0, "gain": 0.6},
+    {"word": "bizarrement", "type": "boing", "gain": 0.5},
+    {"word": "sous", "type": "engine", "dur": 2.0, "gain": 0.6},
+    {"word": "coucou", "type": "pop", "gain": 0.6},
+    {"word": "noir", "type": "wind", "dur": 2.0, "gain": 0.4},
+    {"word": "lampe", "type": "ding", "gain": 0.5},
+    {"word": "fond", "type": "land", "gain": 0.8},
+    {"word": "atlantide", "type": "magic", "gain": 0.8},
+    {"word": "barbecue", "type": "crack", "dur": 0.5, "gain": 0.5, "repeat": 3, "gap": 0.15},
+    {"word": "saucisse", "type": "pop", "gain": 0.6},
+    {"word": "trou", "type": "fall_whistle", "dur": 0.8, "gain": 0.5}
+  ]
+}

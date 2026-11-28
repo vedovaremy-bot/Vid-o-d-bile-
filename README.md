@@ -97,3 +97,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 34 — « Quand tu sors ton téléphone pour voir l'heure » (25 s, boucle) — `video34_court_regarder_heure.mp4`
 (Titre d'accroche : taille auto-ajustée pour ne jamais déborder.)
 ## Vidéo 35 — « Quand ta mère dit ton prénom en entier » (26 s, boucle, like réclamé par le chien) — `video35_court_prenom_en_entier.mp4`
+## Vidéo 36 — « Quand ton pote dit vas-y c'est pas profond » (28 s, boucle) — `video36_court_pas_profond.mp4`

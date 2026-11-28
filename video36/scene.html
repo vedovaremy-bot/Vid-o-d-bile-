@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "Quand ton pote dit\n« vas-y, c'est pas profond »";
+const POTE = { shirt: '#00b894', hair: '#2d3436', cap: '#e17055' };
+function water(depth, g) { // depth 0..1
+  const top = `hsl(200, 80%, ${lerp(60, 8, depth)}%)`, bot = `hsl(215, 80%, ${lerp(40, 3, depth)}%)`;
+  const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, top); gr.addColorStop(1, bot); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800);
+  for (let i = 0; i < 14; i++) { const h1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1; const y = ((-g * 260 + h1 * 2000) % 2000 + 2000) % 2000 - 40; ell(h1 * W, y, 8 + (i % 3) * 6, 8 + (i % 3) * 6, 'rgba(255,255,255,.35)', 0); }
+}
+function depthMeter(txtD, col = '#fff') { rr(800, 400, 230, 110, 20, 'rgba(0,0,0,.5)', 0); txt('↓ ' + txtD, 915, 456, 64, col, 'Anton'); }
+function diver(x, y, s, g, o = {}) { ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI + Math.sin(g * 3) * .15); human(0, 0, s, g, { expr: o.expr || 'shock', armL: -2.8, armR: 2.8 }); ctx.restore(); }
+function fish(x, y, s, g, col = '#ff9f43', flip) { ctx.save(); ctx.translate(x, y); ctx.scale(s * (flip ? -1 : 1), s); ell(0, 0, 90, 55, col, 5); poly([[80, 0], [150, -50], [150, 50]], col, 5); ell(-40, -12, 16, 18, '#fff', 3); ell(-44, -10, 7, 8, '#111', 0); line(-70, 20, -50, 26, OUT, 4); ctx.restore(); }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    sky('#74b9ff', '#dff9fb'); clouds(g);
+    ctx.fillStyle = '#0abde3'; ctx.fillRect(-400, 1400, W + 800, 900);
+    for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(i * 150 - ((g * 60) % 150), 1405, 46, Math.PI, 0); ctx.fillStyle = '#48dbfb'; ctx.fill(); }
+    rr(-100, 1300, 700, 110, 10, '#a0522d'); // ponton
+    human(220, 1310, .8, g, { expr: 'shock' });
+    human(470, 1310, .8, g, { ...POTE, expr: 'neutral', armR: 1.4 + Math.sin(g * 6) * .2 });
+    bubble(560, 560, 520, 140, 'C\'EST PAS PROFOND', 56, -80, -1, lt);
+  },
+  fish(lt, d, g) {
+    water(.1, g);
+    diver(540, 120 + Math.min(lt, 1.2) * 200, .8, g);
+    depthMeter(lt > lw(/deux/i, 'fish') ? '2 m' : '1 m');
+    if (lt > lw(/poisson/i, 'fish') - .3) { fish(800, 1550, 1.4, g, '#ff9f43', false); ctx.save(); ctx.translate(690, 1520); line(-20, -40, 10, -30, OUT, 6); ctx.restore(); }
+    popText('???', 820, 1350, 110, '#fff', lw(/bizarrement/i, 'fish'), lt, .1);
+  },
+  sub(lt, d, g) {
+    water(.3, g);
+    diver(300, 430, .7, g);
+    depthMeter('10 m');
+    const sm = lw(/sous/i, 'sub'); const k = clamp((lt - sm + .4) / 3);
+    ctx.save(); ctx.translate(lerp(1400, -500, k), 1600);
+    ell(0, 0, 330, 130, '#f9ca24', 7); rr(-80, -210, 160, 100, 20, '#f9ca24', 7); line(40, -210, 40, -300, OUT, 10); line(40, -300, 100, -300, OUT, 10);
+    for (let i = 0; i < 3; i++) ell(-150 + i * 120, 0, 38, 38, '#74b9ff', 6);
+    ctx.save(); ctx.beginPath(); ctx.arc(-150, 0, 36, 0, 7); ctx.clip(); human(-150, 230, .25, g, { cap: '#fff', mustache: true, expr: 'neutral', armR: Math.sin(g * 10) > 0 ? 2.4 : 2.8 }); ctx.restore();
+    ctx.restore();
+    popText('COUCOU 👋', 540, 1080, 130, '#fff', lw(/coucou/i, 'sub'), lt, -.04);
+  },
+  dark(lt, d, g) {
+    water(.85, g);
+    diver(540, 380, .75, g);
+    depthMeter('100 m', '#ff7675');
+    if (lt > lw(/lampe/i, 'dark') - .3) {
+      ctx.save(); ctx.globalAlpha = .35; const gr = ctx.createRadialGradient(560, 1350, 10, 560, 1350, 400); gr.addColorStop(0, '#fff6c8'); gr.addColorStop(1, 'rgba(255,246,200,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 900, W, 900); ctx.restore();
+      ctx.save(); ctx.translate(700, 1600); ell(0, 0, 160, 120, '#2d3436', 5); poly([[-150, 30], [-60, 90], [-150, 90]], '#2d3436', 5); for (let i = 0; i < 6; i++) poly([[-130 + i * 30, 30], [-115 + i * 30, 60], [-100 + i * 30, 30]], '#fff', 2); ell(-40, -40, 24, 26, '#fff', 4); ell(-44, -38, 10, 12, '#111', 0);
+      ctx.beginPath(); ctx.moveTo(-20, -110); ctx.quadraticCurveTo(-100, -300, -140, -250); shape(null, 6); ell(-140, -250, 24, 24, '#fff6c8', 4); ctx.restore();
+      bubble(540, 1060, 460, 120, 'C\'EST PAR OÙ ?', 56, 120, lw(/demande/i, 'dark'), lt);
+    }
+  },
+  bottom(lt, d, g) {
+    water(.6, g);
+    const at = lw(/atlantide/i, 'bottom'), bb = lw(/barbecue/i, 'bottom');
+    // Atlantide
+    ctx.fillStyle = '#c8a165'; ctx.fillRect(-400, 1600, W + 800, 500);
+    if (lt > at - .3) { ctx.save(); ctx.globalAlpha = .9; for (let i = 0; i < 5; i++) { rr(60 + i * 200, 900 - (i % 2) * 120, 90, 700 + (i % 2) * 120, 8, '#dfe6e9', 5); rr(40 + i * 200, 880 - (i % 2) * 120, 130, 40, 6, '#dfe6e9', 5); } poly([[200, 900], [540, 600], [880, 900]], '#f9ca24', 6); ctx.restore(); for (let i = 0; i < 6; i++) txt('✦', 150 + i * 160, 700 + Math.sin(g * 3 + i) * 30, 50, '#f9ca24', 'serif'); }
+    human(200, 2000, .7, g, { expr: 'shock' });
+    if (lt > bb - .4) { human(700, 2000, .75, g, { ...POTE, expr: 'neutral', armR: 1.4 }); rr(820, 1720, 200, 30, 8, '#2d3436'); line(840, 1750, 820, 1900, OUT, 8); line(1000, 1750, 1020, 1900, OUT, 8); for (let i = 0; i < 3; i++) rr(850 + i * 50, 1700, 40, 18, 9, '#c0392b', 3); ctx.save(); ctx.globalAlpha = .5; for (let i = 0; i < 3; i++) ell(880 + i * 40, 1600 - ((g * 80 + i * 40) % 160), 30, 20, '#b2bec3', 0); ctx.restore(); }
+    depthMeter('∞', '#f9ca24');
+    popText('L\'ATLANTIDE', 540, 1060, 150, '#f9ca24', at, lt, -.04, bb - .1);
+    popText('UN BARBECUE ?!', 540, 1060, 140, '#ff9f43', bb, lt, .04);
+  },
+  loop(lt, d, g) {
+    water(.6, g);
+    ctx.fillStyle = '#c8a165'; ctx.fillRect(-400, 1600, W + 800, 500);
+    const tr = lw(/trou/i, 'loop');
+    if (lt > tr - .3) { ell(540, 1750, 220, 60, '#111', 0); }
+    human(250, 2000, .75, g, { expr: 'shock' });
+    human(800, 2000, .75, g, { ...POTE, expr: 'neutral', armR: lt > tr ? .8 : 1.4, flip: true });
+    if (lt < tr) { ctx.save(); ctx.translate(560, 1500); ctx.rotate(-.4); rr(-70, -16, 140, 32, 16, '#c0392b', 4); ctx.restore(); }
+    bubble(760, 1060, 480, 120, 'C\'EST PAS PROFOND', 52, 40, lw(/dit/i, 'loop'), lt);
+  },
+};
+</script></body></html>
