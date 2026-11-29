@@ -1,0 +1,33 @@
+{
+  "title": "Le régime commence lundi",
+  "format": "court-boucle",
+  "length_scale": 0.8,
+  "tail": 0.15,
+  "segments": [
+    {"scene": "hook",   "text": "Ce lundi, tu commences le *régime*. Juste de la *salade*."},
+    {"scene": "wink",   "text": "Dix heures deux. Un *croissant* te regarde. Il brille. Il te fait un *clin d'œil*."},
+    {"scene": "sub",    "text": "Il te chuchote : abonne-toi... et je te laisse *tranquille*. Il *ment*."},
+    {"scene": "gang",   "text": "Il appelle ses cousins. Le pain au chocolat. Le *donut*. Et une *pizza* entière."},
+    {"scene": "eat",    "text": "Tu résistes trois secondes. Puis tu *manges tout*. Même la salade... avec de la *pâte à tartiner*."},
+    {"scene": "loop",   "text": "Tu regardes ton ventre. Tu soupires. Et tu dis : bon... je recommence *lundi*. Et ce lundi..."}
+  ],
+  "sfx": [
+    {"word": "régime", "type": "ding", "gain": 0.5},
+    {"word": "salade", "in": "hook", "type": "crunch", "gain": 0.5},
+    {"word": "heures", "type": "tick", "dur": 1.0, "gain": 0.5},
+    {"word": "brille", "type": "magic", "gain": 0.7},
+    {"word": "œil", "type": "ding", "gain": 0.6},
+    {"word": "chuchote", "type": "wind", "dur": 0.8, "gain": 0.3},
+    {"word": "abonne", "type": "pop", "gain": 0.6},
+    {"word": "ment", "type": "sad_trombone", "gain": 0.5},
+    {"word": "appelle", "type": "phone_ring", "dur": 1.0, "gain": 0.5},
+    {"word": "chocolat", "type": "pop", "gain": 0.6},
+    {"word": "donut", "type": "pop", "gain": 0.6},
+    {"word": "pizza", "type": "land", "gain": 0.6},
+    {"word": "secondes", "type": "tick", "dur": 1.0, "gain": 0.5},
+    {"word": "manges", "type": "crunch", "gain": 0.9, "repeat": 3, "gap": 0.25},
+    {"word": "tartiner", "type": "gulp", "gain": 0.8},
+    {"word": "soupires", "type": "wind", "dur": 0.8, "gain": 0.4},
+    {"word": "lundi", "in": "loop", "type": "ding", "gain": 0.6}
+  ]
+}

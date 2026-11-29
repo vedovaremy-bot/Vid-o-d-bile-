@@ -98,3 +98,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 (Titre d'accroche : taille auto-ajustée pour ne jamais déborder.)
 ## Vidéo 35 — « Quand ta mère dit ton prénom en entier » (26 s, boucle, like réclamé par le chien) — `video35_court_prenom_en_entier.mp4`
 ## Vidéo 36 — « Quand ton pote dit vas-y c'est pas profond » (28 s, boucle) — `video36_court_pas_profond.mp4`
+## Vidéo 37 — « Quand tu commences le régime lundi » (32 s, boucle, abonne-toi par le croissant) — `video37_court_regime_lundi.mp4`
