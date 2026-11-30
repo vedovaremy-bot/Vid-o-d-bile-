@@ -1,0 +1,31 @@
+{
+  "title": "Zombies - épisode 2 (la maison)",
+  "format": "court-choix",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 1.2,
+  "segments": [
+    {"scene": "hook",    "text": "Suite à vos commentaires... on va dans la *maison*."},
+    {"scene": "enter",   "text": "Tu entres. La porte *grince*. Les bruits bizarres viennent de la *cuisine*."},
+    {"scene": "granny",  "text": "Tu ouvres doucement... C'est une *mamie zombie*. Et elle fait des *crêpes*."},
+    {"scene": "talk",    "text": "Elle te regarde et dit : t'as faim, mon petit ? Tu dis non. Elle dit : t'es tout *maigre*. Elle t'en sert *douze*."},
+    {"scene": "door",    "text": "Dehors, les zombies tapent à la porte. Ils ont senti l'odeur. Ils veulent des *crêpes*, eux aussi."},
+    {"scene": "choice",  "text": "Tu as deux options. Tu t'échappes par la *cave*... ou tu restes manger les *crêpes* avec mamie. C'est *ton commentaire* qui décide."}
+  ],
+  "sfx": [
+    {"word": "maison", "in": "hook", "type": "ding", "gain": 0.6},
+    {"word": "grince", "type": "creak", "gain": 0.9},
+    {"word": "cuisine", "type": "thud", "gain": 0.5, "repeat": 2, "gap": 0.3},
+    {"word": "ouvres", "type": "creak", "gain": 0.6},
+    {"word": "zombie", "in": "granny", "type": "drumroll", "dur": 0.6, "gain": 0.5},
+    {"word": "crêpes", "in": "granny", "type": "bubbles", "dur": 1.2, "gain": 0.4},
+    {"word": "maigre", "type": "sad_trombone", "gain": 0.4},
+    {"word": "douze", "type": "pop", "gain": 0.6, "repeat": 6, "gap": 0.08},
+    {"word": "tapent", "type": "knock", "gain": 0.9, "repeat": 4, "gap": 0.2},
+    {"word": "odeur", "type": "magic", "gain": 0.5},
+    {"word": "crêpes", "in": "door", "type": "crowd", "dur": 2.0, "gain": 0.5},
+    {"word": "cave", "type": "creak", "gain": 0.6},
+    {"word": "crêpes", "in": "choice", "type": "ding", "gain": 0.5},
+    {"word": "commentaire", "type": "drumroll", "dur": 1.5, "gain": 0.6}
+  ]
+}

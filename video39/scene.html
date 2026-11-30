@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "Zombies – épisode 2\nVous avez choisi : 🏠";
+const PYJ = { shirt: '#74b9ff', pants: '#74b9ff' };
+const GRANNY = { skin: '#9bd770', hair: '#dfe6e9', bun: true, glasses: true, shirt: '#a29bfe', skirt: '#6c5ce7' };
+function zombie(x, y, s, g, o = {}) { const sway = Math.sin(g * 3 + x) * .08; ctx.save(); ctx.translate(x, y); ctx.rotate(sway); ctx.translate(-x, -y); human(x, y, s, g, { skin: '#9bd770', shirt: o.shirt || '#7f8c8d', pants: '#4b6584', hair: '#2d3436', expr: 'shock', armL: -1.5, armR: 1.5, flip: o.flip }); ctx.restore(); }
+function badge() { ctx.save(); ctx.translate(880, 500); ctx.rotate(.08); rr(-170, -50, 340, 100, 20, '#ff3838', 6); txt('ÉPISODE 2', 0, 6, 60, '#fff', 'Anton'); ctx.restore(); }
+function houseExt(g) { sky('#2c3e50', '#636e72'); ctx.fillStyle = '#2d3436'; ctx.fillRect(-400, 1500, W + 800, 900); rr(190, 700, 700, 800, 6, '#6d4c41'); poly([[140, 710], [540, 420], [940, 710]], '#4b2c20'); rr(470, 1150, 140, 350, 8, '#3d2b1f'); for (const x of [260, 680]) rr(x, 850, 140, 140, 6, '#f9ca24', 5); }
+function kitchenIn() { ctx.fillStyle = '#5d4037'; ctx.fillRect(-400, -400, W + 800, H + 800); ctx.globalAlpha = .2; for (let x = -400; x < W + 400; x += 90) line(x, 0, x, 1500, '#3e2723', 4); ctx.globalAlpha = 1; ctx.save(); ctx.globalAlpha = .3; ell(540, 600, 400, 300, '#f9ca24', 0); ctx.restore(); line(540, 0, 540, 330, '#2d3436', 6); ell(540, 360, 50, 34, '#f9ca24', 4); ctx.fillStyle = '#3e2723'; ctx.fillRect(-400, 1500, W + 800, 900); rr(560, 1450, 460, 60, 10, '#8d6e63'); }
+function crepeStack(x, y, n, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ell(0, 0, 150, 34, '#fff', 5); for (let i = 0; i < n; i++) ell(0, -8 - i * 14, 130, 26, '#f6b93b', 3); ctx.restore(); }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    houseExt(g);
+    human(300, 2300, 1.0, g, { ...PYJ, expr: 'shock' });
+    for (let i = 0; i < 3; i++) zombie(850 + i * 120, 2100, .5, g + i, { flip: true });
+    ctx.save(); ctx.translate(540, 1080); ctx.rotate(-.08); const k = easeOutBack(lt / .5); ctx.scale(k, k); rr(-290, -70, 580, 140, 14, null, 10); ctx.strokeStyle = '#2ed573'; txt('✔ VOUS AVEZ CHOISI', 0, 4, 66, '#2ed573', 'Anton', 'center', 10); ctx.restore();
+    badge();
+  },
+  enter(lt, d, g) {
+    ctx.fillStyle = '#1e1e2e'; ctx.fillRect(-400, -400, W + 800, H + 800);
+    const gr = lw(/grince/i, 'enter');
+    // porte qui s'ouvre (vue de l'intérieur sombre)
+    rr(320, 500, 440, 1000, 10, '#2d3436'); ctx.save(); const op = clamp((lt - gr + .3) / 1.2); ctx.translate(320, 500); ctx.scale(1 - op * .8, 1); rr(0, 0, 440, 1000, 10, '#3d2b1f', 6); ctx.restore();
+    if (op > .1) { ctx.save(); ctx.globalAlpha = .3; poly([[340, 520], [740, 520], [1000, 1900], [100, 1900]], '#74b9ff', 0); ctx.restore(); human(540, 2350, 1.0, g, { ...PYJ, expr: 'shock' }); }
+    // lumière de la cuisine au fond
+    ctx.save(); ctx.globalAlpha = .4 + Math.sin(g * 6) * .2; ell(880, 1000, 120, 200, '#f9ca24', 0); ctx.restore();
+    popText('CRIIIIC', 540, 400, 150, '#fff', gr, lt, -.05, lw(/cuisine/i, 'enter') - .1);
+    popText('LA CUISINE…', 540, 400, 140, '#f9ca24', lw(/cuisine/i, 'enter'), lt, .04);
+  },
+  granny(lt, d, g) {
+    kitchenIn();
+    const mz = lw(/mamie/i, 'granny'), cr = lw(/crêpes/i, 'granny');
+    human(760, 2350, 1.05, g, { ...GRANNY, expr: 'neutral', armR: 1.5 + Math.sin(g * 4) * .2, flip: true });
+    // poêle
+    ctx.save(); ctx.translate(560, 1380); ell(0, 0, 130, 30, '#2d3436', 5); ell(0, -6, 100, 18, '#f6b93b', 0); rr(-260, -12, 140, 24, 10, '#2d3436'); ctx.restore();
+    if (lt > cr) { const k = (lt - cr) % 1.2 / 1.2; ctx.save(); ctx.translate(560, 1370 - Math.sin(k * Math.PI) * 300); ctx.rotate(k * 6.28); ell(0, 0, 100, 18, '#f6b93b', 3); ctx.restore(); }
+    human(220, 2350, .95, g, { ...PYJ, expr: 'shock' });
+    popText('MAMIE ZOMBIE', 540, 600, 140, '#9bd770', mz, lt, -.04, cr - .1);
+    popText('🥞 DES CRÊPES', 540, 600, 140, '#f6b93b', cr, lt, .04);
+  },
+  talk(lt, d, g) {
+    kitchenIn();
+    const dz = lw(/douze/i, 'talk');
+    human(760, 2350, 1.05, g, { ...GRANNY, expr: 'neutral', armR: 1.4, flip: true });
+    human(250, 2350, .95, g, { ...PYJ, expr: lt > dz ? 'shock' : 'neutral' });
+    crepeStack(500, 1480, lt > dz ? Math.min(12, Math.floor((lt - dz) * 10) + 1) : 1, 1.0);
+    bubble(760, 600, 480, 140, 'T\'AS FAIM, MON PETIT ?', 46, 60, lw(/faim/i, 'talk') - .2, lt, lw(/non/i, 'talk'));
+    bubble(760, 600, 420, 140, 'T\'ES TOUT MAIGRE !', 50, 60, lw(/maigre/i, 'talk') - .3, lt, dz - .2);
+    popText('x12', 500, 900, 200, '#f6b93b', dz, lt, -.06);
+  },
+  door(lt, d, g) {
+    ctx.fillStyle = '#3e2723'; ctx.fillRect(-400, -400, W + 800, H + 800); ctx.fillStyle = '#2d1f1a'; ctx.fillRect(-400, 1500, W + 800, 900);
+    const ta = lw(/tapent/i, 'door'); const sh = lt > ta ? Math.sin(g * 45) * 10 : 0;
+    ctx.save(); ctx.translate(sh, 0); rr(300, 420, 480, 1080, 10, '#6d4c41', 8); rr(360, 500, 140, 200, 6, '#2c3e50', 5); rr(580, 500, 140, 200, 6, '#2c3e50', 5);
+    // mains de zombies aux fenêtres
+    if (lt > ta) for (const x of [430, 650]) { for (let f = -2; f <= 2; f++) rr(x + f * 18 - 7, 560 + Math.sin(g * 8 + f) * 10, 14, 70, 7, '#9bd770', 3); }
+    ctx.restore();
+    popText('TOC TOC TOC', 540, 300, 150, '#fff', ta, lt, -.05, lw(/odeur/i, 'door') - .1);
+    popText('ILS VEULENT DES CRÊPES', 540, 300, 100, '#f6b93b', lw(/veulent/i, 'door'), lt, .03);
+    human(540, 2350, .95, g, { ...PYJ, expr: 'shock', armL: -2.6, armR: 2.6 });
+  },
+  choice(lt, d, g) {
+    kitchenIn();
+    const k1 = easeOutBack(lt / .4);
+    ctx.save(); ctx.translate(280, 640); ctx.scale(k1, k1); rr(-230, -260, 460, 520, 30, '#fff', 8); ell(0, -70, 140, 110, '#2d3436', 0); rr(-60, -180, 120, 30, 8, '#8d6e63', 0); txt('LA CAVE', 0, 160, 76, '#2d3436', 'Anton'); ctx.restore();
+    ctx.save(); ctx.translate(800, 640); ctx.scale(k1, k1); rr(-230, -260, 460, 520, 30, '#fff', 8); crepeStack(0, -20, 6, .9); txt('LES CRÊPES', 0, 160, 70, '#2d3436', 'Anton'); ctx.restore();
+    txt('OU', 540, 640, 100, '#ffd32a', 'Anton', 'center', 14);
+    const cm = lw(/commentaire/i, 'choice');
+    const s0 = lw(/options/i, 'choice'); const left = Math.max(1, Math.ceil(3 * (1 - (lt - s0) / Math.max(1, d - s0 - .3))));
+    if (lt > s0) { ell(540, 1010, 90, 90, '#ff3838', 8); txt(String(left), 540, 1016, 120, '#fff', 'Anton'); }
+    human(780, 2350, 1.0, g, { ...GRANNY, expr: 'neutral', flip: true, armR: 1.4 });
+    human(260, 2350, .95, g, { ...PYJ, expr: 'shock' });
+    if (lt > cm - .3) { const p = easeOutBack((lt - cm + .3) / .35), beat = 1 + Math.max(0, Math.sin(g * 8)) * .06; ctx.save(); ctx.translate(540, 1480); ctx.scale(p * beat, p * beat); rr(-470, -100, 940, 200, 40, '#ffd32a', 8); txt('💬 TON COMMENTAIRE DÉCIDE', 0, -20, 56, '#2d3436', 'Anton'); txt('👇 LA CAVE ou LES CRÊPES ?', 0, 50, 50, '#2d3436', 'Anton'); ctx.restore(); }
+  },
+};
+</script></body></html>
