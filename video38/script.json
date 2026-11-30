@@ -1,0 +1,126 @@
+{
+ "title": "Zombies - épisode 1 (tu décides)",
+ "format": "court-choix",
+ "tail": 1.2,
+ "segments": [
+  {
+   "scene": "hook",
+   "text": "Les *zombies* sont arrivés dans ta ville. Et toi... t'es en *pyjama*."
+  },
+  {
+   "scene": "neigh",
+   "text": "Ton voisin s'est fait mordre. Maintenant, il marche bizarrement. Bon... il marchait déjà bizarrement *avant*."
+  },
+  {
+   "scene": "horde",
+   "text": "Les zombies sont lents. Mais *très* motivés. Il y en a même un en *trottinette*."
+  },
+  {
+   "scene": "run",
+   "text": "Tu cours. Et tu as deux endroits pour te cacher."
+  },
+  {
+   "scene": "house",
+   "text": "La *maison* abandonnée. Il y a de la lumière... et des bruits *bizarres*."
+  },
+  {
+   "scene": "tower",
+   "text": "Ou l'*immeuble*. Vingt étages. Mais l'ascenseur est *en panne*."
+  },
+  {
+   "scene": "choice",
+   "text": "Les zombies arrivent. Tu as trois secondes. Maison... ou immeuble ? C'est *ton commentaire* qui décide."
+  }
+ ],
+ "sfx": [
+  {
+   "word": "zombies",
+   "in": "hook",
+   "type": "crowd",
+   "dur": 2.5,
+   "gain": 0.5
+  },
+  {
+   "word": "pyjama",
+   "type": "sad_trombone",
+   "gain": 0.5
+  },
+  {
+   "word": "mordre",
+   "type": "crunch",
+   "gain": 0.8
+  },
+  {
+   "word": "bizarrement",
+   "n": 0,
+   "type": "footsteps",
+   "dur": 1.5,
+   "gain": 0.5
+  },
+  {
+   "word": "avant",
+   "type": "boing",
+   "gain": 0.5
+  },
+  {
+   "word": "lents",
+   "type": "footsteps",
+   "dur": 2.5,
+   "gain": 0.6
+  },
+  {
+   "word": "trottinette",
+   "type": "honk",
+   "gain": 0.5
+  },
+  {
+   "word": "cours",
+   "type": "run",
+   "dur": 2.0,
+   "gain": 0.7
+  },
+  {
+   "word": "maison",
+   "in": "house",
+   "type": "creak",
+   "gain": 0.7
+  },
+  {
+   "word": "bizarres",
+   "type": "thud",
+   "gain": 0.6,
+   "repeat": 2,
+   "gap": 0.3
+  },
+  {
+   "word": "étages",
+   "type": "ding",
+   "gain": 0.5
+  },
+  {
+   "word": "panne",
+   "type": "sad_trombone",
+   "gain": 0.5
+  },
+  {
+   "word": "arrivent",
+   "type": "crowd",
+   "dur": 3.5,
+   "gain": 0.6
+  },
+  {
+   "word": "secondes",
+   "type": "tick",
+   "dur": 3.0,
+   "gain": 0.7
+  },
+  {
+   "word": "commentaire",
+   "type": "drumroll",
+   "dur": 1.5,
+   "gain": 0.6
+  }
+ ],
+ "engine": "elevenlabs",
+ "el_voice": "3Tp5mYhT9wrfnry9pzvV"
+}

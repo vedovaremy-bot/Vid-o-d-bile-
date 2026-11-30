@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "Les zombies arrivent…\nTU décides de la suite";
+const PYJ = { shirt: '#74b9ff', pants: '#74b9ff' };
+function zombie(x, y, s, g, o = {}) {
+  const sway = Math.sin(g * 3 + x) * .08;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(sway); ctx.translate(-x, -y);
+  human(x, y, s, g, { skin: '#9bd770', shirt: o.shirt || '#7f8c8d', pants: '#4b6584', hair: '#2d3436', expr: 'shock', armL: -1.5, armR: 1.5, flip: o.flip, mustache: o.mustache });
+  ctx.restore();
+}
+function badge() { ctx.save(); ctx.translate(880, 470); ctx.rotate(.08); rr(-170, -50, 340, 100, 20, '#ff3838', 6); txt('ÉPISODE 1', 0, 6, 60, '#fff', 'Anton'); ctx.restore(); }
+function city(g, night = true) {
+  sky(night ? '#2c3e50' : '#636e72', night ? '#c0392b' : '#b2bec3');
+  for (let i = 0; i < 6; i++) { const h = 500 + (i * 137) % 500; rr(i * 190 - 40, 1500 - h, 180, h, 4, '#34495e'); for (let r = 0; r < h / 110 - 1; r++) for (let c = 0; c < 2; c++) rr(i * 190 - 10 + c * 80, 1560 - h + r * 110, 40, 50, 4, (r + c + i) % 3 ? '#2c3e50' : '#f9ca24', 0); }
+  ctx.fillStyle = '#4b4b52'; ctx.fillRect(-400, 1500, W + 800, 900);
+}
+function horde(g, n, x0, speed = 30) { for (let i = 0; i < n; i++) { const x = x0 + (i % 5) * 170 + Math.floor(i / 5) * 60 + g * speed % 0, y = 2150 + Math.floor(i / 5) * 60; zombie(x - g * speed * 0, y, .55 + (i % 3) * .05, g + i, { shirt: ['#7f8c8d', '#8e6e53', '#6c5ce7', '#e17055'][i % 4] }); } }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    city(g);
+    for (let i = 0; i < 4; i++) zombie(600 + i * 150, 2050 + (i % 2) * 40, .55, g + i);
+    human(250, 2300, 1.0, g, { ...PYJ, expr: lt > lw(/pyjama/i, 'hook') ? 'shock' : 'neutral' });
+    badge();
+  },
+  neigh(lt, d, g) {
+    city(g);
+    const mo = lw(/mordre/i, 'neigh'), av = lw(/avant/i, 'neigh');
+    if (lt < av - .3) { zombie(640, 2250, .95, g, { mustache: true }); popText('CROC', 640, 1050, 140, '#ff3838', mo, lt, -.06, lw(/maintenant/i, 'neigh')); }
+    else { // flash-back : avant, il marchait déjà bizarrement
+      ctx.save(); ctx.globalAlpha = .9; human(640, 2250, .95, g, { mustache: true, expr: 'neutral', pose: 'run', shirt: '#fdcb6e' }); ctx.restore();
+      ctx.save(); ctx.globalAlpha = .25; ctx.fillStyle = '#fdcb6e'; ctx.fillRect(0, 0, W, H); ctx.restore();
+      popText('AVANT', 640, 1050, 160, '#fff', av - .3, lt, -.05);
+    }
+    human(220, 2300, .95, g, { ...PYJ, expr: 'shock' });
+  },
+  horde(lt, d, g) {
+    city(g);
+    const pos = lt * 130;
+    for (let i = 0; i < 8; i++) zombie(1150 - pos + (i % 4) * 160 - Math.floor(i / 4) * 80, 2120 + Math.floor(i / 4) * 80, .55, g + i, { flip: true, shirt: ['#7f8c8d', '#8e6e53', '#6c5ce7', '#e17055'][i % 4] });
+    const tr = lw(/trottinette/i, 'horde');
+    if (lt > tr - .3) { const k = clamp((lt - tr + .3) / 2); const x = lerp(1200, 600, k); line(x - 90, 2000, x + 90, 2000, OUT, 12); line(x - 80, 2000, x - 100, 1600, OUT, 10); ell(x - 90, 2025, 24, 24, '#222'); ell(x + 90, 2025, 24, 24, '#222'); zombie(x, 1990, .6, g, { shirt: '#00b894' }); }
+    popText('TRÈS MOTIVÉS', 540, 1050, 140, '#9bd770', lw(/motivés/i, 'horde'), lt, -.04, tr - .1);
+    popText('🛴 EN TROTTINETTE', 540, 1050, 120, '#fff', tr, lt, .04);
+  },
+  run(lt, d, g) {
+    city(g);
+    human(540, 2300, 1.0, g, { ...PYJ, pose: 'run', expr: 'shock' });
+    for (let i = 0; i < 5; i++) zombie(1100 + i * 140 - lt * 60, 2150, .55, g + i, { flip: true });
+    popText('2 CHOIX', 540, 1050, 180, '#ffd32a', lw(/deux/i, 'run'), lt, -.05);
+  },
+  house(lt, d, g) {
+    sky('#2c3e50', '#636e72'); ctx.fillStyle = '#2d3436'; ctx.fillRect(-400, 1500, W + 800, 900);
+    rr(190, 700, 700, 800, 6, '#6d4c41'); poly([[140, 710], [540, 420], [940, 710]], '#4b2c20');
+    rr(470, 1150, 140, 350, 8, '#3d2b1f'); for (const x of [260, 680]) { rr(x, 850, 140, 140, 6, Math.sin(g * 5 + x) > -.3 ? '#f9ca24' : '#2d3436', 5); line(x, 920, x + 140, 920, OUT, 5); }
+    line(260, 760, 860, 1450, 'rgba(0,0,0,.25)', 6);
+    if (lt > lw(/bizarres/i, 'house')) { popText('BOUM', 300, 1060, 110, '#fff', lw(/bizarres/i, 'house'), lt, -.1); popText('CLONK', 780, 1100, 100, '#fff', lw(/bizarres/i, 'house') + .3, lt, .1); }
+    rr(330, 300, 420, 130, 20, '#fff', 6); txt('🏠 LA MAISON', 540, 368, 80, '#2d3436', 'Anton');
+  },
+  tower(lt, d, g) {
+    sky('#2c3e50', '#636e72'); ctx.fillStyle = '#2d3436'; ctx.fillRect(-400, 1500, W + 800, 900);
+    rr(300, 300, 480, 1200, 6, '#7f8c8d'); for (let r = 0; r < 10; r++) for (let c = 0; c < 3; c++) rr(340 + c * 150, 340 + r * 110, 100, 70, 4, (r * 3 + c) % 4 ? '#2c3e50' : '#f9ca24', 0);
+    if (lt > lw(/panne/i, 'tower') - .2) { ctx.save(); ctx.translate(540, 1350); rr(-150, -110, 300, 220, 10, '#b2bec3', 6); line(0, -110, 0, 110, OUT, 6); rr(-120, -170, 240, 50, 8, '#111', 0); txt('EN PANNE', 0, -144, 36, '#ff3838', 'Anton'); ctx.restore(); }
+    rr(330, 160, 420, 130, 20, '#fff', 6); txt('🏢 L\'IMMEUBLE', 540, 228, 76, '#2d3436', 'Anton');
+    popText('20 ÉTAGES', 540, 1060, 150, '#fff', lw(/étages/i, 'tower'), lt, -.05);
+  },
+  choice(lt, d, g) {
+    city(g);
+    // les deux choix
+    const k1 = easeOutBack(lt / .4);
+    ctx.save(); ctx.translate(280, 620); ctx.scale(k1, k1); rr(-230, -260, 460, 520, 30, '#fff', 8); txt('🏠', 0, -70, 200, '#000', 'serif'); txt('LA MAISON', 0, 160, 70, '#2d3436', 'Anton'); ctx.restore();
+    ctx.save(); ctx.translate(800, 620); ctx.scale(k1, k1); rr(-230, -260, 460, 520, 30, '#fff', 8); txt('🏢', 0, -70, 200, '#000', 'serif'); txt('L\'IMMEUBLE', 0, 160, 66, '#2d3436', 'Anton'); ctx.restore();
+    txt('OU', 540, 620, 100, '#ffd32a', 'Anton', 'center', 14);
+    // compte à rebours
+    const s3 = lw(/trois/i, 'choice'); const left = Math.max(1, Math.ceil(3 * (1 - (lt - s3) / Math.max(1, d - s3 - .3))));
+    if (lt > s3) { ell(540, 1000, 90, 90, '#ff3838', 8); txt(String(left), 540, 1006, 120, '#fff', 'Anton'); }
+    // zombies qui approchent
+    for (let i = 0; i < 6; i++) zombie(-80 + i * 230, 2250 - Math.min(lt, 6) * 15, .7, g + i);
+    human(540, 2350, .9, g, { ...PYJ, expr: 'shock' });
+    const cm = lw(/commentaire/i, 'choice');
+    if (lt > cm - .3) { const p = easeOutBack((lt - cm + .3) / .35), beat = 1 + Math.max(0, Math.sin(g * 8)) * .06; ctx.save(); ctx.translate(540, 1480); ctx.scale(p * beat, p * beat); rr(-470, -100, 940, 200, 40, '#ffd32a', 8); txt('💬 TON COMMENTAIRE DÉCIDE', 0, -20, 56, '#2d3436', 'Anton'); txt('👇 MAISON ou IMMEUBLE ?', 0, 50, 50, '#2d3436', 'Anton'); ctx.restore(); }
+  },
+};
+</script></body></html>

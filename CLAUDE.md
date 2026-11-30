@@ -25,3 +25,6 @@
 - **PHASE ACTUELLE = CROISSANCE (voir STRATEGIE.md)** : vidéos courtes 15-30 s par défaut (`length_scale` 0.8, `tail` 0.15),
   titre d'accroche à l'écran dès l'image 0 (`window.HOOK_TITLE`, « POV : … » / « Quand … »), situation vécue par tout le monde
   + escalade absurde, **fin qui boucle** sur la 1re phrase (pas d'outro « abonne-toi »). Les longues (> 60 s) reviendront en phase 2.
+- **Série interactive « Zombies »** (vidéo 38 = épisode 1) : chaque épisode finit sur un CHOIX (🏠 maison / 🏢 immeuble…) et
+  « ton commentaire décide de la suite ». L'épisode suivant reprend le choix le plus liké en commentaire (l'utilisateur me le dit).
+  Voix ElevenLabs pour cette série (demande de l'utilisateur), badge « ÉPISODE N », fin sur choix + compte à rebours (pas de boucle).
