@@ -101,3 +101,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 37 — « Quand tu commences le régime lundi » (32 s, boucle, abonne-toi par le croissant) — `video37_court_regime_lundi.mp4`
 ## Vidéo 38 — Série « Zombies : tu décides » épisode 1 (33 s, voix ElevenLabs, fin sur choix maison / immeuble) — `video38_zombies_episode1.mp4`
 - video39 : Zombies épisode 2 (la maison → mamie zombie et ses crêpes, choix CAVE / CRÊPES), voix ElevenLabs, 33 s
+- video40 : Zombies épisode 3 (la cave → soirée karaoké de zombies, choix CHANTER / FAIRE LE ZOMBIE), voix ElevenLabs, 30 s

@@ -1,0 +1,31 @@
+{
+  "title": "Zombies - épisode 3 (la cave)",
+  "format": "court-choix",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 1.2,
+  "segments": [
+    {"scene": "hook",   "text": "Vous avez choisi la *cave*. Tu laisses mamie et ses crêpes... et tu descends."},
+    {"scene": "stairs", "text": "L'escalier fait *cent quarante* marches. Pour une cave. Normal."},
+    {"scene": "dark",   "text": "Il fait tout noir. Tu entends de la *musique*. Tu allumes la lumière..."},
+    {"scene": "party",  "text": "Cinquante zombies. En pleine soirée *karaoké*. Il y en a même un avec des *paillettes*."},
+    {"scene": "mic",    "text": "Le chef zombie te tend le micro et dit : c'est ton tour. Si tu chantes *faux*... on te *mange*."},
+    {"scene": "choice", "text": "Tu as deux options. Tu *chantes* de toutes tes forces... ou tu fais semblant d'être un *zombie*. C'est *ton commentaire* qui décide."}
+  ],
+  "sfx": [
+    {"word": "cave", "in": "hook", "type": "ding", "gain": 0.6},
+    {"word": "descends", "type": "footsteps", "dur": 1.5, "gain": 0.7},
+    {"word": "marches", "type": "footsteps", "dur": 2.5, "gain": 0.7},
+    {"word": "Normal", "type": "sad_trombone", "gain": 0.35},
+    {"word": "noir", "type": "wind", "dur": 2.0, "gain": 0.4},
+    {"word": "musique", "type": "buzz", "dur": 1.2, "gain": 0.3},
+    {"word": "lumière", "type": "pop", "gain": 0.8},
+    {"word": "Cinquante", "type": "crowd", "dur": 3.0, "gain": 0.6},
+    {"word": "paillettes", "type": "magic", "gain": 0.6},
+    {"word": "micro", "type": "squeak", "gain": 0.6},
+    {"word": "mange", "type": "crunch", "gain": 0.8},
+    {"word": "chantes", "in": "choice", "type": "ding", "gain": 0.5},
+    {"word": "zombie", "in": "choice", "type": "ding", "gain": 0.5},
+    {"word": "commentaire", "type": "drumroll", "dur": 1.5, "gain": 0.6}
+  ]
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "Zombies – épisode 3\nVous avez choisi : la cave 🕳️";
+const PYJ = { shirt: '#74b9ff', pants: '#74b9ff' };
+const SH = ['#7f8c8d', '#8e6e53', '#6c5ce7', '#e17055', '#00b894'];
+const hsh = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+function zombie(x, y, s, g, o = {}) {
+  const sway = Math.sin(g * (o.dance ? 9 : 3) + x) * (o.dance ? .18 : .08);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(sway); ctx.translate(-x, -y);
+  const up = o.dance ? Math.sin(g * 9 + x) : 0;
+  human(x, y - Math.abs(up) * 30 * s, s, g, { skin: '#9bd770', shirt: o.shirt || '#7f8c8d', pants: '#4b6584', hair: '#2d3436', expr: o.expr || 'shock', armL: o.dance ? -2.6 + up * .4 : (o.armL ?? -1.5), armR: o.dance ? 2.6 - up * .4 : (o.armR ?? 1.5), flip: o.flip, bowtie: o.bowtie });
+  ctx.restore();
+}
+function badge() { ctx.save(); ctx.translate(880, 500); ctx.rotate(.08); rr(-170, -50, 340, 100, 20, '#ff3838', 6); txt('ÉPISODE 3', 0, 6, 60, '#fff', 'Anton'); ctx.restore(); }
+function stone(dark) {
+  ctx.fillStyle = dark ? '#1b1b22' : '#57606f'; ctx.fillRect(-400, -400, W + 800, H + 800);
+  for (let r = 0; r < 16; r++) for (let c = 0; c < 6; c++) rr(c * 200 - (r % 2) * 100 - 20, r * 100, 190, 90, 12, dark ? '#24242c' : '#747d8c', 0);
+  ctx.fillStyle = dark ? '#111' : '#2f3542'; ctx.fillRect(-400, 1500, W + 800, 900);
+}
+function discoLights(g) {
+  ctx.save(); ctx.globalAlpha = .35;
+  for (let i = 0; i < 5; i++) { const a = Math.sin(g * 1.5 + i * 1.3) * .6; ctx.save(); ctx.translate(540, 300); ctx.rotate(a); poly([[0, 0], [-120, 1700], [120, 1700]], ['#ff3838', '#f9ca24', '#2ed573', '#74b9ff', '#fd79a8'][i], 0); ctx.restore(); }
+  ctx.restore();
+  line(540, 0, 540, 230, '#2d3436', 6);
+  ell(540, 300, 80, 80, '#dfe6e9', 5);
+  for (let i = 0; i < 10; i++) { const a = g * 2 + i * .63; rr(540 + Math.cos(a) * 50 - 10, 300 + (i % 3 - 1) * 35 - 10, 20, 20, 3, i % 2 ? '#fff' : '#b2bec3', 0); }
+}
+
+window.SCENES = {
+  hook(lt, d, g) {
+    // porte de cave dans la cuisine de mamie
+    ctx.fillStyle = '#5d4037'; ctx.fillRect(-400, -400, W + 800, H + 800); ctx.fillStyle = '#3e2723'; ctx.fillRect(-400, 1500, W + 800, 900);
+    rr(560, 700, 380, 820, 10, '#111', 8);
+    for (let i = 0; i < 5; i++) rr(590 + i * 10, 1450 - i * 140, 320 - i * 20, 40, 4, '#3d2b1f', 0);
+    ctx.save(); ctx.globalAlpha = .6 + Math.sin(g * 4) * .2; ell(700, 1000, 22, 14, '#ff3838', 0); ell(790, 1000, 22, 14, '#ff3838', 0); ctx.restore();
+    human(300, 2330, 1.0, g, { ...PYJ, expr: 'shock' });
+    badge();
+    ctx.save(); ctx.translate(540, 1060); ctx.rotate(-.06); const k = lt < 0 ? 1 : easeOutBack(clamp(lt / .5)); ctx.scale(k, k); rr(-300, -70, 600, 140, 16, '#fff', 8); txt('✔ LA CAVE', 0, 6, 80, '#2ed573', 'Anton'); ctx.restore();
+  },
+  stairs(lt, d, g) {
+    stone(false);
+    // escalier infini en perspective
+    for (let i = 0; i < 14; i++) { const y = 1900 - i * 110 + (lt * 140) % 110, w = 900 - i * 40; rr(540 - w / 2, y, w, 100, 4, i % 2 ? '#8d6e63' : '#6d4c41', 4); }
+    human(540, 2300, 1.0, g, { ...PYJ, expr: lt > lw(/Normal/i, 'stairs') ? 'sad' : 'shock', pose: 'run' });
+    const n = Math.min(140, Math.floor(clamp((lt - .2) / 2.2) * 140));
+    rr(780, 400, 250, 120, 20, 'rgba(0,0,0,.6)', 0); txt(n + ' / 140', 905, 462, 60, '#fff', 'Anton');
+    popText('140 MARCHES', 540, 640, 150, '#f9ca24', lw(/quarante/i, 'stairs'), lt, -.05, lw(/Normal/i, 'stairs') - .1);
+    popText('NORMAL. 🙂', 540, 640, 150, '#fff', lw(/Normal/i, 'stairs'), lt, .04);
+  },
+  dark(lt, d, g) {
+    ctx.fillStyle = '#050508'; ctx.fillRect(-400, -400, W + 800, H + 800);
+    const mu = lw(/musique/i, 'dark'), al = lw(/allumes/i, 'dark');
+    // yeux qui brillent dans le noir
+    for (let i = 0; i < 9; i++) { const x = 120 + hsh(i) * 840, y = 500 + hsh(i + 30) * 900, bl = Math.sin(g * 2 + i * 3) > .9; if (!bl) { ell(x - 22, y, 12, 8, '#9bd770', 0); ell(x + 22, y, 12, 8, '#9bd770', 0); } }
+    if (lt > mu) for (let i = 0; i < 4; i++) { const k = ((g * .6 + i * .25) % 1); txt('♪', 200 + i * 220, 1100 - k * 600, 90, `rgba(255,255,255,${1 - k})`, 'serif'); }
+    // interrupteur + main
+    rr(780, 1080, 90, 140, 12, '#dfe6e9', 5); rr(808, 1110 + (lt > al ? -20 : 20), 34, 60, 8, '#636e72', 0);
+    ctx.save(); ctx.globalAlpha = .9; human(540, 2330, 1.0, g, { ...PYJ, expr: 'shock', armR: lt > al - .3 ? 2.3 : 1.2 }); ctx.restore();
+    ctx.save(); ctx.globalAlpha = .55; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    popText('🎵 ???', 540, 640, 140, '#fff', mu, lt, -.04, al - .1);
+    popText('CLIC', 540, 640, 160, '#f9ca24', al, lt, .05);
+  },
+  party(lt, d, g) {
+    stone(false);
+    ctx.save(); ctx.globalAlpha = .45; ctx.fillStyle = '#6c5ce7'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    discoLights(g);
+    // écran karaoké
+    rr(140, 450, 800, 300, 20, '#2d3436', 8); rr(170, 480, 740, 240, 10, '#0984e3', 0);
+    const words = '♪ JE VAIS TE MAAANGER ♪'; const k = (g * .3) % 1; txt(words, 540, 600, 54, '#fff', 'Anton'); ctx.save(); ctx.beginPath(); ctx.rect(200, 540, 680 * k, 120); ctx.clip(); txt(words, 540, 600, 54, '#f9ca24', 'Anton'); ctx.restore();
+    for (let i = 0; i < 7; i++) zombie(60 + i * 160, 2060 + (i % 2) * 70, .55, g + i, { dance: true, shirt: SH[i % 5] });
+    const pa = lw(/paillettes/i, 'party');
+    if (lt > pa - .3) {
+      zombie(540, 2330, 1.0, g, { dance: true, shirt: '#fd79a8', bowtie: '#f9ca24' });
+      for (let i = 0; i < 16; i++) { const a = g * 2 + i * .4, r = 220 + hsh(i) * 200; txt('✦', 540 + Math.cos(a) * r, 1750 + Math.sin(a) * r * .7, 40 + hsh(i + 9) * 30, ['#f9ca24', '#fff', '#fd79a8'][i % 3], 'serif'); }
+    }
+    popText('🎤 KARAOKÉ', 540, 1060, 150, '#fd79a8', lw(/karaoké/i, 'party'), lt, -.04, pa - .2);
+    popText('✨ PAILLETTES ✨', 540, 1060, 120, '#f9ca24', pa, lt, .04);
+  },
+  mic(lt, d, g) {
+    stone(false);
+    ctx.save(); ctx.globalAlpha = .45; ctx.fillStyle = '#6c5ce7'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    discoLights(g);
+    const fa = lw(/faux/i, 'mic'), ma = lw(/mange/i, 'mic');
+    // chef zombie (couronne) qui tend le micro
+    zombie(760, 2330, 1.1, g, { flip: true, armR: lt > ma ? -2.6 : -.6, armL: lt > ma ? 2.6 : 1.5, expr: lt > ma ? 'angry' : 'neutral', shirt: '#2d3436', bowtie: '#f9ca24' });
+    // micro
+    ctx.save(); ctx.translate(470, 1560); ctx.rotate(-.5); rr(-14, 0, 28, 150, 10, '#2d3436', 5); ell(0, -10, 36, 40, '#b2bec3', 5); ctx.restore();
+    human(220, 2330, .95, g, { ...PYJ, expr: lt > fa ? 'shock' : 'neutral' });
+    bubble(700, 640, 440, 140, 'C\'EST TON TOUR', 58, 80, lw(/tour/i, 'mic') - .3, lt, fa - .3);
+    if (lt > ma) { const b = 1 + Math.max(0, Math.sin(g * 12)) * .1; ctx.save(); ctx.translate(540, 640); ctx.scale(b, b); ctx.rotate(-.05); txt('ON TE MANGE', 0, 0, 120, '#ff3838', 'Anton', 'center', 14); ctx.restore(); }
+    else popText('SI TU CHANTES FAUX…', 540, 640, 96, '#fff', fa - .4, lt, -.03);
+  },
+  choice(lt, d, g) {
+    stone(false);
+    ctx.save(); ctx.globalAlpha = .45; ctx.fillStyle = '#6c5ce7'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    const k1 = easeOutBack(clamp(lt / .4));
+    ctx.save(); ctx.translate(280, 640); ctx.scale(k1, k1); rr(-230, -260, 460, 520, 30, '#fff', 8); txt('🎤', 0, -70, 200, '#000', 'serif'); txt('CHANTER', 0, 160, 76, '#2d3436', 'Anton'); ctx.restore();
+    ctx.save(); ctx.translate(800, 640); ctx.scale(k1, k1); rr(-230, -260, 460, 520, 30, '#fff', 8); txt('🧟', 0, -70, 200, '#000', 'serif'); txt('FAIRE LE ZOMBIE', 0, 160, 56, '#2d3436', 'Anton'); ctx.restore();
+    txt('OU', 540, 640, 100, '#ffd32a', 'Anton', 'center', 14);
+    const s0 = lw(/options/i, 'choice'); const left = Math.max(1, Math.ceil(3 * (1 - (lt - s0) / Math.max(1, d - s0 - .3))));
+    if (lt > s0) { ell(540, 1010, 90, 90, '#ff3838', 8); txt(String(left), 540, 1016, 120, '#fff', 'Anton'); }
+    for (let i = 0; i < 4; i++) zombie(i < 2 ? -40 + i * 150 : 820 + (i - 2) * 150, 2150, .6, g + i, { shirt: SH[i] });
+    human(540, 2340, .95, g, { ...PYJ, expr: 'shock', armR: 2.3 });
+    ctx.save(); ctx.translate(680, 1530); ctx.rotate(.3); rr(-12, 0, 24, 110, 10, '#2d3436', 4); ell(0, -8, 30, 32, '#b2bec3', 4); ctx.restore();
+    const cm = lw(/commentaire/i, 'choice');
+    if (lt > cm - .3) { const p = easeOutBack(clamp((lt - cm + .3) / .35)), beat = 1 + Math.max(0, Math.sin(g * 8)) * .06; ctx.save(); ctx.translate(540, 1480); ctx.scale(p * beat, p * beat); rr(-470, -100, 940, 200, 40, '#ffd32a', 8); txt('💬 TON COMMENTAIRE DÉCIDE', 0, -20, 56, '#2d3436', 'Anton'); txt('👇 CHANTER ou FAIRE LE ZOMBIE ?', 0, 50, 46, '#2d3436', 'Anton'); ctx.restore(); }
+  },
+};
+</script></body></html>
