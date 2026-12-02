@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "Quand tu dis\n« j'arrive dans 5 min »";
+function phone(x, y, s, msgs) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-260, -460, 520, 920, 60, '#2d3436', 8); rr(-230, -410, 460, 820, 30, '#dfe6e9', 0);
+  rr(-230, -410, 460, 90, 30, '#636e72', 0); txt('👤 Kévin', 0, -360, 40, '#fff', 'Mont');
+  let yy = -270;
+  for (const m of msgs) { const me = m.me, w = Math.min(400, m.t.length * 20 + 60); rr(me ? 210 - w : -210, yy - 36, w, 72, 24, me ? '#0984e3' : '#fff', 3); txt(m.t, me ? 210 - w / 2 : -210 + w / 2, yy + 2, 32, me ? '#fff' : '#2d3436', 'Mont'); yy += 92; }
+  ctx.restore();
+}
+function room() { ctx.fillStyle = '#a29bfe'; ctx.fillRect(-400, -400, W + 800, H + 800); ctx.fillStyle = '#8d6e63'; ctx.fillRect(-400, 1500, W + 800, 900); rr(60, 480, 200, 160, 10, '#fff', 6); rr(76, 496, 168, 128, 4, '#74b9ff', 0); }
+function bed(lt, g) { rr(80, 1680, 920, 280, 30, '#6d4c41', 8); rr(110, 1610, 860, 160, 40, '#fff', 6); }
+function sock(x, y, s, g, o = {}) {
+  const shiv = o.cold ? Math.sin(g * 50) * 5 : 0;
+  ctx.save(); ctx.translate(x + shiv, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-90, -320); ctx.lineTo(90, -320); ctx.lineTo(90, 40); ctx.quadraticCurveTo(90, 120, 190, 120); ctx.quadraticCurveTo(260, 140, 240, 200); ctx.quadraticCurveTo(220, 250, 120, 250); ctx.lineTo(-20, 250); ctx.quadraticCurveTo(-90, 250, -90, 160); ctx.closePath(); shape('#fff', 7);
+  for (const yy of [-290, -250]) rr(-88, yy, 176, 20, 0, '#ff3838', 0);
+  ell(170, 200, 40, 30, 'rgba(45,52,54,.25)', 0); // trou
+  ell(-35, -140, 26, 30, '#fff', 5); ell(35, -140, 26, 30, '#fff', 5); ell(-32 + (o.look || 0), -135, 11, 13, '#111', 0); ell(38 + (o.look || 0), -135, 11, 13, '#111', 0);
+  if (o.angry) { line(-60, -185, -15, -170, OUT, 6); line(60, -185, 15, -170, OUT, 6); }
+  if (o.talk && Math.sin(g * 16) > 0) ell(0, -70, 22, 16, '#7a2b2b', 4); else line(-25, -70, 25, -70, OUT, 6);
+  ctx.restore();
+}
+function street(g, speed = 0) { sky('#74b9ff', '#dff9fb'); clouds(g); for (let i = 0; i < 6; i++) { const x = ((i * 220 - g * speed) % 1320 + 1320) % 1320 - 120; rr(x, 900, 200, 600, 4, ['#fab1a0', '#ffeaa7', '#81ecec'][i % 3], 5); } ctx.fillStyle = '#636e72'; ctx.fillRect(-400, 1500, W + 800, 900); for (let i = 0; i < 8; i++) rr(((i * 200 - g * speed * 2) % 1600 + 1600) % 1600 - 200, 1700, 120, 20, 6, '#fff', 0); }
+function bus(x, y, s, g, laugh) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rr(-420, -330, 840, 330, 40, '#f9ca24', 8); for (let i = 0; i < 4; i++) rr(-380 + i * 170, -290, 140, 120, 12, '#74b9ff', 5); ell(-260, 0, 60, 60, '#2d3436', 7); ell(260, 0, 60, 60, '#2d3436', 7);
+  ctx.save(); ctx.beginPath(); ctx.rect(300, -290, 110, 120); ctx.clip(); rr(300, -290, 110, 120, 12, '#74b9ff', 0); ell(355, -230, 40, 44, '#f5cba7', 4); if (laugh) { ell(355, -205, 18, 14, '#7a2b2b', 3); } ell(340, -240, 6, 6, '#111', 0); ell(370, -240, 6, 6, '#111', 0); ctx.restore(); rr(300, -290, 110, 120, 12, null, 5);
+  ctx.restore(); }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    room(); phone(600, 790, .72, [{ t: 't\'es où ?' }, { t: 'J\'arrive dans 5 min ✅', me: true }].slice(0, lt < 0 || lt > .2 ? 2 : 1));
+    human(300, 2330, 1.0, g, { expr: 'neutral', armR: 1.4, shirt: '#f5cba7', pants: '#fff' });
+    popText('5 MIN', 800, 1650, 140, '#2ed573', lw(/cinq/i, 'hook'), lt, .08);
+  },
+  bed(lt, d, g) {
+    room(); bed(lt, g);
+    const sl = lw(/slip/i, 'bed'), ya = lw(/yaourt/i, 'bed');
+    // toi allongé
+    ctx.save(); ctx.translate(900, 1620); ctx.rotate(-Math.PI / 2); human(0, 0, .75, g, { expr: lt < sl ? 'sleep' : 'neutral', shirt: '#f5cba7', pants: '#fff', armR: lt > ya ? 2.2 : 0.15 }); ctx.restore();
+    rr(560, 1630, 440, 140, 40, '#74b9ff', 6);
+    if (lt > ya) { ctx.save(); ctx.translate(420, 1430); rr(-45, -60, 90, 110, 12, '#fff', 5); rr(-45, -60, 90, 30, 8, '#fd79a8', 0); ctx.restore(); }
+    rr(780, 440, 220, 100, 16, '#111', 0); txt('10:47', 890, 494, 60, '#ff3838', 'Anton');
+    popText('LA VÉRITÉ', 540, 650, 140, '#fff', -1, lt, -.04, sl - .1);
+    popText('EN SLIP 🩲', 540, 650, 140, '#fd79a8', sl, lt, .04, ya - .1);
+    popText('+ YAOURT', 540, 650, 140, '#fff', ya, lt, -.04);
+  },
+  sock(lt, d, g) {
+    ctx.fillStyle = '#1e1e2e'; ctx.fillRect(-400, -400, W + 800, H + 800);
+    rr(-100, 300, 1280, 160, 0, '#6d4c41', 8); // sommier
+    for (let i = 0; i < 5; i++) ell(150 + i * 200, 1500 + (i % 2) * 60, 70, 40, '#2d3436', 0); // moutons
+    const pa = lw(/pas/i, 'sock'), fr = lw(/froid/i, 'sock');
+    sock(540, 1700, 1.2, g, { cold: lt > fr - .2, angry: lt > pa - .2, talk: lt > pa - .6 });
+    ctx.save(); ctx.globalAlpha = .9; ctx.translate(lerp(-200, 120, clamp(lt / .6)), 1000); rr(-150, -40, 300, 80, 40, '#f5cba7', 6); ctx.restore(); // ta main
+    popText('JE VIENS PAS', 540, 650, 140, '#fff', pa - .2, lt, -.04, fr - .1);
+    popText('🥶 IL FAIT FROID', 540, 650, 120, '#74b9ff', fr, lt, .04);
+  },
+  like(lt, d, g) {
+    const gr = ctx.createRadialGradient(540, 1000, 50, 540, 1000, 1200); gr.addColorStop(0, '#81ecec'); gr.addColorStop(1, '#2d3436'); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800);
+    const ma = lw(/machine/i, 'like');
+    sock(460, 1850, 1.8, g, { talk: true, angry: lt > ma - .3 });
+    likeButton(lt, lw(/like/i, 'like'), g, 330);
+    if (lt > ma - .2) { ctx.save(); ctx.translate(880, 1700); const sh = Math.sin(g * 40) * 6; ctx.translate(sh, 0); rr(-150, -170, 300, 340, 20, '#fff', 7); ell(0, 20, 100, 100, '#b2bec3', 7); ctx.save(); ctx.beginPath(); ctx.arc(0, 20, 90, 0, 7); ctx.clip(); ctx.rotate(g * 8); ell(0, 60, 120, 70, '#74b9ff', 0); ctx.restore(); rr(-120, -150, 240, 40, 10, '#dfe6e9', 4); ctx.restore(); }
+    popText('POUR TOUJOURS', 540, 640, 130, '#ff3838', lw(/toujours/i, 'like'), lt, -.04);
+  },
+  bus(lt, d, g) {
+    const ac = lw(/accélère/i, 'bus'), ri = lw(/rigole/i, 'bus');
+    street(g, 200);
+    const bx = lt < ac ? 700 : 700 + Math.pow(lt - ac, 2) * 260;
+    bus(bx, 1700, 1.0, g, lt > ri - .2);
+    human(240, 2330, 1.0, g, { pose: 'run', expr: lt > ac ? 'shock' : 'angry', shirt: '#f5cba7', pants: '#fff' });
+    popText('VROUUUM', 700, 650, 150, '#fff', ac, lt, -.05, ri - .1);
+    popText('HAHAHA 😂', 700, 650, 150, '#f9ca24', ri, lt, .05);
+  },
+  loop(lt, d, g) {
+    room();
+    const ec = lw(/écrit/i, 'loop');
+    const n = lt < ec ? 1 : Math.min(6, 1 + Math.floor((lt - ec) * 6));
+    phone(600, 790, .72, Array.from({ length: n }, (_, i) => ({ t: i === 0 ? 't\'es où ?' : 't\'es où ??' + '?'.repeat(i) })));
+    human(300, 2330, 1.0, g, { expr: 'neutral', armR: 1.4, shirt: '#f5cba7', pants: '#fff' });
+    popText('…', 800, 1650, 160, '#fff', lw(/réponds/i, 'loop'), lt, .05);
+  },
+};
+</script></body></html>

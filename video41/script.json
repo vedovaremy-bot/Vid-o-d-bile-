@@ -1,0 +1,29 @@
+{
+  "title": "Quand tu dis j'arrive dans 5 minutes",
+  "format": "court-boucle",
+  "length_scale": 0.8,
+  "tail": 0.15,
+  "segments": [
+    {"scene": "hook",  "text": "*J'arrive* dans *cinq minutes*. Ça, c'est ce que tu écris à ton pote."},
+    {"scene": "bed",   "text": "La vérité : t'es encore dans ton *lit*. En *slip*. Avec un *yaourt*."},
+    {"scene": "sock",  "text": "Tu cherches ta chaussette. Elle est sous le lit. Elle te dit : je viens *pas*, il fait *froid*."},
+    {"scene": "like",  "text": "Et elle regarde la caméra : toi, lâche un *like*... sinon je me cache dans la *machine à laver*. Pour toujours."},
+    {"scene": "bus",   "text": "Tu cours au bus. Le bus te voit. Il *accélère*. Le chauffeur *rigole*."},
+    {"scene": "loop",  "text": "Ton pote t'écrit : t'es où ?? Et toi, tu réponds..."}
+  ],
+  "sfx": [
+    {"word": "J'arrive", "type": "ding", "gain": 0.6},
+    {"word": "écris", "type": "pop", "gain": 0.5},
+    {"word": "lit", "type": "snore", "dur": 1.5, "gain": 0.5},
+    {"word": "slip", "type": "boing", "gain": 0.5},
+    {"word": "yaourt", "type": "slurp", "gain": 0.6},
+    {"word": "chaussette", "type": "whoosh", "gain": 0.5},
+    {"word": "froid", "type": "wind", "dur": 1.2, "gain": 0.5},
+    {"word": "like", "type": "pop", "gain": 0.7},
+    {"word": "machine", "type": "washer", "dur": 1.6, "gain": 0.5},
+    {"word": "cours", "type": "run", "dur": 1.5, "gain": 0.6},
+    {"word": "accélère", "type": "engine", "dur": 1.5, "gain": 0.6},
+    {"word": "rigole", "type": "honk", "gain": 0.5},
+    {"word": "écrit", "in": "loop", "type": "ding", "gain": 0.5, "repeat": 3, "gap": 0.2}
+  ]
+}

@@ -102,3 +102,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 38 — Série « Zombies : tu décides » épisode 1 (33 s, voix ElevenLabs, fin sur choix maison / immeuble) — `video38_zombies_episode1.mp4`
 - video39 : Zombies épisode 2 (la maison → mamie zombie et ses crêpes, choix CAVE / CRÊPES), voix ElevenLabs, 33 s
 - video40 : Zombies épisode 3 (la cave → soirée karaoké de zombies, choix CHANTER / FAIRE LE ZOMBIE), voix ElevenLabs, 30 s
+## Vidéo 41 — « Quand tu dis j'arrive dans 5 min » (29 s, boucle, like réclamé par la chaussette) — `video41_court_jarrive_5_minutes.mp4`
