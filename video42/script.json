@@ -1,0 +1,30 @@
+{
+  "title": "Quand le prof dit mettez-vous par deux",
+  "format": "court-boucle",
+  "length_scale": 0.8,
+  "tail": 0.15,
+  "segments": [
+    {"scene": "hook",   "text": "Mettez-vous par *deux*. Le prof a dit ça... et c'est la *panique*."},
+    {"scene": "pairs",  "text": "En zéro seconde, tout le monde a un binôme. Même le *radiateur* est avec la *poubelle*."},
+    {"scene": "alone",  "text": "Toi, t'es *seul*. Tu regardes par la fenêtre. Même le *pigeon* refuse."},
+    {"scene": "skel",   "text": "Alors tu prends le *squelette* de la salle de bio. Il te chuchote : abonne-toi... et je te laisse *copier*."},
+    {"scene": "grade",  "text": "Résultat : le squelette a *vingt sur vingt*. Toi, t'as *deux*. Il a même *pas de cerveau*."},
+    {"scene": "loop",   "text": "Le lendemain, le prof sourit. Et il dit..."}
+  ],
+  "sfx": [
+    {"word": "deux", "in": "hook", "type": "ding", "gain": 0.6},
+    {"word": "panique", "type": "alarm", "dur": 1.5, "gain": 0.4},
+    {"word": "seconde", "type": "whoosh", "gain": 0.7, "repeat": 3, "gap": 0.12},
+    {"word": "radiateur", "type": "clank", "gain": 0.6},
+    {"word": "poubelle", "type": "pop", "gain": 0.6},
+    {"word": "seul", "type": "wind", "dur": 1.5, "gain": 0.5},
+    {"word": "pigeon", "type": "sad_trombone", "gain": 0.5},
+    {"word": "squelette", "in": "skel", "type": "clank", "gain": 0.5, "repeat": 3, "gap": 0.1},
+    {"word": "abonne", "type": "pop", "gain": 0.6},
+    {"word": "copier", "type": "magic", "gain": 0.5},
+    {"word": "vingt", "type": "applause", "dur": 1.5, "gain": 0.5},
+    {"word": "deux", "in": "grade", "type": "sad_trombone", "gain": 0.6},
+    {"word": "cerveau", "type": "boing", "gain": 0.6},
+    {"word": "sourit", "type": "ding", "gain": 0.5}
+  ]
+}

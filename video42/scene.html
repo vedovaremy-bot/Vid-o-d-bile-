@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "Quand le prof dit\n« mettez-vous par deux »";
+const PROF = { glasses: true, mustache: true, bald: true, shirt: '#636e72', bowtie: '#c0392b' };
+const SH = ['#e17055', '#00b894', '#fdcb6e', '#6c5ce7', '#fd79a8', '#0984e3'];
+function classroom(extra = true) {
+  ctx.fillStyle = '#ffeaa7'; ctx.fillRect(-400, -400, W + 800, H + 800);
+  ctx.fillStyle = '#b5835a'; ctx.fillRect(-400, 1500, W + 800, 900);
+  rr(90, 420, 900, 420, 14, '#8d6e63', 0); rr(110, 440, 860, 380, 8, '#2d5a3d', 0);
+  if (extra) { txt('PAR 2 !!', 540, 640, 120, '#fff', 'Anton'); }
+}
+function window_(x, y) { rr(x - 160, y - 200, 320, 400, 10, '#fff', 8); rr(x - 145, y - 185, 290, 370, 4, '#74b9ff', 0); line(x, y - 185, x, y + 185, '#fff', 8); line(x - 145, y, x + 145, y, '#fff', 8); }
+function pigeon(x, y, s, g, no) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ell(0, 0, 90, 70, '#95a5a6', 6); ell(30, -10, 50, 40, '#7f8c8d', 0);
+  ctx.save(); ctx.translate(-60, -70); ctx.rotate(no ? Math.sin(g * 14) * .35 : 0); ell(0, 0, 50, 46, '#95a5a6', 6); ell(-18, -8, 12, 14, '#fff', 3); ell(-20, -6, 5, 6, '#111', 0); poly([[-44, 4], [-74, 12], [-44, 20]], '#f39c12', 4); ctx.restore();
+  line(-10, 65, -10, 100, '#f39c12', 6); line(20, 65, 20, 100, '#f39c12', 6);
+  ctx.restore();
+}
+function skeleton(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y + Math.sin(g * 3) * 4); ctx.scale(s, s);
+  const B = '#f5f6fa';
+  line(0, -560, 0, -230, B, 26); line(0, -560, 0, -230, OUT, 6);
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(0, -500 + i * 60, 110 - i * 10, 26, 0, 0, Math.PI * 2); ctx.lineWidth = 16; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 10; ctx.strokeStyle = B; ctx.stroke(); }
+  ell(0, -220, 90, 40, B, 6);
+  for (const sx of [-1, 1]) { line(sx * 50, -200, sx * 70, 0, OUT, 22); line(sx * 50, -200, sx * 70, 0, B, 12); ell(sx * 80, 6, 40, 14, B, 5); }
+  const aR = o.armR ?? .3;
+  for (const sx of [-1, 1]) { ctx.save(); ctx.translate(sx * 110, -560); ctx.rotate(sx * (sx > 0 ? aR : .3)); line(0, 0, 0, 260, OUT, 20); line(0, 0, 0, 260, B, 10); ell(0, 270, 24, 24, B, 5); ctx.restore(); }
+  // crâne
+  ctx.save(); ctx.translate(0, -700); ell(0, 0, 110, 115, B, 7); rr(-60, 60, 120, 60, 16, B, 6);
+  ell(-40, -10, 28, 32, '#2d3436', 0); ell(40, -10, 28, 32, '#2d3436', 0);
+  if (o.wink) line(22, -10, 60, -10, B, 10);
+  poly([[0, 20], [-12, 46], [12, 46]], '#2d3436', 0);
+  for (let i = -2; i <= 2; i++) line(i * 22, 66, i * 22, 112, OUT, 4);
+  if (o.glasses) { ctx.lineWidth = 6; ctx.strokeStyle = OUT; ctx.strokeRect(-80, -40, 70, 56); ctx.strokeRect(10, -40, 70, 56); line(-10, -12, 10, -12, OUT, 6); }
+  ctx.restore();
+  ctx.restore();
+}
+function radiator(x, y, s, g, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rr(-150, -220, 300, 220, 16, '#dfe6e9', 6); for (let i = 0; i < 5; i++) line(-110 + i * 55, -200, -110 + i * 55, -20, '#b2bec3', 10); ell(-50, -150, 16, 18, '#111', 0); ell(50, -150, 16, 18, '#111', 0); ctx.beginPath(); ctx.arc(0, -110, 30, .2, Math.PI - .2); shape(null, 5); ctx.restore(); }
+function trash(x, y, s, g) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); poly([[-100, -240], [100, -240], [80, 0], [-80, 0]], '#00b894', 6); rr(-115, -270, 230, 40, 10, '#00a383', 6); ell(-35, -160, 15, 17, '#111', 0); ell(35, -160, 15, 17, '#111', 0); ctx.beginPath(); ctx.arc(0, -120, 26, .2, Math.PI - .2); shape(null, 5); ctx.restore(); }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    classroom(lt > lw(/deux/i, 'hook') - .2 || lt < 0);
+    human(780, 2330, 1.05, g, { ...PROF, expr: 'neutral', flip: true, armR: 1.5 });
+    const pa = lw(/panique/i, 'hook');
+    human(260, 2330, .95, g, { expr: lt > pa ? 'shock' : 'neutral', pose: lt > pa ? 'shock' : undefined });
+    popText('😱 PANIQUE', 540, 1060, 150, '#ff3838', pa, lt, -.05);
+  },
+  pairs(lt, d, g) {
+    classroom(false);
+    const k = clamp((lt - .1) / .4);
+    for (let i = 0; i < 6; i++) { const pairX = [170, 300, 470, 610, 790, 920][i]; const start = 100 + ((i * 397) % 900); const x = lerp(start, pairX, k); human(x, 2080, .5, g, { shirt: SH[i], expr: 'neutral', hair: i % 2 ? '#2d3436' : '#8e6e53', longHair: i % 3 === 0, armR: i % 2 ? .1 : 1.2, armL: i % 2 ? -1.2 : -.1 }); }
+    if (k > 0 && k < 1) for (let i = 0; i < 6; i++) line(100 + i * 160, 1800 + i * 20, 220 + i * 160, 1800 + i * 20, 'rgba(0,0,0,.3)', 8);
+    const ra = lw(/radiateur/i, 'pairs');
+    if (lt > ra - .3) { radiator(380, 1580, .8, g); trash(700, 1580, .8, g); heart(540, 1400 + Math.sin(g * 4) * 10, 50, '#ff3838', 5); }
+    popText('0,0 SECONDE ⚡', 540, 980, 130, '#fff', lw(/seconde/i, 'pairs'), lt, -.04, ra - .1);
+    popText('RADIATEUR ❤️ POUBELLE', 540, 980, 90, '#ff7675', ra, lt, .03);
+  },
+  alone(lt, d, g) {
+    classroom(false);
+    window_(760, 1080 - 120);
+    const pi = lw(/pigeon/i, 'alone');
+    pigeon(760, 1060, .9, g, lt > pi);
+    if (lt > pi) { popText('NON.', 760, 700, 120, '#ff3838', pi, lt, .06); }
+    human(300, 2330, 1.0, g, { expr: 'sad', lookX: 1 });
+    // projecteur "seul"
+    ctx.save(); ctx.globalAlpha = .55; const gr = ctx.createRadialGradient(300, 1900, 150, 300, 1900, 900); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, '#000'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.restore();
+    popText('SEUL.', 300, 1050, 160, '#fff', lw(/seul/i, 'alone'), lt, -.05, pi - .1);
+  },
+  skel(lt, d, g) {
+    classroom(false);
+    const ab = lw(/abonne/i, 'skel'), co = lw(/copier/i, 'skel');
+    skeleton(760, 2350, 1.0, g, { wink: lt > co - .2 && Math.sin(g * 5) > 0 });
+    human(260, 2330, .95, g, { expr: 'neutral', armR: 1.4 });
+    if (lt > ab - .2) subscribe(lt - ab + .2, 330);
+    popText('🦴 SQUELETTE', 540, 1060, 130, '#fff', lw(/squelette/i, 'skel'), lt, -.04, ab - .2);
+    popText('JE TE LAISSE COPIER 😉', 540, 1060, 86, '#2ed573', co, lt, .03);
+  },
+  grade(lt, d, g) {
+    classroom(false);
+    const vi = lw(/vingt/i, 'grade'), de = lw(/deux/i, 'grade'), ce = lw(/cerveau/i, 'grade');
+    // copies
+    ctx.save(); ctx.translate(320, 640); ctx.rotate(-.06); rr(-200, -150, 400, 300, 10, '#fff', 6); txt('Squelette', 0, -90, 44, '#2d3436', 'Mont'); if (lt > vi) txt('20/20', 0, 30, 120, '#2ed573', 'Anton'); ctx.restore();
+    ctx.save(); ctx.translate(780, 660); ctx.rotate(.06); rr(-200, -150, 400, 300, 10, '#fff', 6); txt('Toi', 0, -90, 44, '#2d3436', 'Mont'); if (lt > de) txt('2/20', 0, 30, 120, '#ff3838', 'Anton'); ctx.restore();
+    skeleton(780, 2350, 1.0, g, { glasses: true, armR: lt > vi ? -2.6 : .3 });
+    human(260, 2330, .95, g, { expr: lt > de ? 'sad' : 'shock' });
+    if (lt > vi) confetti(g, 40);
+    popText('PAS DE CERVEAU 🧠❌', 540, 1060, 96, '#fff', ce, lt, -.04);
+  },
+  loop(lt, d, g) {
+    classroom(false);
+    const so = lw(/sourit/i, 'loop');
+    human(540, 2330, 1.1, g, { ...PROF, expr: 'neutral', armR: lt > so ? 1.5 : .1 });
+    if (lt > so) { ctx.save(); ctx.translate(540, 2330 - 790 * 1.1 + 60); ctx.beginPath(); ctx.arc(0, 0, 50, .15, Math.PI - .15); shape(null, 7); ctx.restore(); }
+    popText('LE LENDEMAIN…', 540, 640, 130, '#fff', -1, lt, -.04, so - .1);
+    popText('😈', 540, 640, 200, '#000', so, lt, 0);
+  },
+};
+</script></body></html>
