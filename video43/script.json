@@ -1,0 +1,30 @@
+{
+  "title": "Quand ton téléphone est à 1 %",
+  "format": "court-boucle",
+  "length_scale": 0.8,
+  "tail": 0.15,
+  "segments": [
+    {"scene": "hook",    "text": "*Un pour cent*. Ton téléphone est à un pour cent. Et le chargeur est à l'autre bout de la *maison*."},
+    {"scene": "run",     "text": "Tu cours. Tu glisses sur une *chaussette*. Tu fais trois *saltos*."},
+    {"scene": "dying",   "text": "Ton téléphone te parle : je vois une *lumière blanche*... dis à ma *coque* que je l'aime."},
+    {"scene": "like",    "text": "Et il regarde la caméra : toi, lâche un *like*. C'est mon dernier *souhait*."},
+    {"scene": "charger", "text": "Tu trouves le chargeur. Il est trop *court*. Il manque *deux centimètres*."},
+    {"scene": "loop",    "text": "Tu tires. Tu branches. Il se rallume... et il affiche..."}
+  ],
+  "sfx": [
+    {"word": "Un", "in": "hook", "type": "alarm", "dur": 1.2, "gain": 0.35},
+    {"word": "maison", "type": "whoosh", "gain": 0.5},
+    {"word": "cours", "type": "run", "dur": 1.2, "gain": 0.6},
+    {"word": "chaussette", "type": "squeak", "gain": 0.7},
+    {"word": "saltos", "type": "whoosh", "gain": 0.7, "repeat": 3, "gap": 0.18},
+    {"word": "saltos", "type": "land", "offset": 0.7, "gain": 0.8},
+    {"word": "blanche", "type": "magic", "gain": 0.6},
+    {"word": "coque", "type": "sad_trombone", "gain": 0.4},
+    {"word": "like", "type": "pop", "gain": 0.7},
+    {"word": "souhait", "type": "magic", "gain": 0.4},
+    {"word": "court", "type": "boing", "gain": 0.6},
+    {"word": "centimètres", "type": "sad_trombone", "gain": 0.5},
+    {"word": "branches", "type": "zip", "gain": 0.6},
+    {"word": "rallume", "type": "ding", "gain": 0.6}
+  ]
+}

@@ -104,3 +104,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 - video40 : Zombies épisode 3 (la cave → soirée karaoké de zombies, choix CHANTER / FAIRE LE ZOMBIE), voix ElevenLabs, 30 s
 ## Vidéo 41 — « Quand tu dis j'arrive dans 5 min » (29 s, boucle, like réclamé par la chaussette) — `video41_court_jarrive_5_minutes.mp4`
 ## Vidéo 42 — « Quand le prof dit mettez-vous par deux » (28 s, boucle, abonne-toi par le squelette) — `video42_court_par_deux.mp4`
+## Vidéo 43 — « Quand ton téléphone est à 1 % » (27 s, boucle, like réclamé par le téléphone) — `video43_court_batterie_1pourcent.mp4`

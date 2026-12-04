@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "Quand ton téléphone\nest à 1 %";
+// téléphone-personnage
+function phoneGuy(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y + Math.sin(g * 3) * 5); ctx.scale(s, s); ctx.rotate(o.rot || 0);
+  if (o.halo) { ctx.save(); ctx.globalAlpha = .6; ell(0, -330, 120, 30, null, 0); ctx.lineWidth = 14; ctx.strokeStyle = '#f9ca24'; ctx.beginPath(); ctx.ellipse(0, -330, 120, 30, 0, 0, 7); ctx.stroke(); ctx.restore(); }
+  rr(-170, -290, 340, 580, 50, '#2d3436', 8); rr(-145, -250, 290, 500, 24, o.dark ? '#111' : '#dfe6e9', 0);
+  // batterie
+  rr(-60, -230, 110, 46, 8, '#fff', 5); rr(50, -218, 12, 22, 3, '#fff', 3); rr(-52, -222, Math.max(4, 94 * (o.bat ?? .01)), 30, 4, (o.bat ?? .01) > .2 ? '#2ed573' : '#ff3838', 0);
+  if (!o.dark) {
+    const eyeH = o.dying ? 6 : 26;
+    ell(-55, -40, 26, eyeH, '#fff', 5); ell(55, -40, 26, eyeH, '#fff', 5); if (!o.dying) { ell(-52, -34, 11, 13, '#111', 0); ell(58, -34, 11, 13, '#111', 0); }
+    if (o.talk && Math.sin(g * 16) > 0) ell(0, 60, 24, 18, '#7a2b2b', 4); else { ctx.beginPath(); ctx.arc(0, 90, 34, Math.PI * 1.15, Math.PI * 1.85); shape(null, 6); }
+    if (o.sweat) ell(110, -100 + (g * 120) % 80, 12, 18, '#74b9ff', 3);
+  }
+  ctx.restore();
+}
+function livingRoom() { ctx.fillStyle = '#81ecec'; ctx.fillRect(-400, -400, W + 800, H + 800); ctx.fillStyle = '#c8a165'; ctx.fillRect(-400, 1500, W + 800, 900); for (let i = 0; i < 8; i++) line(-400 + i * 240, 1500, -400 + i * 240 - 200, 1920, '#b08d57', 4); }
+function plug(x, y) { rr(x - 50, y - 70, 100, 140, 16, '#fff', 6); ell(x - 18, y, 9, 14, '#2d3436', 0); ell(x + 18, y, 9, 14, '#2d3436', 0); }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    livingRoom();
+    // couloir infini vers la prise
+    ctx.save(); ctx.globalAlpha = .25; poly([[200, 1500], [880, 1500], [600, 900], [480, 900]], '#2d3436', 0); ctx.restore();
+    plug(540, 960); txt('🔌', 540, 860, 60, '#000', 'serif');
+    const ma = lw(/maison/i, 'hook');
+    if (lt > ma - .3) popText('... 300 m ...', 540, 1060, 110, '#fff', ma - .3, lt, 0);
+    human(300, 2330, 1.0, g, { expr: 'shock', phone: true });
+    // énorme 1%
+    const b = 1 + Math.max(0, Math.sin(g * 10)) * .08; ctx.save(); ctx.translate(800, 1700); ctx.scale(b, b); rr(-150, -90, 280, 180, 20, null, 10); ctx.restore();
+    ctx.save(); ctx.translate(790, 1700); ctx.scale(b, b); rr(-140, -80, 260, 160, 20, '#fff', 8); rr(120, -30, 24, 60, 6, '#fff', 6); rr(-125, -65, 14, 130, 4, '#ff3838', 0); txt('1 %', 0, 10, 100, '#ff3838', 'Anton'); ctx.restore();
+  },
+  run(lt, d, g) {
+    livingRoom();
+    const ch = lw(/chaussette/i, 'run'), sa = lw(/saltos/i, 'run');
+    // chaussette au sol
+    ctx.save(); ctx.translate(540, 1640); ctx.rotate(.2); rr(-60, -20, 120, 40, 18, '#fff', 5); rr(-60, -20, 30, 40, 0, '#ff3838', 0); ctx.restore();
+    if (lt < sa) { const x = lt < ch ? lerp(-100, 520, clamp(lt / Math.max(.1, ch))) : 520; human(x, 2330, 1.0, g, { pose: 'run', expr: lt > ch ? 'shock' : 'angry' }); }
+    else { const k = clamp((lt - sa) / 1.6); const x = lerp(520, 860, k), y = 2330 - Math.sin(k * Math.PI) * 700; ctx.save(); ctx.translate(x, y - 400); ctx.rotate(k * Math.PI * 6); human(0, 400, .9, g, { expr: 'shock', armL: -2.6, armR: 2.6 }); ctx.restore(); }
+    popText('🧦 !!', 540, 1060, 140, '#fff', ch, lt, -.05, sa - .1);
+    popText('x3 SALTOS', 540, 1060, 150, '#f9ca24', sa, lt, .04);
+  },
+  dying(lt, d, g) {
+    const bl = lw(/blanche/i, 'dying');
+    ctx.fillStyle = '#2d3436'; ctx.fillRect(-400, -400, W + 800, H + 800);
+    if (lt > bl - .3) { const gr = ctx.createRadialGradient(540, 300, 20, 540, 300, 900); gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); for (let i = 0; i < 6; i++) { const a = -1.2 + i * .5; ctx.save(); ctx.globalAlpha = .2; ctx.translate(540, 300); ctx.rotate(a); poly([[0, 0], [-60, 1500], [60, 1500]], '#fff6c8', 0); ctx.restore(); } }
+    phoneGuy(540, 1620, 1.0, g, { dying: true, talk: true, halo: lt > bl });
+    // la coque, en larmes
+    const co = lw(/coque/i, 'dying');
+    if (lt > co - .3) { ctx.save(); ctx.translate(880, 1760); rr(-90, -150, 180, 300, 30, '#fd79a8', 7); rr(-60, -120, 120, 240, 20, '#2d3436', 0); ell(-30, -40, 14, 16, '#fff', 3); ell(30, -40, 14, 16, '#fff', 3); ell(-30, -10 + (g * 80) % 60, 6, 10, '#74b9ff', 0); ell(30, -10 + (g * 80 + 30) % 60, 6, 10, '#74b9ff', 0); ctx.restore(); popText('💔', 880, 1500, 100, '#000', co, lt, 0); }
+    popText('LA LUMIÈRE…', 540, 640, 130, '#2d3436', bl, lt, -.04);
+  },
+  like(lt, d, g) {
+    const gr = ctx.createRadialGradient(540, 1000, 50, 540, 1000, 1200); gr.addColorStop(0, '#ffeaa7'); gr.addColorStop(1, '#636e72'); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800);
+    phoneGuy(540, 1620, 1.0, g, { talk: true, sweat: true });
+    likeButton(lt, lw(/like/i, 'like'), g, 330);
+    popText('DERNIER SOUHAIT 🙏', 540, 640, 100, '#ff3838', lw(/souhait/i, 'like'), lt, -.04);
+  },
+  charger(lt, d, g) {
+    livingRoom();
+    plug(940, 1400);
+    const co = lw(/court/i, 'charger'), ce = lw(/centimètres/i, 'charger');
+    // câble trop court
+    ctx.beginPath(); ctx.moveTo(940, 1440); ctx.quadraticCurveTo(900, 1700, 640, 1700); ctx.lineWidth = 14; ctx.strokeStyle = '#fff'; ctx.stroke();
+    rr(610, 1680, 40, 40, 6, '#b2bec3', 4);
+    human(220, 2330, 1.0, g, { expr: lt > co ? 'shock' : 'neutral', armR: 2.3 + Math.sin(g * 10) * .1 });
+    phoneGuy(470, 1720, .35, g, { dying: true });
+    if (lt > ce - .2) { line(540, 1600, 610, 1600, '#ff3838', 6); line(540, 1580, 540, 1620, '#ff3838', 6); line(610, 1580, 610, 1620, '#ff3838', 6); }
+    popText('TROP COURT', 540, 650, 140, '#ff3838', co, lt, -.04, ce - .1);
+    popText('-2 cm 😭', 540, 650, 150, '#fff', ce, lt, .04);
+  },
+  loop(lt, d, g) {
+    livingRoom();
+    const br = lw(/branches/i, 'loop'), ra = lw(/rallume/i, 'loop');
+    plug(940, 1400);
+    human(300, 2330, 1.0, g, { expr: lt > ra ? 'neutral' : 'angry', armR: 2.0 });
+    phoneGuy(640, 1650, .55, g, { dark: lt < ra, bat: .01 });
+    if (lt > br) { ctx.beginPath(); ctx.moveTo(940, 1440); ctx.quadraticCurveTo(900, 1660, 700, 1660); ctx.lineWidth = 14; ctx.strokeStyle = '#fff'; ctx.stroke(); }
+    popText('⚡ BRANCHÉ', 540, 650, 140, '#2ed573', br, lt, -.04, ra - .1);
+    popText('…', 540, 650, 200, '#fff', ra, lt, 0);
+  },
+};
+</script></body></html>
