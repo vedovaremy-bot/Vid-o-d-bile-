@@ -107,3 +107,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 43 — « Quand ton téléphone est à 1 % » (27 s, boucle, like réclamé par le téléphone) — `video43_court_batterie_1pourcent.mp4`
 ## Vidéo 44 — « Quand tu dis juste un épisode » (27 s, boucle, ni like ni abonne-toi) — `video44_court_juste_un_episode.mp4`
 ## Vidéo 45 — « Le Grille-Pain 3000 » (38 s, machine + plein de caractéristiques, like réclamé par le grille-pain, boucle vers le 4000) — `video45_grille_pain_3000.mp4`
+## Vidéo 46 — « Tu vas chercher le pain en abatteuse » (40 s, engin forestier + caractéristiques, teaser porteur) — `video46_abatteuse_pain.mp4`

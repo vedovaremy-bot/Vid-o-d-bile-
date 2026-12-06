@@ -1,0 +1,167 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "POV : tu vas chercher\nle pain en abatteuse 🌲";
+const YEL = '#f9ca24', ORA = '#e67e22';
+// ---------------------------------------------------------------- l'abatteuse (vue de côté, cabine à droite)
+// o.tx/o.ty : position de la tête (coordonnées locales), o.tilt : inclinaison du châssis, o.cabLevel : cabine reste droite
+function harvester(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.flip ? -1 : 1), s);
+  const vib = o.off ? 0 : Math.sin(g * 40) * 2;
+  ctx.save(); ctx.rotate(o.tilt || 0); ctx.translate(0, vib);
+  // roues (bogies)
+  for (const wx of [-330, -190, 170, 310]) { ell(wx, -70, 72, 72, '#2d3436', 7); ell(wx, -70, 30, 30, '#636e72', 5); for (let k = 0; k < 6; k++) { const a = k * 1.05 + (o.roll || 0); line(wx + Math.cos(a) * 50, -70 + Math.sin(a) * 50, wx + Math.cos(a) * 68, -70 + Math.sin(a) * 68, '#111', 6); } }
+  rr(-400, -110, 140, 30, 10, '#2d3436', 0); rr(130, -110, 220, 30, 10, '#2d3436', 0);
+  // châssis
+  rr(-420, -240, 840, 140, 30, YEL, 7);
+  rr(-420, -330, 330, 120, 24, YEL, 7); // moteur arrière
+  for (let i = 0; i < 4; i++) line(-390 + i * 40, -310, -390 + i * 40, -240, '#c49b10', 6);
+  rr(-360, -400, 30, 80, 6, '#2d3436', 5); // pot d'échappement
+  if (!o.off) for (let i = 0; i < 3; i++) { const k = (g * 1.2 + i / 3) % 1; ctx.save(); ctx.globalAlpha = .5 * (1 - k); ell(-345 + k * 40, -420 - k * 160, 20 + k * 40, 20 + k * 40, '#636e72', 0); ctx.restore(); }
+  ctx.save(); ctx.translate(-150, -170); if (o.flip) ctx.scale(-1, 1); txt('20 T', 0, 0, 60, '#2d3436', 'Anton'); ctx.restore();
+  ctx.restore();
+  // cabine (peut rester à niveau)
+  ctx.save(); if (!o.cabLevel) ctx.rotate(o.tilt || 0); ctx.translate(0, vib);
+  rr(120, -560, 270, 330, 30, YEL, 7); rr(145, -530, 220, 200, 16, '#a6dcef', 5);
+  ctx.save(); ctx.beginPath(); ctx.rect(145, -530, 220, 200); ctx.clip(); human(255, -300 + 470, .42, g, { expr: o.expr || 'neutral', cap: '#e74c3c', ...(o.hextra || {}) }); ctx.restore();
+  rr(145, -530, 220, 200, 16, null, 5);
+  if (o.coffee) { ctx.save(); ctx.translate(330, -345); rr(-22, -40, 44, 50, 6, '#fff', 4); ell(0, -40, 20, 6, '#6d4c41', 0); ctx.restore(); }
+  ctx.restore();
+  // grue (2 bras, IK)
+  ctx.save(); ctx.rotate(o.tilt || 0); ctx.translate(0, vib);
+  const bx = 20, by = -260, L1 = 400, L2 = 380;
+  const tx = o.tx ?? 520, ty = o.ty ?? -420;
+  let dx = tx - bx, dy = ty - by, dist = Math.min(L1 + L2 - 1, Math.hypot(dx, dy));
+  const a0 = Math.atan2(dy, dx), a1 = Math.acos((L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist));
+  const ex = bx + Math.cos(a0 - a1) * L1, ey = by + Math.sin(a0 - a1) * L1;
+  const hx = bx + Math.cos(a0) * dist, hy = by + Math.sin(a0) * dist;
+  rr(-30, -300, 100, 70, 16, '#2d3436', 5);
+  line(bx, by, ex, ey, OUT, 46); line(bx, by, ex, ey, ORA, 34);
+  line(ex, ey, hx, hy, OUT, 38); line(ex, ey, hx, hy, ORA, 26);
+  ell(ex, ey, 26, 26, '#2d3436', 5);
+  // tête d'abattage
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(o.headRot || 0);
+  rr(-70, -20, 140, 190, 22, ORA, 7); ell(-70, 70, 34, 34, '#2d3436', 5); ell(70, 70, 34, 34, '#2d3436', 5);
+  rr(-90, 160, 180, 26, 8, '#b2bec3', 5); // guide de scie
+  if (o.saw) { for (let i = 0; i < 6; i++) line(-90 + ((i * 30 + g * 900) % 180), 160, -84 + ((i * 30 + g * 900) % 180), 186, '#2d3436', 4); }
+  if (o.holding) o.holding();
+  ctx.restore();
+  ctx.restore();
+  ctx.restore();
+}
+function baguette(x, y, len, rot = 0, slices = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  if (!slices) { rr(-len / 2, -22, len, 44, 22, '#e1a95f', 5); for (let i = 0; i < 4; i++) line(-len / 2 + 40 + i * (len - 80) / 3, -14, -len / 2 + 70 + i * (len - 80) / 3, 14, '#a0663a', 5); }
+  else { const w = len / slices; for (let i = 0; i < slices; i++) rr(-len / 2 + i * (w + 6) - slices * 3, -22, w, 44, 6, '#e1a95f', 3); }
+  ctx.restore();
+}
+function country(g, sky1 = '#74b9ff') { sky(sky1, '#dff9fb'); clouds(g); ctx.fillStyle = '#6ab04c'; ctx.fillRect(-400, 1500, W + 800, 900); ctx.fillStyle = '#7f8c8d'; ctx.fillRect(-400, 1760, W + 800, 160); for (let i = 0; i < 8; i++) rr(((i * 200 - g * 80) % 1600 + 1600) % 1600 - 200, 1830, 100, 14, 6, '#fff', 0); }
+function pine(x, y, s, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rr(-20, -120, 40, 120, 6, '#6d4c41', 5); if (!o.bare) for (let i = 0; i < 3; i++) poly([[-130 + i * 25, -100 - i * 110], [0, -260 - i * 110], [130 - i * 25, -100 - i * 110]], '#218c74', 6); else { line(0, -120, 0, -480, '#6d4c41', 26); line(0, -120, 0, -480, OUT, 4); } if (o.deco && !o.bare) { for (let i = 0; i < 7; i++) ell(-80 + (i * 37) % 160, -150 - (i * 61) % 280, 14, 14, ['#ff3838', '#f9ca24', '#0984e3'][i % 3], 3); txt('⭐', 0, -480, 70, '#000', 'serif'); } ctx.restore(); }
+function horse(x, y, s, g, angry) { ctx.save(); ctx.translate(x, y); ctx.scale(-s, s); ell(0, -160, 150, 80, '#a0522d', 6); for (const lx of [-100, -50, 60, 110]) rr(lx - 14, -110, 28, 110, 10, '#a0522d', 5); ctx.save(); ctx.translate(140, -230); ctx.rotate(-.5); rr(-30, -140, 70, 160, 30, '#a0522d', 6); ctx.restore(); ctx.save(); ctx.translate(200, -340); ell(0, 0, 80, 46, '#a0522d', 6); ell(-10, -14, 14, 16, '#fff', 3); ell(-12, -10, 6, 7, '#111', 0); if (angry) line(-34, -36, 6, -26, OUT, 6); ell(60, 10, 8, 8, '#111', 0); poly([[-50, -40], [-40, -80], [-20, -40]], '#a0522d', 5); ctx.restore(); for (let i = 0; i < 5; i++) line(110 + i * 12, -290 + i * 20, 90 + i * 12, -250 + i * 20, '#2d3436', 10); ctx.restore(); }
+function spec(icon, label, val, lt, t0 = 0, col = '#ff3838') {
+  const k = t0 < 0 ? 1 : easeOutBack(clamp((lt - t0) / .35)); if (k <= 0) return;
+  ctx.save(); ctx.translate(540, 440); ctx.scale(k, k); ctx.rotate(-.03);
+  rr(-460, -95, 920, 190, 30, '#fff', 8); rr(-460, -95, 190, 190, 30, col, 8); txt(icon, -365, 6, 100, '#000', 'serif');
+  txt(label.toUpperCase(), 95, -38, 46, '#636e72', 'Anton');
+  let fs = 78; ctx.font = `${fs}px Anton`; const mw = ctx.measureText(val).width; if (mw > 660) fs = Math.floor(fs * 660 / mw); txt(val, 95, 38, fs, '#2d3436', 'Anton');
+  ctx.restore();
+}
+
+window.SCENES = {
+  hook(lt, d, g) {
+    country(g);
+    harvester(480, 1900, 1.0, g, { roll: g * 3, expr: 'neutral', tx: 420, ty: -650 });
+    // baguette dans la tête pour la couverture ? non : panneau
+    ctx.save(); ctx.translate(140, 1500); rr(-10, 0, 20, 260, 4, '#6d4c41', 4); rr(-120, -90, 240, 100, 10, '#fff', 6); txt('🥖 2 km', 0, -38, 48, '#2d3436', 'Anton'); ctx.restore();
+    if (lt > 3.2) spec('🚜', 'Abatteuse', '20 TONNES · 8 ROUES', lt, Math.max(3.2, lw(/tonnes/i, 'hook') - .2), YEL);
+  },
+  engine(lt, d, g) {
+    country(g);
+    const ve = lw(/Vexés/i, 'engine'), vr = lw(/vrais/i, 'engine');
+    if (lt > vr - .3) { for (let i = 0; i < 3; i++) horse(170 + i * 330, 1560 + (i % 2) * 30, .7, g, lt > ve); }
+    harvester(500, 1900, .9, g, { roll: g * 3, expr: 'neutral', hextra: { glasses: true }, tx: 420, ty: -650 });
+    spec('🐎', 'Moteur', '290 CHEVAUX', lt, -1, ORA);
+    popText('😤 VEXÉS', 540, 820, 140, '#a0522d', ve, lt, -.04);
+  },
+  crane(lt, d, g) {
+    sky('#74b9ff', '#dff9fb'); ctx.fillStyle = '#95a5a6'; ctx.fillRect(-400, 1760, W + 800, 160);
+    // boulangerie (étage) à gauche
+    rr(-40, 640, 460, 1130, 6, '#fab1a0', 7); rr(10, 700, 360, 90, 12, '#fff', 5); txt('BOULANGERIE', 190, 748, 50, '#c0392b', 'Anton');
+    rr(80, 860, 220, 200, 10, '#74b9ff', 6);
+    const dsc = lw(/descendre/i, 'crane'), at = lw(/attrapes/i, 'crane');
+    human(190, 1070 + 470 * .5, .5, g, { longHair: true, hair: '#8e6e53', shirt: '#fff', expr: 'neutral', armR: 1.5 });
+    const k = clamp((lt - at + .4) / 1.2), back = clamp((lt - dsc + .6) / 1.0);
+    // cible : fenêtre (x≈250,y≈980) en coordonnées locales de la machine placée en (720,1900) flip
+    const tx = lerp(150, 260, k) - back * 100, ty = lerp(-600, -940, k) + back * 340;
+    harvester(560, 1900, 1.0, g, { flip: true, expr: 'neutral', tx, ty, headRot: 0, holding: k > .9 ? () => baguette(0, 200, 300, 0) : null });
+    if (k < .9) baguette(250, 990, 300, -.2);
+    spec('🏗️', 'Grue', '11 MÈTRES DE PORTÉE', lt, -1, '#0984e3');
+    popText('SANS DESCENDRE 😎', 620, 1400, 90, '#fff', dsc, lt, .04);
+  },
+  head(lt, d, g) {
+    country(g, '#a29bfe');
+    const se = lw(/secondes/i, 'head'), tr = lw(/tranches/i, 'head'), bg = lw(/baguette/i, 'head');
+    if (lt < bg - .2) {
+      const cut = lt > se - .3; pine(780, 1700, 1.2, { bare: false });
+      harvester(380, 1900, .8, g, { tx: 500, ty: -500, saw: cut });
+      if (cut) { ctx.save(); ctx.translate(780, 1550); ctx.rotate(clamp((lt - se) / .6) * 1.4); pine(0, 0, 1.0); ctx.restore(); popText('2 SECONDES ⏱️', 540, 820, 130, '#fff', se, lt, -.04); }
+    } else {
+      harvester(380, 1900, .8, g, { tx: 500, ty: -560, saw: lt < tr + 1.2 });
+      const sl = lt > tr ? 24 : 0;
+      baguette(540, 1020, 420, 0, sl);
+      popText('24 TRANCHES', 540, 760, 140, YEL, tr, lt, -.04);
+    }
+    spec('🪚', 'Tête d\'abattage', 'COUPE UN ARBRE EN 2 S', lt, -1, '#ff3838');
+  },
+  computer(lt, d, g) {
+    ctx.fillStyle = '#2d3436'; ctx.fillRect(-400, -400, W + 800, H + 800);
+    const ce = lw(/centimètre/i, 'computer'), co = lw(/Conforme/i, 'computer'), bg = lw(/baguette/i, 'computer');
+    // écran de bord
+    rr(90, 620, 900, 560, 30, '#111', 8); rr(120, 650, 840, 500, 16, '#0a3d62', 0);
+    txt('MESURE BILLE', 540, 710, 50, '#7bed9f', 'Anton');
+    if (lt < bg - .1) { ctx.save(); ctx.translate(540, 900); rr(-320, -50, 640, 100, 50, '#a0663a', 5); ell(320, 0, 50, 50, '#e1a95f', 5); ctx.restore(); txt('Ø 42 cm · 4,20 m', 540, 1060, 54, '#fff', 'Mont'); }
+    else { baguette(540, 900, 620, 0); const v = Math.min(65, Math.floor(clamp((lt - bg) / 1.4) * 65)); txt(v + ' cm', 540, 1060, 80, '#fff', 'Anton'); line(230, 980, 850, 980, '#7bed9f', 5); }
+    human(540, 2330, 1.0, g, { expr: lt > co ? 'shock' : 'neutral', cap: '#e74c3c', armR: 1.3 });
+    if (lt > co) { ctx.save(); const k = easeOutBack(clamp((lt - co) / .3)); ctx.translate(800, 780); ctx.scale(k, k); ctx.rotate(.15); rr(-150, -60, 300, 120, 16, null, 10); ctx.strokeStyle = '#2ed573'; txt('CONFORME ✅', 0, 6, 54, '#2ed573', 'Anton', 'center', 8); ctx.restore(); }
+    spec('💻', 'Ordinateur de bord', 'MESURE AU CENTIMÈTRE', lt, -1, '#2ed573');
+  },
+  cabin(lt, d, g) {
+    country(g);
+    const fo = lw(/fossé/i, 'cabin');
+    const tilt = lt > fo - .3 ? -clamp((lt - fo + .3) / .6) * .32 : 0;
+    // fossé
+    ctx.save(); ctx.fillStyle = '#4b6584'; ctx.beginPath(); ctx.moveTo(300, 1760); ctx.quadraticCurveTo(700, 1990, 1100, 1760); ctx.fill(); ctx.restore();
+    harvester(560, 1900, .9, g, { tilt, cabLevel: true, coffee: true, expr: 'neutral', tx: 400, ty: -600, hextra: { glasses: true } });
+    // zoom sur le café
+    ctx.save(); ctx.translate(820, 820); ell(0, 0, 170, 170, '#fff', 8); rr(-60, -50, 120, 130, 14, '#fff', 6); ctx.beginPath(); ctx.arc(60, 10, 34, -1.3, 1.3); shape(null, 8); ell(0, -50, 56, 12, '#6d4c41', 0); txt('☕', 0, -110, 50, '#000', 'serif'); ctx.restore();
+    popText('0 MM 🤌', 300, 820, 130, '#fff', lw(/millimètre/i, 'cabin'), lt, -.05);
+    spec('🛋️', 'Cabine nivelante', 'TOUJOURS À PLAT', lt, -1, '#6c5ce7');
+  },
+  end(lt, d, g) {
+    const sa = lw(/sapin/i, 'end'), po = lw(/porteur/i, 'end');
+    if (lt < po - .5) {
+      sky('#2c3e50', '#636e72'); ctx.fillStyle = '#dfe6e9'; ctx.fillRect(-400, 1760, W + 800, 160);
+      for (let i = 0; i < 30; i++) { const h1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1; ell(h1 * W, ((g * 60 + h1 * 1900) % 1900), 6, 6, '#fff', 0); }
+      rr(560, 760, 500, 1000, 6, '#dfe6e9', 7); rr(610, 820, 400, 100, 10, '#2d3436', 0); txt('MAIRIE', 810, 872, 64, '#fff', 'Anton'); line(810, 760, 810, 620, OUT, 6); rr(810, 620, 90, 60, 0, '#0984e3', 3);
+      pine(300, 1760, 1.3, { deco: true, bare: lt > sa + .3 });
+      if (lt > sa + .3) { for (let i = 0; i < 6; i++) { ctx.save(); ctx.translate(120 + i * 90, 1720 - (i % 2) * 20); ctx.rotate(i); poly([[-60, 0], [0, -30], [60, 0]], '#218c74', 4); ctx.restore(); } for (let i = 0; i < 5; i++) ell(150 + i * 80, 1740, 12, 12, ['#ff3838', '#f9ca24', '#0984e3'][i % 3], 3); }
+      harvester(820, 1900, .7, g, { flip: true, tx: 700, ty: -650, saw: lt > sa && lt < sa + 1, expr: lt > sa + .3 ? 'shock' : 'neutral' });
+      popText('LE SAPIN DE LA MAIRIE 🎄', 540, 820, 86, '#ff3838', sa + .3, lt, -.04);
+      if (lt < sa) spec('🥖', 'Bilan', 'PAIN LIVRÉ ✅', lt, -1, '#2ed573');
+    } else {
+      sky('#fdcb6e', '#ffeaa7'); ctx.fillStyle = '#6ab04c'; ctx.fillRect(-400, 1500, W + 800, 900);
+      const k = easeOutBack(clamp((lt - po + .5) / .4));
+      ctx.save(); ctx.translate(540, 820); ctx.scale(k, k); ctx.rotate(-.05); rr(-420, -150, 840, 300, 40, '#2d3436', 8); txt('DEMAIN 🥐', 0, -60, 70, YEL, 'Anton'); txt('EN PORTEUR', 0, 60, 120, '#fff', 'Anton'); ctx.restore();
+      human(540, 2330, 1.0, g, { expr: 'neutral', cap: '#e74c3c', armR: 1.5 });
+    }
+  },
+};
+</script></body></html>

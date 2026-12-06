@@ -1,0 +1,35 @@
+{
+  "title": "Chercher le pain en abatteuse",
+  "format": "court-machine",
+  "length_scale": 0.8,
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",     "text": "Ce matin, tu vas chercher le pain... en *abatteuse*. Vingt *tonnes*. Huit *roues*."},
+    {"scene": "engine",   "text": "Deux cent quatre-vingt-dix *chevaux*. Les vrais chevaux du pré te regardent passer. *Vexés*."},
+    {"scene": "crane",    "text": "Grue de onze *mètres*. Tu attrapes la baguette par la fenêtre de la boulangerie. Sans *descendre*."},
+    {"scene": "head",     "text": "La tête d'abattage coupe un arbre en deux *secondes*. Ta baguette ? Vingt-quatre *tranches*. Toutes pareilles."},
+    {"scene": "computer", "text": "L'ordinateur de bord mesure chaque bille au *centimètre*. Ta baguette : soixante-cinq centimètres. *Conforme*."},
+    {"scene": "cabin",    "text": "Cabine nivelante : même penché dans le *fossé*, ton café bouge pas d'un *millimètre*."},
+    {"scene": "end",      "text": "Bilan : le pain est livré. Mais t'as ébranché le *sapin de Noël* de la *mairie*. Demain, les croissants... en *porteur*."}
+  ],
+  "sfx": [
+    {"word": "abatteuse", "type": "engine", "dur": 2.5, "gain": 0.6},
+    {"word": "tonnes", "type": "thud", "gain": 0.7},
+    {"word": "roues", "type": "honk", "gain": 0.5},
+    {"word": "chevaux", "in": "engine", "n": 0, "type": "engine", "dur": 1.5, "gain": 0.7},
+    {"word": "Vexés", "type": "sad_trombone", "gain": 0.5},
+    {"word": "mètres", "in": "crane", "type": "whoosh", "gain": 0.6},
+    {"word": "baguette", "in": "crane", "type": "squeak", "gain": 0.5},
+    {"word": "descendre", "type": "ding", "gain": 0.5},
+    {"word": "secondes", "in": "head", "type": "buzz", "dur": 1.0, "gain": 0.6},
+    {"word": "tranches", "type": "crunch", "gain": 0.8, "repeat": 4, "gap": 0.1},
+    {"word": "centimètre", "type": "tick", "dur": 0.8, "gain": 0.5},
+    {"word": "Conforme", "type": "ding", "gain": 0.6},
+    {"word": "fossé", "type": "creak", "gain": 0.6},
+    {"word": "millimètre", "type": "slurp", "gain": 0.6},
+    {"word": "livré", "type": "applause", "dur": 1.0, "gain": 0.4},
+    {"word": "sapin", "type": "crack", "gain": 0.7},
+    {"word": "mairie", "type": "siren", "dur": 1.5, "gain": 0.4},
+    {"word": "porteur", "type": "drumroll", "dur": 1.0, "gain": 0.5}
+  ]
+}
