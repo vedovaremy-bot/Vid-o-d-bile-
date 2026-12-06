@@ -1,0 +1,30 @@
+{
+  "title": "Juste un épisode",
+  "format": "court-boucle",
+  "length_scale": 0.8,
+  "tail": 0.15,
+  "segments": [
+    {"scene": "hook",  "text": "Juste *un épisode*. Ça, c'est ce que tu te dis à dix heures du soir."},
+    {"scene": "three", "text": "Trois heures du matin. Saison *quatre*. Tu connais le prénom du *chien* du voisin du héros."},
+    {"scene": "tv",    "text": "La télé te demande : êtes-vous toujours là ? Tu réponds *oui*. Elle *soupire*."},
+    {"scene": "sun",   "text": "Le soleil se lève. Un *coq* passe la tête par la fenêtre : sérieux ? T'as *pas dormi* ?"},
+    {"scene": "off",   "text": "La télé s'éteint toute seule. Elle dit : moi, je vais me *coucher*. Bonne nuit."},
+    {"scene": "loop",  "text": "Le soir suivant, tu t'installes. Et tu te dis..."}
+  ],
+  "sfx": [
+    {"word": "épisode", "in": "hook", "type": "ding", "gain": 0.5},
+    {"word": "soir", "in": "hook", "type": "tick", "dur": 1.0, "gain": 0.4},
+    {"word": "Trois", "type": "tick", "dur": 1.2, "gain": 0.5},
+    {"word": "quatre", "type": "whoosh", "gain": 0.6},
+    {"word": "chien", "type": "squeak", "gain": 0.5},
+    {"word": "demande", "type": "ding", "gain": 0.5},
+    {"word": "oui", "type": "pop", "gain": 0.6},
+    {"word": "soupire", "type": "wind", "dur": 1.0, "gain": 0.5},
+    {"word": "soleil", "type": "birds", "dur": 2.5, "gain": 0.5},
+    {"word": "coq", "type": "honk", "gain": 0.6},
+    {"word": "dormi", "type": "sad_trombone", "gain": 0.4},
+    {"word": "éteint", "type": "zip", "gain": 0.6},
+    {"word": "coucher", "type": "snore", "dur": 1.5, "gain": 0.5},
+    {"word": "installes", "type": "thud", "gain": 0.5}
+  ]
+}

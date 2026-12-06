@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "Quand tu dis\n« juste un épisode »";
+const TX = 640, TY = 820;
+function bg(level) { // 0 = soir, 1 = nuit, 2 = matin
+  const wall = ['#6c5ce7', '#2d3436', '#ffeaa7'][level];
+  ctx.fillStyle = wall; ctx.fillRect(-400, -400, W + 800, H + 800);
+  ctx.fillStyle = ['#4b3b8f', '#1e272e', '#c8a165'][level]; ctx.fillRect(-400, 1500, W + 800, 900);
+  // fenêtre
+  rr(40, 520, 220, 280, 10, '#fff', 6); rr(54, 534, 192, 252, 4, level === 2 ? '#fdcb6e' : '#0c2461', 0);
+  if (level === 2) ell(150, 700, 50, 50, '#ff9f43', 0); else { ell(170, 600, 30, 30, '#f5f6fa', 0); ell(185, 592, 26, 26, '#0c2461', 0); }
+  line(150, 534, 150, 786, '#fff', 6);
+}
+function tv(g, o = {}) {
+  ctx.save(); ctx.translate(TX, TY);
+  if (o.yawn) ctx.scale(1, 1 + Math.sin(g * 2) * .02);
+  line(-80, 250, -140, 330, OUT, 10); line(80, 250, 140, 330, OUT, 10);
+  rr(-330, -260, 660, 510, 30, '#2d3436', 8);
+  if (o.off) rr(-300, -230, 600, 450, 14, '#111', 0);
+  else {
+    const flick = ['#e17055', '#0984e3', '#00b894', '#fdcb6e'][Math.floor(g * 2) % 4];
+    rr(-300, -230, 600, 450, 14, o.face ? '#74b9ff' : flick, 0);
+    if (!o.face) { ctx.save(); ctx.globalAlpha = .5; human(0, 230, .38, g, { expr: 'shock', armL: -2.4, armR: 2.4 }); ctx.restore(); }
+  }
+  if (o.face) {
+    const sleepy = o.sleepy;
+    if (sleepy) { line(-130, -40, -60, -40, OUT, 8); line(60, -40, 130, -40, OUT, 8); }
+    else { ell(-95, -40, 40, o.tired ? 18 : 44, '#fff', 6); ell(95, -40, 40, o.tired ? 18 : 44, '#fff', 6); ell(-92, -34, 16, o.tired ? 10 : 18, '#111', 0); ell(98, -34, 16, o.tired ? 10 : 18, '#111', 0); if (o.tired) { line(-140, -66, -50, -66, OUT, 6); line(140, -66, 50, -66, OUT, 6); } }
+    if (o.talk && Math.sin(g * 16) > 0) ell(0, 90, 40, 28, '#7a2b2b', 5); else line(-50, 90, 50, 90, OUT, 7);
+    ctx.save(); ctx.globalAlpha = .5; ell(-150, 40, 26, 14, '#ff7675', 0); ell(150, 40, 26, 14, '#ff7675', 0); ctx.restore();
+  }
+  ctx.restore();
+}
+function couch(g, o = {}) {
+  sofa(540, 2120, 1.3);
+  human(540, 2330, 1.0, g, { expr: o.expr || 'neutral', ...(o.extra || {}) });
+  // bol de chips
+  ctx.save(); ctx.translate(860, 1890); ell(0, 0, 90, 40, '#e17055', 5); for (let i = 0; i < 5; i++) ell(-50 + i * 25, -20, 22, 12, '#f9ca24', 3); ctx.restore();
+}
+function clock(label, col = '#ff3838') { rr(780, 1380, 260, 110, 18, '#111', 0); txt(label, 910, 1438, 70, col, 'Anton'); }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    bg(0); tv(g); couch(g, { extra: { armR: 1.3 } });
+    clock('22:00', '#2ed573');
+    popText('1 ÉPISODE ☝️', 540, 1060, 140, '#fff', lw(/épisode/i, 'hook'), lt, -.04);
+  },
+  three(lt, d, g) {
+    bg(1); tv(g);
+    // lueur bleue
+    ctx.save(); ctx.globalAlpha = .25 + Math.sin(g * 9) * .05; ctx.fillStyle = '#74b9ff'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    couch(g, { expr: 'shock', extra: { glasses: false } });
+    // cernes
+    ctx.save(); ctx.translate(540, 2330 - 790); ell(-40, 58, 26, 7, '#a29bfe', 0); ell(40, 58, 26, 7, '#a29bfe', 0); ctx.restore();
+    clock('03:00');
+    popText('SAISON 4', 540, 440, 150, '#ff3838', lw(/quatre/i, 'three'), lt, -.04, lw(/chien/i, 'three') - .1);
+    popText('🐶 = GÉRARD', 540, 440, 140, '#fff', lw(/chien/i, 'three'), lt, .04);
+  },
+  tv(lt, d, g) {
+    bg(1);
+    const ou = lw(/oui/i, 'tv'), so = lw(/soupire/i, 'tv');
+    tv(g, { face: true, talk: lt < ou || (lt > so - .2 && lt < so + .5), tired: lt > so - .2 });
+    couch(g, { expr: 'neutral', extra: { armR: lt > ou - .2 ? 2.4 : .15 } });
+    bubble(TX, 300, 620, 130, 'ÊTES-VOUS TOUJOURS LÀ ?', 46, 0, -.2, lt, ou - .2);
+    popText('OUI 👍', 540, 440, 150, '#2ed573', ou, lt, -.04, so - .1);
+    popText('PFFFF…', 540, 440, 150, '#fff', so, lt, .04);
+  },
+  sun(lt, d, g) {
+    bg(2); tv(g);
+    couch(g, { expr: 'shock' });
+    ctx.save(); ctx.translate(540, 2330 - 790); ell(-40, 58, 26, 7, '#a29bfe', 0); ell(40, 58, 26, 7, '#a29bfe', 0); ctx.restore();
+    clock('07:00', '#ff9f43');
+    const co = lw(/coq/i, 'sun');
+    if (lt > co - .3) {
+      ctx.save(); ctx.translate(150, 760 - clamp((lt - co + .3) / .4) * 120);
+      ctx.beginPath(); ctx.rect(-96, -400, 192, 426); ctx.clip();
+      ell(0, 60, 70, 80, '#fff', 5); ell(0, -30, 50, 50, '#fff', 5);
+      for (let i = -1; i <= 1; i++) ell(i * 22, -84, 16, 24, '#e74c3c', 3);
+      poly([[38, -30], [76, -20], [38, -8]], '#f39c12', 4); ell(10, -40, 9, 10, '#111', 0); ell(30, 0, 10, 16, '#e74c3c', 3);
+      ctx.restore();
+      bubble(500, 300, 520, 130, 'SÉRIEUX ?! 🐓', 56, -300, co + .3, lt, lw(/dormi/i, 'sun') - .3);
+    }
+    popText('T\'AS PAS DORMI ?', 540, 440, 120, '#ff3838', lw(/dormi/i, 'sun') - .3, lt, -.04);
+  },
+  off(lt, d, g) {
+    bg(2);
+    const et = lw(/éteint/i, 'off'), cc = lw(/coucher/i, 'off');
+    tv(g, { face: lt > et + .3, off: lt < et + .3 && lt > et, sleepy: lt > cc, talk: lt > et + .3 && lt < cc + 1.2, yawn: true });
+    if (lt > cc) { ctx.save(); ctx.translate(TX + 260, 360); for (let i = 0; i < 3; i++) txt('Z', i * 50, -i * 60 - ((g * 40) % 30), 60 + i * 20, '#2d3436', 'Anton'); ctx.restore(); ctx.save(); ctx.translate(TX, TY - 250); poly([[-150, 0], [0, -130], [150, 0]], '#0984e3', 6); ell(0, -140, 24, 24, '#fff', 4); ctx.restore(); }
+    couch(g, { expr: 'shock' });
+    clock('07:12', '#ff9f43');
+    popText('BONNE NUIT 😴', 540, 440, 140, '#fff', lw(/nuit/i, 'off'), lt, -.04);
+  },
+  loop(lt, d, g) {
+    bg(0); tv(g);
+    const ins = lw(/installes/i, 'loop');
+    couch(g, { expr: 'neutral', extra: { armR: 1.3 } });
+    clock('22:00', '#2ed573');
+    popText('LE SOIR SUIVANT…', 540, 440, 120, '#fff', -1, lt, -.04, ins + .8);
+    popText('😏', 540, 440, 200, '#000', ins + .8, lt, 0);
+  },
+};
+</script></body></html>

@@ -105,3 +105,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 41 — « Quand tu dis j'arrive dans 5 min » (29 s, boucle, like réclamé par la chaussette) — `video41_court_jarrive_5_minutes.mp4`
 ## Vidéo 42 — « Quand le prof dit mettez-vous par deux » (28 s, boucle, abonne-toi par le squelette) — `video42_court_par_deux.mp4`
 ## Vidéo 43 — « Quand ton téléphone est à 1 % » (27 s, boucle, like réclamé par le téléphone) — `video43_court_batterie_1pourcent.mp4`
+## Vidéo 44 — « Quand tu dis juste un épisode » (27 s, boucle, ni like ni abonne-toi) — `video44_court_juste_un_episode.mp4`
