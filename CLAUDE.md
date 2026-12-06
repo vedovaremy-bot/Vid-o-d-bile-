@@ -28,3 +28,6 @@
 - **Série interactive « Zombies »** (vidéo 38 = épisode 1) : chaque épisode finit sur un CHOIX (🏠 maison / 🏢 immeuble…) et
   « ton commentaire décide de la suite ». L'épisode suivant reprend le choix le plus liké en commentaire (l'utilisateur me le dit).
   Voix ElevenLabs pour cette série (demande de l'utilisateur), badge « ÉPISODE N », fin sur choix + compte à rebours (pas de boucle).
+- **Série « engins » (abatteuse, porteur, pelle, bull, tracteur…)** : toujours citer une **vraie marque + modèle**
+  (ex. « une abatteuse Ponsse Scorpion King », porteur Ponsse / John Deere, pelle Caterpillar, tracteur Fendt…), dans la voix
+  et sur les fiches à l'écran, avec des caractéristiques **vérifiées** du modèle (WebSearch avant d'écrire le script).
