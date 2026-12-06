@@ -1,0 +1,37 @@
+{
+  "title": "Le Grille-Pain 3000",
+  "format": "court-machine",
+  "length_scale": 0.8,
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",   "text": "Voici le *Grille-Pain 3000*. Il fait absolument *tout*. Regarde."},
+    {"scene": "power",  "text": "Puissance : neuf mille *watts*. Quand tu le branches, tout le quartier tombe en *panne*."},
+    {"scene": "alarm",  "text": "Fonction réveil : à sept heures pile, il te tire une *tartine* dans la *figure*."},
+    {"scene": "wifi",   "text": "Il a le *wifi*. Il like tes photos de *deux mille dix-sept*. Et il te regarde : toi aussi, lâche-moi un *like*."},
+    {"scene": "sport",  "text": "Mode sport : il fait cinquante *pompes*. Toi ? *Zéro*."},
+    {"scene": "specs",  "text": "Batterie : trois *semaines*. Garantie : deux *minutes*. Prix : un *rein*."},
+    {"scene": "bread",  "text": "Et le pain ? Tu mets une tranche... elle ressort *congelée*."},
+    {"scene": "loop",   "text": "Tu le rapportes au magasin. Le vendeur sourit : voici le *Grille-Pain 4000*."}
+  ],
+  "sfx": [
+    {"word": "3000", "type": "magic", "gain": 0.6},
+    {"word": "Regarde", "type": "drumroll", "dur": 0.8, "gain": 0.5},
+    {"word": "watts", "type": "buzz", "dur": 1.0, "gain": 0.5},
+    {"word": "panne", "type": "explosion", "gain": 0.6},
+    {"word": "heures", "in": "alarm", "type": "alarm", "dur": 1.2, "gain": 0.5},
+    {"word": "tartine", "type": "boing", "gain": 0.7},
+    {"word": "figure", "type": "punch", "gain": 0.8},
+    {"word": "wifi", "type": "ding", "gain": 0.5},
+    {"word": "dix-sept", "type": "pop", "gain": 0.6, "repeat": 3, "gap": 0.15},
+    {"word": "like", "in": "wifi", "type": "pop", "gain": 0.7},
+    {"word": "pompes", "type": "clank", "gain": 0.5, "repeat": 5, "gap": 0.18},
+    {"word": "Zéro", "type": "sad_trombone", "gain": 0.5},
+    {"word": "semaines", "type": "ding", "gain": 0.5},
+    {"word": "minutes", "type": "tick", "dur": 0.8, "gain": 0.5},
+    {"word": "rein", "type": "cash", "gain": 0.7},
+    {"word": "tranche", "type": "zip", "gain": 0.6},
+    {"word": "congelée", "type": "crack", "gain": 0.7},
+    {"word": "rapportes", "type": "footsteps", "dur": 1.2, "gain": 0.5},
+    {"word": "4000", "type": "magic", "gain": 0.6}
+  ]
+}

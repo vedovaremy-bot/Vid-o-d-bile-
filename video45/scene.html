@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "La machine qui fait TOUT\n(sauf son travail)";
+// ---------------------------------------------------------------- le grille-pain
+function toaster(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); if (o.rot) ctx.rotate(o.rot);
+  const hop = o.hop ? Math.abs(Math.sin(g * 8)) * 30 : 0; ctx.translate(0, -hop);
+  // pieds
+  rr(-170, -20, 60, 30, 10, '#2d3436', 4); rr(110, -20, 60, 30, 10, '#2d3436', 4);
+  // bras
+  const aL = o.armL ?? .4, aR = o.armR ?? -.4;
+  for (const [sx, a] of [[-1, aL], [1, aR]]) { ctx.save(); ctx.translate(sx * 230, -200); ctx.rotate(a * sx); line(0, 0, sx * 90, 60, OUT, 14); ell(sx * 95, 64, 22, 22, '#fff', 5); ctx.restore(); }
+  // corps chromé
+  const gr = ctx.createLinearGradient(-240, -380, 240, 0); gr.addColorStop(0, '#dfe6e9'); gr.addColorStop(.5, '#ffffff'); gr.addColorStop(1, '#b2bec3');
+  ctx.beginPath(); ctx.roundRect(-240, -380, 480, 380, 70); ctx.fillStyle = gr; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = OUT; ctx.stroke();
+  rr(-150, -400, 110, 40, 12, '#2d3436', 0); rr(40, -400, 110, 40, 12, '#2d3436', 0);
+  if (o.bread) { rr(-140, -470 + (o.breadY || 0), 90, 90, 18, o.frozen ? '#c7ecee' : '#e1a95f', 5); rr(50, -470 + (o.breadY || 0), 90, 90, 18, o.frozen ? '#c7ecee' : '#e1a95f', 5); }
+  rr(240, -260, 30, 120, 10, '#2d3436', 0); rr(250, -230 + (o.lever ? 60 : 0), 60, 30, 10, '#ff3838', 5);
+  // logo
+  rr(-110, -90, 220, 50, 10, '#2d3436', 0); txt('3000', 0, -63, 36, '#f9ca24', 'Anton');
+  // visage
+  const ey = -230;
+  if (o.cool) { rr(-160, ey - 40, 140, 60, 14, '#111', 0); rr(20, ey - 40, 140, 60, 14, '#111', 0); line(-20, ey - 20, 20, ey - 20, '#111', 8); }
+  else { ell(-80, ey, 34, o.squint ? 10 : 38, '#fff', 6); ell(80, ey, 34, o.squint ? 10 : 38, '#fff', 6); ell(-76 + (o.look || 0), ey + 6, 14, o.squint ? 6 : 16, '#111', 0); ell(84 + (o.look || 0), ey + 6, 14, o.squint ? 6 : 16, '#111', 0); }
+  if (o.angry) { line(-120, ey - 60, -50, ey - 40, OUT, 7); line(120, ey - 60, 50, ey - 40, OUT, 7); }
+  if (o.talk && Math.sin(g * 16) > 0) ell(0, -140, 34, 24, '#7a2b2b', 5); else { ctx.beginPath(); ctx.arc(0, -170, 40, .2, Math.PI - .2); shape(null, 7); }
+  ctx.restore();
+}
+function shop() { ctx.fillStyle = '#dff9fb'; ctx.fillRect(-400, -400, W + 800, H + 800); for (let i = 0; i < 12; i++) line(-400 + i * 160, 0, -400 + i * 160, 1500, 'rgba(0,0,0,.04)', 40); ctx.fillStyle = '#b2bec3'; ctx.fillRect(-400, 1500, W + 800, 900); }
+function pedestal() { rr(240, 1080, 600, 70, 20, '#6c5ce7', 7); }
+function kitchen() { ctx.fillStyle = '#ffeaa7'; ctx.fillRect(-400, -400, W + 800, H + 800); for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) rr(c * 140 - 20, 1150 + r * 90 - 600, 130, 80, 6, 'rgba(255,255,255,.35)', 0); ctx.fillStyle = '#a0785a'; ctx.fillRect(-400, 1500, W + 800, 900); rr(60, 1080, 960, 60, 10, '#8d6e63', 6); }
+// étiquette de caractéristique
+function spec(icon, label, val, lt, t0 = 0, col = '#ff3838') {
+  const k = t0 < 0 ? 1 : easeOutBack(clamp((lt - t0) / .35)); if (k <= 0) return;
+  ctx.save(); ctx.translate(540, 440); ctx.scale(k, k); ctx.rotate(-.03);
+  rr(-460, -95, 920, 190, 30, '#fff', 8); rr(-460, -95, 190, 190, 30, col, 8); txt(icon, -365, 6, 100, '#000', 'serif');
+  txt(label.toUpperCase(), 95, -38, 46, '#636e72', 'Anton'); let fs = 78; ctx.font = `${fs}px Anton`; const mw = ctx.measureText(val).width; if (mw > 660) fs = Math.floor(fs * 660 / mw); txt(val, 95, 38, fs, '#2d3436', 'Anton');
+  ctx.restore();
+}
+function shine(g) { for (let i = 0; i < 8; i++) { const a = g * 1.4 + i * .8; txt('✦', 540 + Math.cos(a) * 360, 850 + Math.sin(a) * 260, 40 + (i % 3) * 14, '#f9ca24', 'serif'); } }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    shop(); ctx.save(); ctx.globalAlpha = .5; const gr = ctx.createRadialGradient(540, 860, 40, 540, 860, 600); gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.restore();
+    shine(g); pedestal(); toaster(540, 1080, 1.0, g, { talk: false, cool: true });
+    human(260, 2330, .95, g, { expr: 'shock' });
+    popText('TOUT 😎', 820, 1580, 120, '#6c5ce7', lw(/tout/i, 'hook'), lt, .08);
+  },
+  power(lt, d, g) {
+    const pa = lw(/panne/i, 'power');
+    const dark = lt > pa;
+    kitchen(); toaster(540, 1080, 1.0, g, { lever: lt > lw(/branches/i, 'power'), squint: true });
+    if (lt > lw(/watts/i, 'power') && !dark) for (let i = 0; i < 6; i++) { const a = i * 1.05 + g * 3; line(540 + Math.cos(a) * 280, 880 + Math.sin(a) * 220, 540 + Math.cos(a + .2) * 360, 880 + Math.sin(a + .3) * 290, '#f9ca24', 10); }
+    human(260, 2330, .95, g, { expr: dark ? 'shock' : 'neutral' });
+    if (dark) { ctx.save(); ctx.globalAlpha = .82; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.restore(); ell(460, 830, 30, 16, '#fff', 0); ell(620, 830, 30, 16, '#fff', 0); ell(220, 1560, 20, 12, '#fff', 0); ell(300, 1560, 20, 12, '#fff', 0); popText('PANNE GÉNÉRALE', 540, 1440, 110, '#f9ca24', pa, lt, -.04); }
+    spec('⚡', 'Puissance', '9 000 WATTS', lt, lw(/Puissance/i, 'power') - .2, '#f9ca24');
+  },
+  alarm(lt, d, g) {
+    ctx.fillStyle = '#a29bfe'; ctx.fillRect(-400, -400, W + 800, H + 800); ctx.fillStyle = '#6c5ce7'; ctx.fillRect(-400, 1500, W + 800, 900);
+    const ta = lw(/tartine/i, 'alarm'), fi = lw(/figure/i, 'alarm');
+    rr(60, 1080, 400, 60, 10, '#8d6e63', 6); toaster(260, 1080, .7, g, { angry: true, lever: lt > ta });
+    // lit + toi
+    rr(380, 1720, 700, 240, 30, '#6d4c41', 7); rr(420, 1650, 640, 140, 40, '#fff', 6);
+    human(700, 2330, .95, g, { expr: lt > fi ? 'shock' : 'sleep' });
+    if (lt > ta && lt < fi + .2) { const k = clamp((lt - ta) / Math.max(.2, fi - ta)); const x = lerp(260, 700, k), y = lerp(780, 1560, k) - Math.sin(k * Math.PI) * 400; ctx.save(); ctx.translate(x, y); ctx.rotate(k * 12); rr(-60, -60, 120, 120, 20, '#e1a95f', 6); ctx.restore(); }
+    if (lt > fi) { ctx.save(); ctx.translate(700, 1560); rr(-70, -70, 140, 140, 22, '#e1a95f', 6); ell(-25, -10, 10, 10, '#a0663a', 0); ctx.restore(); popText('PAF !', 760, 1430, 120, '#ff3838', fi, lt, .08); }
+    rr(820, 600, 200, 100, 16, '#111', 0); txt('07:00', 920, 654, 60, '#ff3838', 'Anton');
+    spec('⏰', 'Fonction réveil', 'TIR DE TARTINE', lt, lw(/Fonction/i, 'alarm') - .2, '#e17055');
+  },
+  wifi(lt, d, g) {
+    kitchen();
+    const lk = lw(/like/i, 'wifi', 1), ph = lw(/photos/i, 'wifi');
+    const asking = lt > lw(/regarde/i, 'wifi') - .2;
+    if (!asking) {
+      toaster(540, 1080, 1.0, g, { talk: false, look: 20 });
+      // l'ex... non : TES photos de 2017
+      if (lt > ph - .2) { ctx.save(); ctx.translate(850, 1640); ctx.rotate(.06); rr(-170, -170, 340, 340, 20, '#fff', 7); rr(-150, -150, 300, 230, 6, '#74b9ff', 0); human(0, 300, .32, g, { expr: 'neutral', hair: '#2d3436', cap: '#e17055' }); txt('2017', 0, 130, 50, '#2d3436', 'Anton'); ctx.restore(); for (let i = 0; i < 3; i++) if (lt > ph + .3 + i * .2) heart(700 + i * 120, 1420 - ((lt - ph - i * .2) * 80) % 120, 34, '#ff3838', 4); }
+      human(260, 2330, .95, g, { expr: lt > ph ? 'shock' : 'neutral' });
+    } else {
+      const gr = ctx.createRadialGradient(540, 1000, 50, 540, 1000, 1200); gr.addColorStop(0, '#ffeaa7'); gr.addColorStop(1, '#e17055'); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800);
+      toaster(540, 2000, 1.6, g, { talk: true, armR: 1.6 });
+      likeButton(lt, lk, g, 790);
+    }
+    spec('📶', 'Wifi intégré', 'LIKE TES VIEILLES PHOTOS', lt, lw(/wifi/i, 'wifi') - .3, '#0984e3');
+  },
+  sport(lt, d, g) {
+    shop();
+    const ze = lw(/Zéro/i, 'sport');
+    const n = Math.min(50, Math.floor(clamp((lt - .3) / Math.max(.5, ze - .5)) * 50));
+    const push = Math.sin(g * 14);
+    ctx.save(); ctx.translate(380, 1450); ctx.rotate(-Math.PI / 2 + .05); toaster(0, 0, .6, g, { armL: 1.5 + push * .4, armR: -1.5 - push * .4, squint: true }); ctx.restore();
+    rr(700, 900, 260, 150, 20, '#111', 0); txt(String(n), 830, 980, 100, '#2ed573', 'Anton');
+    human(780, 2330, .95, g, { expr: lt > ze ? 'sad' : 'neutral' });
+    if (lt > ze) { rr(580, 1430, 200, 90, 16, '#111', 0); txt('0', 680, 1478, 70, '#ff3838', 'Anton'); }
+    spec('💪', 'Mode sport', '50 POMPES', lt, lw(/sport/i, 'sport') - .3, '#00b894');
+  },
+  specs(lt, d, g) {
+    shop(); pedestal(); toaster(540, 1080, 1.0, g, { cool: lt > lw(/rein/i, 'specs') });
+    const se = lw(/semaines/i, 'specs'), mi = lw(/minutes/i, 'specs'), re = lw(/rein/i, 'specs');
+    human(260, 2330, .95, g, { expr: lt > re ? 'shock' : 'neutral' });
+    if (lt < mi - .4) spec('🔋', 'Batterie', '3 SEMAINES', lt, -1, '#2ed573');
+    else if (lt < re - .4) spec('🛡️', 'Garantie', '2 MINUTES', lt, mi - .4, '#fdcb6e');
+    else spec('💸', 'Prix', '1 REIN 🫘', lt, re - .4, '#ff3838');
+    if (lt > re) popText('UN REIN ?!', 800, 1580, 110, '#ff3838', re, lt, .06);
+  },
+  bread(lt, d, g) {
+    kitchen();
+    const tr = lw(/tranche/i, 'bread'), co = lw(/congelée/i, 'bread');
+    const breadY = lt < tr ? -200 + clamp(lt / Math.max(.3, tr)) * 200 : lt < co - .3 ? 40 : -clamp((lt - co + .3) / .3) * 160;
+    toaster(540, 1080, 1.0, g, { bread: true, breadY, frozen: lt > co - .3, lever: lt > tr && lt < co - .3, squint: lt > co });
+    if (lt > co - .3) { for (let i = 0; i < 6; i++) { const a = i * 1.04 + g; txt('❄', 540 + Math.cos(a) * 320, 760 + Math.sin(a) * 160, 50, '#74b9ff', 'serif'); } ctx.save(); ctx.globalAlpha = .25; ctx.fillStyle = '#74b9ff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    human(260, 2330, .95, g, { expr: lt > co ? 'shock' : 'neutral' });
+    spec('🍞', 'Griller le pain', lt > co ? 'NON. ❄️' : '???', lt, lw(/pain/i, 'bread') - .3, '#a0785a');
+  },
+  loop(lt, d, g) {
+    shop();
+    const vs = lw(/vendeur/i, 'loop'), gp = lw(/4000/i, 'loop');
+    human(800, 2330, 1.0, g, { expr: 'neutral', shirt: '#0984e3', cap: '#0984e3', armR: lt > gp - .5 ? 1.5 : .1, flip: true });
+    human(250, 2330, .95, g, { expr: lt > gp ? 'shock' : 'angry' });
+    if (lt > gp - .4) { shine(g); pedestal(); toaster(540, 1080, 1.0, g, { cool: true }); ctx.save(); ctx.translate(540, 1000); rr(-90, -30, 180, 50, 10, '#2d3436', 0); txt('4000', 0, -5, 40, '#ff3838', 'Anton'); ctx.restore(); popText('NOUVEAU !', 540, 440, 140, '#ff3838', gp - .4, lt, -.05); }
+    else { ctx.save(); ctx.translate(250, 1720); rr(-130, -100, 260, 200, 10, '#c8a165', 6); txt('RETOUR', 0, 6, 46, '#2d3436', 'Anton'); ctx.restore(); popText('REMBOURSEZ-MOI', 540, 600, 110, '#fff', lw(/rapportes/i, 'loop'), lt, -.04, vs); }
+  },
+};
+</script></body></html>
