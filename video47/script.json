@@ -1,0 +1,33 @@
+{
+  "title": "Les croissants en porteur Ponsse Buffalo",
+  "format": "court-machine",
+  "length_scale": 0.8,
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",   "text": "Aujourd'hui, tu vas chercher les croissants... en *porteur*. Un *Ponsse Buffalo*. Huit roues *motrices*."},
+    {"scene": "load",   "text": "Capacité de charge : quatorze *tonnes*. Le boulanger te demande : un croissant ? Tu dis non. *Quatorze tonnes*."},
+    {"scene": "crane",  "text": "Grue de presque dix *mètres*. Tu ranges les croissants à la pince. Bien droits. Comme des *bûches*."},
+    {"scene": "market", "text": "Moteur : près de trois cents *chevaux*. Tu traverses le *marché de Noël*. Le père Noël te fait un *doigt*."},
+    {"scene": "like",   "text": "Le Buffalo te fait un appel de phares : lâche un *like*... sinon demain, c'est la *pelleteuse*."},
+    {"scene": "end",    "text": "Bilan : quatorze tonnes de croissants livrés. Ta mamie en voulait *deux*. Demain... les pains au chocolat. Ou les *chocolatines* ?"}
+  ],
+  "sfx": [
+    {"word": "porteur", "in": "hook", "type": "engine", "dur": 2.5, "gain": 0.6},
+    {"word": "Buffalo", "in": "hook", "type": "honk", "gain": 0.5},
+    {"word": "tonnes", "in": "load", "n": 0, "type": "thud", "gain": 0.7},
+    {"word": "non", "in": "load", "type": "pop", "gain": 0.5},
+    {"word": "tonnes", "in": "load", "n": 1, "type": "land", "gain": 0.9},
+    {"word": "mètres", "in": "crane", "type": "whoosh", "gain": 0.6},
+    {"word": "pince", "type": "clank", "gain": 0.6, "repeat": 3, "gap": 0.35},
+    {"word": "bûches", "type": "ding", "gain": 0.5},
+    {"word": "chevaux", "in": "market", "type": "engine", "dur": 1.5, "gain": 0.7},
+    {"word": "Noël", "in": "market", "type": "crowd", "dur": 2.0, "gain": 0.5},
+    {"word": "doigt", "type": "sad_trombone", "gain": 0.5},
+    {"word": "phares", "type": "ding", "gain": 0.6, "repeat": 2, "gap": 0.2},
+    {"word": "like", "in": "like", "type": "pop", "gain": 0.7},
+    {"word": "pelleteuse", "type": "drumroll", "dur": 1.0, "gain": 0.5},
+    {"word": "livrés", "type": "applause", "dur": 1.0, "gain": 0.4},
+    {"word": "deux", "in": "end", "type": "sad_trombone", "gain": 0.5},
+    {"word": "chocolatines", "type": "drumroll", "dur": 1.0, "gain": 0.5}
+  ]
+}
