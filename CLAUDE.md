@@ -31,3 +31,4 @@
 - **Série « engins » (abatteuse, porteur, pelle, bull, tracteur…)** : toujours citer une **vraie marque + modèle**
   (ex. « une abatteuse Ponsse Scorpion King », porteur Ponsse / John Deere, pelle Caterpillar, tracteur Fendt…), dans la voix
   et sur les fiches à l'écran, avec des caractéristiques **vérifiées** du modèle (WebSearch avant d'écrire le script).
+  **Voix ElevenLabs pour cette série** (demande de l'utilisateur à partir de la vidéo 47).

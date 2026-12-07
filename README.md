@@ -109,3 +109,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 45 — « Le Grille-Pain 3000 » (38 s, machine + plein de caractéristiques, like réclamé par le grille-pain, boucle vers le 4000) — `video45_grille_pain_3000.mp4`
 ## Vidéo 46 — « Tu vas chercher le pain en abatteuse » (40 s, engin forestier + caractéristiques, teaser porteur) — `video46_abatteuse_pain.mp4`
 ## Vidéo 47 — « Les croissants en porteur Ponsse Buffalo » (38 s, engin + caractéristiques vérifiées, like par le Buffalo, teaser pelleteuse + débat chocolatine) — `video47_porteur_ponsse_buffalo.mp4`
+- Vidéo 47 refaite avec la voix ElevenLabs (37 s) — `video47_porteur_ponsse_buffalo_elevenlabs.mp4`
