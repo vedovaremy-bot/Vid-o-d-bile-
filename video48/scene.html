@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "POV : tu vas chercher les\npains au chocolat en pelleteuse";
+const YEL = '#f9ca24', BLK = '#2d3436';
+const hsh = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+function painChoc(x, y, s = 1, r = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.scale(s, s); rr(-55, -30, 110, 60, 16, '#d68a3c', 4); rr(-42, -16, 84, 10, 5, '#4a2511', 0); rr(-42, 6, 84, 10, 5, '#4a2511', 0); ctx.restore(); }
+// pelleteuse vue de côté (avant à droite). o.tx/o.ty : position du godet ; o.bRot : rotation godet ; o.fill : contenu
+function excavator(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.flip ? -1 : 1), s);
+  // chenilles
+  rr(-340, -130, 620, 130, 64, BLK, 7);
+  for (let i = 0; i < 6; i++) ell(-270 + i * 100, -65, 34, 34, '#636e72', 5);
+  for (let i = 0; i < 14; i++) { const k = ((i / 14 + (o.roll || 0)) % 1); line(-300 + k * 540, -130, -300 + k * 540, -118, '#111', 6); }
+  // tourelle
+  ctx.save(); ctx.translate(0, Math.sin(g * 40) * 1.5);
+  rr(-60, -170, 160, 50, 10, BLK, 5);
+  rr(-360, -330, 480, 170, 30, YEL, 7); rr(-370, -300, 120, 140, 30, '#c49b10', 6); // contrepoids
+  for (let i = 0; i < 4; i++) line(-230 + i * 34, -310, -230 + i * 34, -200, '#c49b10', 6);
+  rr(-200, -400, 26, 80, 6, BLK, 5);
+  ctx.save(); ctx.translate(-150, -240); if (o.flip) ctx.scale(-1, 1); txt('CAT 320', 0, 0, 52, BLK, 'Anton'); ctx.restore();
+  // cabine
+  rr(-10, -590, 190, 270, 24, YEL, 7); rr(10, -565, 150, 180, 12, '#a6dcef', 5);
+  ctx.save(); ctx.beginPath(); ctx.rect(10, -565, 150, 180); ctx.clip(); human(85, -380 + 470 * .38 - 20, .38, g, { expr: o.expr || 'neutral', cap: '#e74c3c' }); ctx.restore(); rr(10, -565, 150, 180, 12, null, 5);
+  // flèche + balancier (IK coude en haut)
+  const bx = 170, by = -280, L1 = 480, L2 = 400;
+  const tx = o.tx ?? 600, ty = o.ty ?? -300;
+  const dx = tx - bx, dy = ty - by, dist = Math.min(L1 + L2 - 1, Math.max(120, Math.hypot(dx, dy)));
+  const a0 = Math.atan2(dy, dx), a1 = Math.acos((L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist));
+  const ex = bx + Math.cos(a0 - a1) * L1, ey = by + Math.sin(a0 - a1) * L1;
+  const hx = bx + Math.cos(a0) * dist, hy = by + Math.sin(a0) * dist;
+  line(bx, by, ex, ey, OUT, 64); line(bx, by, ex, ey, YEL, 50);
+  line(bx + 30, by - 10, ex - 10, ey + 40, BLK, 14); // vérin
+  line(ex, ey, hx, hy, OUT, 48); line(ex, ey, hx, hy, YEL, 34);
+  ell(ex, ey, 26, 26, BLK, 5); ell(bx, by, 26, 26, BLK, 5);
+  // godet
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(o.bRot || 0);
+  ctx.beginPath(); ctx.moveTo(-20, -20); ctx.lineTo(150, -10); ctx.quadraticCurveTo(170, 160, 0, 170); ctx.quadraticCurveTo(-60, 100, -20, -20); shape(YEL, 7);
+  for (let i = 0; i < 4; i++) poly([[20 + i * 34, 168 - i * 4], [36 + i * 34, 200 - i * 4], [50 + i * 34, 164 - i * 4]], '#b2bec3', 3);
+  if (o.fill) o.fill();
+  ctx.restore();
+  ell(hx, hy, 22, 22, BLK, 5);
+  ctx.restore();
+  ctx.restore();
+}
+function bakery(x = 560) { rr(x, 700, 620, 1070, 6, '#fab1a0', 7); rr(x + 40, 760, 480, 90, 12, '#fff', 5); txt('BOULANGERIE', x + 280, 808, 56, '#c0392b', 'Anton'); rr(x + 60, 900, 400, 300, 10, '#74b9ff', 6); }
+function street(g) { sky('#74b9ff', '#dff9fb'); clouds(g); ctx.fillStyle = '#95a5a6'; ctx.fillRect(-400, 1760, W + 800, 160); }
+function spec(icon, label, val, lt, t0 = 0, col = '#ff3838') {
+  const k = t0 < 0 ? 1 : easeOutBack(clamp((lt - t0) / .35)); if (k <= 0) return;
+  ctx.save(); ctx.translate(540, 440); ctx.scale(k, k); ctx.rotate(-.03);
+  rr(-460, -95, 920, 190, 30, '#fff', 8); rr(-460, -95, 190, 190, 30, col, 8); txt(icon, -365, 6, 100, '#000', 'serif');
+  txt(label.toUpperCase(), 95, -38, 46, '#636e72', 'Anton');
+  let fs = 78; ctx.font = `${fs}px Anton`; const mw = ctx.measureText(val).width; if (mw > 660) fs = Math.floor(fs * 660 / mw); txt(val, 95, 38, fs, '#2d3436', 'Anton');
+  ctx.restore();
+}
+function dino(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const G = '#2ecc71';
+  ctx.beginPath(); ctx.moveTo(-120, -200); ctx.quadraticCurveTo(-380, -160, -420, -60); ctx.quadraticCurveTo(-300, -120, -120, -100); shape(G, 7); // queue
+  rr(-90, -120, 60, 120, 20, G, 6); rr(40, -120, 60, 120, 20, G, 6);
+  ell(0, -260, 170, 190, G, 7); ell(20, -230, 110, 130, '#a3e4b7', 0);
+  for (let i = 0; i < 5; i++) poly([[-150 + i * 40, -430 + i * 18], [-120 + i * 40, -500 + i * 18], [-100 + i * 40, -420 + i * 18]], '#27ae60', 4);
+  ctx.save(); ctx.translate(90, -460); ell(0, 0, 150, 110, G, 7); ell(40, -30, 30, 34, '#fff', 5); ell(46, -24, 13, 15, '#111', 0);
+  if (o.talk && Math.sin(g * 14) > 0) { ell(70, 60, 80, 40, '#7a2b2b', 5); } else line(-20, 60, 140, 60, OUT, 7);
+  for (let i = 0; i < 5; i++) poly([[0 + i * 28, 50], [14 + i * 28, 72], [28 + i * 28, 50]], '#fff', 3);
+  ctx.restore();
+  line(100, -260, 170, -220, OUT, 14); line(100, -260, 170, -220, G, 8); // petit bras
+  ctx.restore();
+}
+
+window.SCENES = {
+  hook(lt, d, g) {
+    street(g); ctx.fillStyle = '#6ab04c'; ctx.fillRect(-400, 1500, W + 800, 260);
+    excavator(360, 1900, .95, g, { roll: g * .6, tx: 560, ty: -520, bRot: .6 });
+    if (lt > 3.2) spec('🚜', 'Caterpillar 320', '22 TONNES · CHENILLES', lt, Math.max(3.2, lw(/Caterpillar/i, 'hook') - .2), YEL);
+  },
+  bucket(lt, d, g) {
+    street(g); bakery(560);
+    const re = lw(/Rempli/i, 'bucket'), te = lw(/tends/i, 'bucket');
+    human(820, 1200 + 470 * .5 - 10, .5, g, { shirt: '#fff', bald: true, mustache: true, expr: lt > re ? 'shock' : 'neutral', armR: 1.5 });
+    if (lt < te) bubble(820, 640, 340, 120, 'COMBIEN ?', 50, 0, lw(/combien/i, 'bucket') - .3, lt);
+    const k = clamp((lt - te + .3) / 1.0);
+    excavator(260, 1900, .8, g, { tx: lerp(500, 780, k), ty: lerp(-500, -950, k), bRot: lt > re ? .3 : -.2, fill: lt > re ? () => { for (let i = 0; i < 6; i++) painChoc(30 + (i % 3) * 50, -10 - Math.floor(i / 3) * 40, .6, (i - 3) * .2); } : null });
+    spec('🪣', 'Godet', 'PLUS D\'1 M³', lt, -1, '#e67e22');
+    if (lt > re) popText('REMPLI 🥐', 540, 760, 130, '#fff', re, lt, -.04);
+  },
+  dig(lt, d, g) {
+    // coupe du sol
+    sky('#74b9ff', '#dff9fb'); ctx.fillStyle = '#8d6e63'; ctx.fillRect(-400, 900, W + 800, 1100);
+    for (let i = 0; i < 20; i++) ell(hsh(i) * W, 950 + hsh(i + 7) * 900, 18 + hsh(i + 3) * 20, 12, '#795548', 0);
+    ctx.fillStyle = '#6ab04c'; ctx.fillRect(-400, 880, W + 800, 30);
+    const pr = lw(/profondeur/i, 'dig'), di = lw(/dinosaure/i, 'dig');
+    const depth = clamp((lt - .3) / Math.max(.5, pr + .5)) * 760;
+    ctx.fillStyle = '#4e342e'; ctx.fillRect(560, 900, 300, depth + 40);
+    excavator(330, 900, .55, g, { tx: 640, ty: (depth + 120) / .55, bRot: Math.sin(g * 3) * .3 });
+    // jauge
+    line(960, 900, 960, 1660, '#fff', 8); for (let i = 0; i <= 7; i++) { line(940, 900 + i * 108, 980, 900 + i * 108, '#fff', 5); } rr(880, 900 + depth - 30, 180, 60, 14, '#111', 0); txt((depth / 108).toFixed(1) + ' m', 970, 900 + depth + 2, 40, YEL, 'Anton');
+    if (lt > di - .3) { ctx.save(); ctx.beginPath(); ctx.rect(560, 900, 300, depth + 40); ctx.clip(); dino(720, 1880, .55, g); ctx.restore(); popText('🦖 ?!', 300, 1500, 140, '#fff', di, lt, -.06); }
+    spec('⛏️', 'Profondeur de fouille', 'PRESQUE 7 M', lt, -1, '#8d6e63');
+  },
+  dino(lt, d, g) {
+    const gr = ctx.createRadialGradient(540, 1000, 50, 540, 1000, 1200); gr.addColorStop(0, '#a3e4b7'); gr.addColorStop(1, '#4e342e'); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800);
+    dino(560, 2050, 1.4, g, { talk: true });
+    const ab = lw(/abonne/i, 'dino');
+    if (lt > ab - .2) subscribe(lt - ab + .2, 400);
+    popText('66 000 000 ANS ⏳', 540, 700, 100, '#fff', lw(/soixante/i, 'dino'), lt, -.04);
+  },
+  debate(lt, d, g) {
+    street(g); bakery(240);
+    const ch = lw(/chocolatine/i, 'debate'), pc = lw(/pain/i, 'debate'), go = lw(/godet/i, 'debate'), si = lw(/Silence/i, 'debate');
+    human(220, 2330, .95, g, { shirt: '#e17055', expr: lt > go ? 'shock' : 'angry', armR: lt < go ? 1.4 : .1 });
+    human(860, 2330, .95, g, { shirt: '#0984e3', hair: '#2d3436', expr: lt > go ? 'shock' : 'angry', flip: true, armR: lt < go ? 1.4 : .1 });
+    if (lt < go) { bubble(260, 740, 400, 120, 'CHOCOLATINE !', 50, -60, ch - .2, lt); bubble(800, 920, 480, 120, 'PAIN AU CHOCOLAT !', 44, 60, pc - .2, lt); }
+    // godet qui tombe du ciel
+    if (lt > go - .4) { const k = clamp((lt - go + .4) / .4); ctx.save(); ctx.translate(540, lerp(300, 1560, k)); line(0, -2000, 0, 0, YEL, 40); ctx.rotate(.3); ctx.beginPath(); ctx.moveTo(-100, -100); ctx.lineTo(120, -90); ctx.quadraticCurveTo(140, 120, -20, 150); ctx.quadraticCurveTo(-120, 60, -100, -100); shape(YEL, 7); ctx.restore(); }
+    if (lt > si) popText('… SILENCE …', 540, 760, 120, '#fff', si, lt, -.03);
+  },
+  end(lt, d, g) {
+    street(g);
+    const tr = lw(/trou/i, 'end'), bu = lw(/bulldozer/i, 'end'), de = lw(/Demain/i, 'end');
+    if (lt < de - .2) {
+      bakery(230); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.ellipse(540, 1760, 300, 70, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#95a5a6'; ctx.fillRect(-400, 1790, W + 800, 160); ctx.fillStyle = '#111'; ctx.fillRect(240, 1760, 600, 160);
+      human(540, 2330, .95, g, { shirt: '#fff', bald: true, mustache: true, expr: 'shock', armL: -2.6, armR: 2.6 });
+      spec('📋', 'Bilan', 'UN TROU DE 7 M 🕳️', lt, -1, '#ff3838');
+    } else {
+      sky('#fdcb6e', '#ffeaa7'); ctx.fillStyle = '#6ab04c'; ctx.fillRect(-400, 1500, W + 800, 900);
+      const k = easeOutBack(clamp((lt - de + .2) / .4));
+      ctx.save(); ctx.translate(540, 760); ctx.scale(k, k); ctx.rotate(-.04); rr(-450, -200, 900, 400, 40, BLK, 8); txt('DEMAIN 👑', 0, -110, 64, YEL, 'Anton');
+      txt('LA GALETTE DES ROIS', 0, 0, 78, '#fff', 'Anton'); txt('EN BULLDOZER', 0, 110, 96, YEL, 'Anton'); ctx.restore();
+      ctx.save(); ctx.translate(540, 1480); ell(0, 0, 200, 60, '#e1a95f', 7); ell(0, -12, 180, 46, '#f6b93b', 0); ctx.restore();
+      human(540, 2330, 1.0, g, { expr: 'shock', cap: '#e74c3c' });
+    }
+  },
+};
+</script></body></html>

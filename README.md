@@ -110,3 +110,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 46 — « Tu vas chercher le pain en abatteuse » (40 s, engin forestier + caractéristiques, teaser porteur) — `video46_abatteuse_pain.mp4`
 ## Vidéo 47 — « Les croissants en porteur Ponsse Buffalo » (38 s, engin + caractéristiques vérifiées, like par le Buffalo, teaser pelleteuse + débat chocolatine) — `video47_porteur_ponsse_buffalo.mp4`
 - Vidéo 47 refaite avec la voix ElevenLabs (37 s) — `video47_porteur_ponsse_buffalo_elevenlabs.mp4`
+## Vidéo 48 — « Les pains au chocolat en pelleteuse Caterpillar 320 » (39 s, voix ElevenLabs, abonne-toi par le dinosaure, teaser bulldozer) — `video48_pelleteuse_caterpillar_320.mp4`

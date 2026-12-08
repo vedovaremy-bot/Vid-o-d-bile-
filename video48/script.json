@@ -1,0 +1,33 @@
+{
+  "title": "Les pains au chocolat en pelleteuse Caterpillar 320",
+  "format": "court-machine",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",   "text": "Aujourd'hui, les pains au chocolat... en pelleteuse. Une *Caterpillar 320*. Vingt-deux *tonnes*. Sur *chenilles*."},
+    {"scene": "bucket", "text": "Godet de plus d'un mètre *cube*. Le boulanger te demande : combien ? Tu tends le godet. *Rempli*."},
+    {"scene": "dig",    "text": "Elle creuse à presque sept mètres de *profondeur*. Tu cherches une pièce tombée sous le comptoir... tu trouves un *dinosaure*."},
+    {"scene": "dino",   "text": "Le dinosaure te regarde et dit : abonne-toi. J'attends depuis *soixante-six millions* d'années."},
+    {"scene": "debate", "text": "Un client dit *chocolatine*. Un autre dit *pain au chocolat*. Tu poses le godet entre les deux. *Silence*."},
+    {"scene": "end",    "text": "Bilan : la boulangerie a un trou de sept mètres. Demain... la galette des rois. En *bulldozer*."}
+  ],
+  "sfx": [
+    {"word": "pelleteuse", "in": "hook", "type": "engine", "dur": 2.5, "gain": 0.6},
+    {"word": "tonnes", "type": "thud", "gain": 0.7},
+    {"word": "chenilles", "type": "clank", "gain": 0.6, "repeat": 3, "gap": 0.15},
+    {"word": "cube", "type": "whoosh", "gain": 0.6},
+    {"word": "godet", "in": "bucket", "n": 1, "type": "creak", "gain": 0.6},
+    {"word": "Rempli", "type": "land", "gain": 0.8},
+    {"word": "profondeur", "type": "crunch", "gain": 0.7, "repeat": 3, "gap": 0.2},
+    {"word": "dinosaure", "in": "dig", "type": "drumroll", "dur": 0.8, "gain": 0.6},
+    {"word": "abonne", "type": "pop", "gain": 0.7},
+    {"word": "millions", "type": "snore", "dur": 1.2, "gain": 0.4},
+    {"word": "chocolatine", "type": "ding", "gain": 0.5},
+    {"word": "chocolat", "in": "debate", "type": "ding", "gain": 0.5},
+    {"word": "godet", "in": "debate", "type": "thud", "gain": 0.8},
+    {"word": "Silence", "type": "wind", "dur": 1.2, "gain": 0.4},
+    {"word": "trou", "type": "sad_trombone", "gain": 0.5},
+    {"word": "bulldozer", "type": "drumroll", "dur": 1.0, "gain": 0.5}
+  ]
+}
