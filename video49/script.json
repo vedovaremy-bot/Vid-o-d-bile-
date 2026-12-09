@@ -1,0 +1,33 @@
+{
+  "title": "La galette des rois en bulldozer Caterpillar D6",
+  "format": "court-machine",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",  "text": "Aujourd'hui, la galette des rois... en *bulldozer*. Un *Caterpillar D6*. Vingt-trois *tonnes*."},
+    {"scene": "push",  "text": "Deux cent quinze *chevaux*. Tu pousses la galette jusqu'à chez toi. Elle roule. Elle grossit. Elle fait maintenant *trois mètres*."},
+    {"scene": "blade", "text": "Lame de presque six mètres *cubes*. Tu coupes les parts. Une part : *une tonne*."},
+    {"scene": "feve",  "text": "Tu cherches la fève. Tu retournes tout le *jardin*. Et tu trouves... le *dinosaure* d'hier. Avec la *couronne*."},
+    {"scene": "like",  "text": "Il te dit : le roi, c'est moi. Lâche un *like* à ton roi... ou je mange le *bulldozer*."},
+    {"scene": "end",   "text": "Bilan : ton jardin est plat comme une *crêpe*. Ça tombe bien. Demain, la Chandeleur... en *tracteur*."}
+  ],
+  "sfx": [
+    {"word": "bulldozer", "in": "hook", "type": "engine", "dur": 2.5, "gain": 0.6},
+    {"word": "tonnes", "type": "thud", "gain": 0.7},
+    {"word": "chevaux", "type": "engine", "dur": 1.5, "gain": 0.7},
+    {"word": "roule", "type": "whoosh", "gain": 0.6},
+    {"word": "grossit", "type": "boing", "gain": 0.6},
+    {"word": "mètres", "in": "push", "type": "land", "gain": 0.8},
+    {"word": "cubes", "type": "clank", "gain": 0.6},
+    {"word": "parts", "type": "crunch", "gain": 0.8, "repeat": 3, "gap": 0.2},
+    {"word": "tonne", "in": "blade", "type": "land", "gain": 0.9},
+    {"word": "jardin", "in": "feve", "type": "crunch", "gain": 0.7, "repeat": 3, "gap": 0.2},
+    {"word": "dinosaure", "type": "drumroll", "dur": 0.8, "gain": 0.6},
+    {"word": "couronne", "type": "magic", "gain": 0.6},
+    {"word": "like", "type": "pop", "gain": 0.7},
+    {"word": "bulldozer", "in": "like", "type": "crunch", "gain": 0.8},
+    {"word": "crêpe", "type": "sad_trombone", "gain": 0.5},
+    {"word": "tracteur", "type": "drumroll", "dur": 1.0, "gain": 0.5}
+  ]
+}

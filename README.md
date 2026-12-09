@@ -111,3 +111,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 47 — « Les croissants en porteur Ponsse Buffalo » (38 s, engin + caractéristiques vérifiées, like par le Buffalo, teaser pelleteuse + débat chocolatine) — `video47_porteur_ponsse_buffalo.mp4`
 - Vidéo 47 refaite avec la voix ElevenLabs (37 s) — `video47_porteur_ponsse_buffalo_elevenlabs.mp4`
 ## Vidéo 48 — « Les pains au chocolat en pelleteuse Caterpillar 320 » (39 s, voix ElevenLabs, abonne-toi par le dinosaure, teaser bulldozer) — `video48_pelleteuse_caterpillar_320.mp4`
+## Vidéo 49 — « La galette des rois en bulldozer Caterpillar D6 » (37 s, voix ElevenLabs, like par le dinosaure roi, teaser tracteur) — `video49_bulldozer_caterpillar_d6.mp4`
