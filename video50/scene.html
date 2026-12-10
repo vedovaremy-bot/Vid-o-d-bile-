@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "POV : tu fais la\nChandeleur en tracteur 🥞";
+const GRN = '#4a8c2a', BLK = '#2d3436', YEL = '#f9ca24';
+const hsh = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+function dino(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const G = '#2ecc71';
+  ctx.beginPath(); ctx.moveTo(-120, -200); ctx.quadraticCurveTo(-380, -160, -420, -60); ctx.quadraticCurveTo(-300, -120, -120, -100); shape(G, 7); // queue
+  rr(-90, -120, 60, 120, 20, G, 6); rr(40, -120, 60, 120, 20, G, 6);
+  ell(0, -260, 170, 190, G, 7); ell(20, -230, 110, 130, '#a3e4b7', 0);
+  for (let i = 0; i < 5; i++) poly([[-150 + i * 40, -430 + i * 18], [-120 + i * 40, -500 + i * 18], [-100 + i * 40, -420 + i * 18]], '#27ae60', 4);
+  ctx.save(); ctx.translate(90, -460); ell(0, 0, 150, 110, G, 7); ell(40, -30, 30, 34, '#fff', 5); ell(46, -24, 13, 15, '#111', 0);
+  if (o.talk && Math.sin(g * 14) > 0) { ell(70, 60, 80, 40, '#7a2b2b', 5); } else line(-20, 60, 140, 60, OUT, 7);
+  for (let i = 0; i < 5; i++) poly([[0 + i * 28, 50], [14 + i * 28, 72], [28 + i * 28, 50]], '#fff', 3);
+  ctx.restore();
+  line(100, -260, 170, -220, OUT, 14); line(100, -260, 170, -220, G, 8); // petit bras
+  ctx.restore();
+}
+
+function spec(icon, label, val, lt, t0 = 0, col = '#ff3838') {
+  const k = t0 < 0 ? 1 : easeOutBack(clamp((lt - t0) / .35)); if (k <= 0) return;
+  ctx.save(); ctx.translate(540, 440); ctx.scale(k, k); ctx.rotate(-.03);
+  rr(-460, -95, 920, 190, 30, '#fff', 8); rr(-460, -95, 190, 190, 30, col, 8); txt(icon, -365, 6, 100, '#000', 'serif');
+  txt(label.toUpperCase(), 95, -38, 46, '#636e72', 'Anton');
+  let fs = 78; ctx.font = `${fs}px Anton`; const mw = ctx.measureText(val).width; if (mw > 660) fs = Math.floor(fs * 660 / mw); txt(val, 95, 38, fs, '#2d3436', 'Anton');
+  ctx.restore();
+}
+
+function crepe(x, y, rx, ry, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ell(0, 0, rx, ry, '#f6e58d', 6); ctx.globalAlpha = .5; for (let i = 0; i < 6; i++) ell((hsh(i) - .5) * rx, (hsh(i + 4) - .5) * ry, rx * .12, ry * .12, '#e1a95f', 0); ctx.restore(); }
+function tractor(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); if (o.rot) ctx.rotate(o.rot);
+  const wheel = (wx, r) => { ell(wx, -r, r, r, '#222', 8); for (let k = 0; k < 14; k++) { const a = k * .45 + (o.roll || 0); line(wx + Math.cos(a) * r * .8, -r + Math.sin(a) * r * .8, wx + Math.cos(a) * r, -r + Math.sin(a) * r, '#111', 10); } ell(wx, -r, r * .55, r * .55, '#b2bec3', 6); ell(wx, -r, r * .2, r * .2, '#636e72', 4); };
+  ctx.save(); ctx.translate(0, Math.sin(g * 40) * 1.5);
+  rr(-260, -420, 680, 150, 30, BLK, 6); // châssis
+  rr(-20, -560, 470, 220, 40, GRN, 7); for (let i = 0; i < 5; i++) line(220 + i * 36, -540, 220 + i * 36, -370, '#3a6e20', 6); // capot
+  rr(400, -520, 40, 120, 10, '#dfe6e9', 5); // phare
+  rr(-10, -660, 26, 110, 6, BLK, 5);
+  rr(-360, -930, 360, 520, 36, GRN, 7); rr(-335, -900, 310, 380, 20, '#a6dcef', 5); // cabine vitrée
+  ctx.save(); ctx.beginPath(); ctx.rect(-335, -900, 310, 380); ctx.clip(); human(-180, -560 + 470 * .55 - 20, .55, g, { expr: o.expr || 'neutral', cap: '#e74c3c' }); ctx.restore(); rr(-335, -900, 310, 380, 20, null, 5);
+  rr(-360, -960, 360, 50, 18, '#dfe6e9', 5);
+  txt('FENDT', 210, -450, 64, '#fff', 'Anton'); txt('1050 VARIO', 210, -390, 34, '#dfe6e9', 'Anton');
+  if (o.tank) { rr(-210, -380, 200, 110, 16, '#f6e58d', 5); txt('🥞', -110, -325, 60, '#000', 'serif'); }
+  ctx.restore();
+  wheel(-230, 260); wheel(330, 170);
+  ctx.restore();
+}
+function field(g) { sky('#74b9ff', '#dff9fb'); clouds(g); ctx.fillStyle = '#6ab04c'; ctx.fillRect(-400, 1500, W + 800, 900); ctx.fillStyle = '#7f8c8d'; ctx.fillRect(-400, 1760, W + 800, 160); }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    field(g);
+    tractor(560, 1900, .85, g, { roll: g * 2 });
+    if (lt > 3.2) spec('🚜', 'Fendt 1050 Vario', '500 CHEVAUX', lt, Math.max(3.2, lw(/Fendt/i, 'hook') - .2), GRN);
+  },
+  tank(lt, d, g) {
+    field(g);
+    const pa = lw(/pâte/i, 'tank'); const k = clamp((lt - pa + .3) / 1.5);
+    tractor(620, 1900, .85, g, { tank: lt > pa });
+    // bidon de pâte qui verse
+    if (lt > pa - .6) { ctx.save(); ctx.translate(200, 1150); ctx.rotate(.7); rr(-90, -140, 180, 260, 30, '#fff', 7); txt('PÂTE', 0, 0, 50, '#e1a95f', 'Anton'); ctx.restore(); ctx.beginPath(); ctx.moveTo(300, 1220); ctx.quadraticCurveTo(380, 1300, 420, 1500); ctx.lineWidth = 30; ctx.strokeStyle = '#f6e58d'; ctx.stroke(); }
+    rr(760, 900, 260, 90, 16, '#111', 0); txt(Math.floor(k * 800) + ' L', 890, 947, 54, YEL, 'Anton');
+    spec('⛽', 'Réservoir', '800 LITRES', lt, -1, '#e67e22');
+    popText('DE PÂTE À CRÊPES 🥞', 540, 700, 100, '#fff', pa, lt, -.04);
+  },
+  radar(lt, d, g) {
+    sky('#74b9ff', '#dff9fb'); clouds(g); ctx.fillStyle = '#6ab04c'; ctx.fillRect(-400, 1500, W + 800, 900); ctx.fillStyle = '#7f8c8d'; ctx.fillRect(-400, 1760, W + 800, 160);
+    for (let i = 0; i < 8; i++) rr(((i * 200 - g * 900) % 1600 + 1600) % 1600 - 200, 1830, 100, 14, 6, '#fff', 0);
+    const fl = lw(/flashe/i, 'radar'), ab = lw(/abonne/i, 'radar');
+    // radar personnage
+    ctx.save(); ctx.translate(880, 1500); rr(-14, 0, 28, 280, 6, '#636e72', 4); rr(-110, -170, 220, 180, 20, '#dfe6e9', 7); ell(-40, -90, 40, 40, '#2d3436', 5); ell(-40, -90, 16, 16, lt > fl && lt < fl + .4 ? '#fff' : '#ff3838', 0); ell(40, -110, 14, 16, '#111', 0); if (lt > ab - .3 && Math.sin(g * 16) > 0) ell(40, -40, 20, 14, '#7a2b2b', 3); else line(20, -40, 60, -40, OUT, 5); ctx.restore();
+    if (lt > fl && lt < fl + .25) { ctx.save(); ctx.globalAlpha = .8; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    tractor(380, 1900, .7, g, { roll: g * 8, expr: lt > fl ? 'shock' : 'neutral' });
+    spec('💨', 'Vitesse max', '60 KM/H', lt, -1, '#0984e3');
+    if (lt > ab - .2) subscribe(lt - ab + .2, 700);
+    popText('📸 FLASH', 540, 1000, 130, '#fff', fl, lt, -.04, ab - .2);
+  },
+  flat(lt, d, g) {
+    field(g);
+    const to = lw(/tonnes/i, 'flat'), pl = lw(/plate/i, 'flat'), ro = lw(/roue/i, 'flat');
+    const k = clamp((lt - ro) / 1.2);
+    if (k < .5) crepe(780, 1740, 160, 40);
+    tractor(lerp(200, 560, k), 1900, .8, g, { roll: g * 2 * (k < 1 ? 1 : 0) });
+    if (k >= .5) { ctx.save(); ctx.translate(780, 1760); ell(0, 0, 260, 14, '#f6e58d', 4); ctx.restore(); }
+    spec('⚖️', 'Poids', '14 TONNES', lt, -1, '#636e72');
+    popText('PLATE. PARFAITE. 🤌', 540, 760, 100, '#fff', pl, lt, -.04);
+  },
+  flip(lt, d, g) {
+    field(g);
+    const de = lw(/dérapage/i, 'flip'), en = lw(/envole/i, 'flip'), di = lw(/dinosaure/i, 'flip');
+    const spin = lt > de ? Math.min(1, (lt - de) / 1.2) * Math.PI * 2 : 0;
+    // traces de dérapage
+    if (lt > de) { ctx.save(); ctx.globalAlpha = .5; ctx.beginPath(); ctx.arc(420, 1800, 300, 0, Math.PI); ctx.lineWidth = 30; ctx.strokeStyle = '#2d3436'; ctx.stroke(); ctx.restore(); }
+    ctx.save(); ctx.translate(420, 1700); ctx.scale(Math.cos(spin) || .01, 1); tractor(0, 200, .6, g, { roll: g * 6 }); ctx.restore();
+    if (lt > di - .4) dino(830, 1950, .75, g);
+    if (lt > en - .2) { const k = clamp((lt - en + .2) / Math.max(.4, di - en + .2)); const x = lerp(420, 830 + 90 * .75, k), y = lerp(1500, 1950 - 460 * .75 - 90, k) - Math.sin(k * Math.PI) * 900; crepe(x, y, 110, 30, k * 12); }
+    popText('DRIFT 🔥', 540, 640, 150, '#ff9f43', de, lt, -.05, en);
+  },
+  end(lt, d, g) {
+    const de = lw(/Demain/i, 'end');
+    if (lt < de - .2) {
+      const gr = ctx.createRadialGradient(540, 1000, 50, 540, 1000, 1200); gr.addColorStop(0, '#ffeaa7'); gr.addColorStop(1, '#4a8c2a'); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800);
+      dino(560, 2050, 1.4, g, { talk: true });
+      ctx.save(); ctx.translate(560 + 126, 2050 - 460 * 1.4 - 140); ctx.rotate(-.15); ell(0, 0, 200, 50, '#f6e58d', 6); ctx.restore();
+      popText('ENFIN UN CHAPEAU 🎩', 540, 640, 100, '#fff', lw(/chapeau/i, 'end'), lt, -.04);
+    } else {
+      sky('#2c3e50', '#636e72'); ctx.fillStyle = '#dfe6e9'; ctx.fillRect(-400, 1500, W + 800, 900);
+      for (let i = 0; i < 30; i++) { const h1 = hsh(i); ell(h1 * W, ((g * 60 + h1 * 1900) % 1900), 6, 6, '#fff', 0); }
+      const k = easeOutBack(clamp((lt - de + .2) / .4));
+      ctx.save(); ctx.translate(540, 700); ctx.scale(k, k); ctx.rotate(-.04); rr(-450, -200, 900, 400, 40, BLK, 8); txt('DEMAIN 🎄', 0, -110, 64, YEL, 'Anton');
+      txt('LA BÛCHE DE NOËL', 0, 0, 86, '#fff', 'Anton'); txt('EN ABATTEUSE', 0, 110, 96, YEL, 'Anton'); ctx.restore();
+      ctx.save(); ctx.translate(540, 1060); ctx.scale(.8, .8); rr(-220, -60, 440, 120, 60, '#6d4c41', 7); ell(220, 0, 60, 60, '#8d6e63', 6); for (let i = 0; i < 4; i++) line(-180 + i * 100, -50, -140 + i * 100, 50, '#4e342e', 6); ctx.restore();
+      human(540, 2330, 1.0, g, { expr: 'shock', cap: '#e74c3c' });
+    }
+  },
+};
+</script></body></html>

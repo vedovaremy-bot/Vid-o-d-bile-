@@ -1,0 +1,32 @@
+{
+  "title": "La Chandeleur en tracteur Fendt 1050 Vario",
+  "format": "court-machine",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",  "text": "Aujourd'hui, la Chandeleur... en *tracteur*. Un *Fendt 1050 Vario*. Cinq cents *chevaux*."},
+    {"scene": "tank",  "text": "Réservoir de huit cents *litres*. Tu le remplis... de *pâte à crêpes*."},
+    {"scene": "radar", "text": "Soixante kilomètres-heure. Un radar te *flashe*. Il te dit : abonne-toi... ou c'est l'*amende*."},
+    {"scene": "flat",  "text": "Quatorze *tonnes*. Tu poses la crêpe sous une roue. Elle est parfaitement *plate*."},
+    {"scene": "flip",  "text": "Pour la retourner, tu fais un *dérapage*. La crêpe s'envole... et atterrit sur la tête du *dinosaure*."},
+    {"scene": "end",   "text": "Il te dit : enfin un *chapeau*. Demain... la bûche de Noël. En *abatteuse*."}
+  ],
+  "sfx": [
+    {"word": "tracteur", "in": "hook", "type": "engine", "dur": 2.5, "gain": 0.6},
+    {"word": "chevaux", "type": "honk", "gain": 0.5},
+    {"word": "litres", "type": "bubbles", "dur": 1.0, "gain": 0.5},
+    {"word": "crêpes", "in": "tank", "type": "slurp", "gain": 0.7},
+    {"word": "Soixante", "type": "whoosh", "gain": 0.7},
+    {"word": "flashe", "type": "ding", "gain": 0.7},
+    {"word": "abonne", "type": "pop", "gain": 0.7},
+    {"word": "amende", "type": "cash", "gain": 0.6},
+    {"word": "tonnes", "type": "thud", "gain": 0.7},
+    {"word": "plate", "type": "squeak", "gain": 0.6},
+    {"word": "dérapage", "type": "squeak", "gain": 0.8},
+    {"word": "envole", "type": "fall_whistle", "gain": 0.5},
+    {"word": "dinosaure", "type": "land", "gain": 0.8},
+    {"word": "chapeau", "type": "magic", "gain": 0.6},
+    {"word": "abatteuse", "type": "drumroll", "dur": 1.0, "gain": 0.5}
+  ]
+}
