@@ -1,0 +1,33 @@
+{
+  "title": "La bûche de Noël en abatteuse Ponsse Scorpion King",
+  "format": "court-machine",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",  "text": "La bûche de Noël... en *abatteuse*. Une *Ponsse Scorpion King*. Huit roues. Vingt et une *tonnes*."},
+    {"scene": "cut",   "text": "Tu coupes un sapin entier. Tu l'ébranches en deux *secondes*. Voilà ta *bûche*. Elle fait *six mètres*."},
+    {"scene": "cream", "text": "Grue *C50*. Tu étales la crème au beurre... à la *pince*. Douze *kilos*."},
+    {"scene": "seat",  "text": "Siège *rotatif*. Tu tournes vers ta famille. Puis tu tournes encore. Et encore. Tu as le *tournis*."},
+    {"scene": "dino",  "text": "Le dinosaure arrive, avec son chapeau-crêpe. Il mange la bûche... en *une bouchée*. Il te dit : lâche un *like*. C'est mon *cadeau*."},
+    {"scene": "end",   "text": "Bilan : plus de bûche. Plus de sapin. Demain... le Nouvel An. En *moissonneuse* *batteuse*."}
+  ],
+  "sfx": [
+    {"word": "abatteuse", "in": "hook", "type": "engine", "dur": 2.5, "gain": 0.6},
+    {"word": "tonnes", "type": "thud", "gain": 0.7},
+    {"word": "sapin", "in": "cut", "type": "buzz", "dur": 1.0, "gain": 0.6},
+    {"word": "secondes", "type": "crack", "gain": 0.8},
+    {"word": "bûche", "in": "cut", "type": "land", "gain": 0.8},
+    {"word": "mètres", "in": "cut", "type": "boing", "gain": 0.5},
+    {"word": "pince", "type": "slurp", "gain": 0.7},
+    {"word": "kilos", "type": "land", "gain": 0.6},
+    {"word": "rotatif", "type": "whoosh", "gain": 0.6},
+    {"word": "encore", "type": "whoosh", "gain": 0.6, "repeat": 2, "gap": 0.2},
+    {"word": "tournis", "type": "sad_trombone", "gain": 0.5},
+    {"word": "bouchée", "type": "gulp", "gain": 0.9},
+    {"word": "like", "type": "pop", "gain": 0.7},
+    {"word": "cadeau", "type": "magic", "gain": 0.6},
+    {"word": "sapin", "in": "end", "type": "wind", "dur": 1.0, "gain": 0.4},
+    {"word": "moissonneuse", "type": "drumroll", "dur": 1.0, "gain": 0.5}
+  ]
+}

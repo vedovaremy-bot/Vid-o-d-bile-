@@ -1,0 +1,181 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "POV : tu fais la bûche\nde Noël en abatteuse 🎄";
+const YEL = '#f9ca24', ORA = '#e67e22', BLK = '#2d3436';
+const hsh = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+function harvester(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.flip ? -1 : 1), s);
+  const vib = o.off ? 0 : Math.sin(g * 40) * 2;
+  ctx.save(); ctx.rotate(o.tilt || 0); ctx.translate(0, vib);
+  // roues (bogies)
+  for (const wx of [-330, -190, 170, 310]) { ell(wx, -70, 72, 72, '#2d3436', 7); ell(wx, -70, 30, 30, '#636e72', 5); for (let k = 0; k < 6; k++) { const a = k * 1.05 + (o.roll || 0); line(wx + Math.cos(a) * 50, -70 + Math.sin(a) * 50, wx + Math.cos(a) * 68, -70 + Math.sin(a) * 68, '#111', 6); } }
+  rr(-400, -110, 140, 30, 10, '#2d3436', 0); rr(130, -110, 220, 30, 10, '#2d3436', 0);
+  // châssis
+  rr(-420, -240, 840, 140, 30, YEL, 7);
+  rr(-420, -330, 330, 120, 24, YEL, 7); // moteur arrière
+  for (let i = 0; i < 4; i++) line(-390 + i * 40, -310, -390 + i * 40, -240, '#c49b10', 6);
+  rr(-360, -400, 30, 80, 6, '#2d3436', 5); // pot d'échappement
+  if (!o.off) for (let i = 0; i < 3; i++) { const k = (g * 1.2 + i / 3) % 1; ctx.save(); ctx.globalAlpha = .5 * (1 - k); ell(-345 + k * 40, -420 - k * 160, 20 + k * 40, 20 + k * 40, '#636e72', 0); ctx.restore(); }
+  ctx.save(); ctx.translate(-150, -170); if (o.flip) ctx.scale(-1, 1); txt('PONSSE', 0, 0, 60, '#2d3436', 'Anton'); ctx.restore();
+  ctx.restore();
+  // cabine (peut rester à niveau)
+  ctx.save(); if (!o.cabLevel) ctx.rotate(o.tilt || 0); ctx.translate(0, vib);
+  rr(120, -560, 270, 330, 30, YEL, 7); rr(145, -530, 220, 200, 16, '#a6dcef', 5);
+  ctx.save(); ctx.beginPath(); ctx.rect(145, -530, 220, 200); ctx.clip(); human(255, -300 + 470, .42, g, { expr: o.expr || 'neutral', cap: '#e74c3c', ...(o.hextra || {}) }); ctx.restore();
+  rr(145, -530, 220, 200, 16, null, 5);
+  if (o.coffee) { ctx.save(); ctx.translate(330, -345); rr(-22, -40, 44, 50, 6, '#fff', 4); ell(0, -40, 20, 6, '#6d4c41', 0); ctx.restore(); }
+  ctx.restore();
+  // grue (2 bras, IK)
+  ctx.save(); ctx.rotate(o.tilt || 0); ctx.translate(0, vib);
+  const bx = 20, by = -260, L1 = 400, L2 = 380;
+  const tx = o.tx ?? 520, ty = o.ty ?? -420;
+  let dx = tx - bx, dy = ty - by, dist = Math.min(L1 + L2 - 1, Math.hypot(dx, dy));
+  const a0 = Math.atan2(dy, dx), a1 = Math.acos((L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist));
+  const ex = bx + Math.cos(a0 - a1) * L1, ey = by + Math.sin(a0 - a1) * L1;
+  const hx = bx + Math.cos(a0) * dist, hy = by + Math.sin(a0) * dist;
+  rr(-30, -300, 100, 70, 16, '#2d3436', 5);
+  line(bx, by, ex, ey, OUT, 46); line(bx, by, ex, ey, ORA, 34);
+  line(ex, ey, hx, hy, OUT, 38); line(ex, ey, hx, hy, ORA, 26);
+  ell(ex, ey, 26, 26, '#2d3436', 5);
+  // tête d'abattage
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(o.headRot || 0);
+  rr(-70, -20, 140, 190, 22, ORA, 7); ell(-70, 70, 34, 34, '#2d3436', 5); ell(70, 70, 34, 34, '#2d3436', 5);
+  rr(-90, 160, 180, 26, 8, '#b2bec3', 5); // guide de scie
+  if (o.saw) { for (let i = 0; i < 6; i++) line(-90 + ((i * 30 + g * 900) % 180), 160, -84 + ((i * 30 + g * 900) % 180), 186, '#2d3436', 4); }
+  if (o.holding) o.holding();
+  ctx.restore();
+  ctx.restore();
+  ctx.restore();
+}
+function pine(x, y, s, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rr(-20, -120, 40, 120, 6, '#6d4c41', 5); if (!o.bare) for (let i = 0; i < 3; i++) poly([[-130 + i * 25, -100 - i * 110], [0, -260 - i * 110], [130 - i * 25, -100 - i * 110]], '#218c74', 6); else { line(0, -120, 0, -480, '#6d4c41', 26); line(0, -120, 0, -480, OUT, 4); } if (o.deco && !o.bare) { for (let i = 0; i < 7; i++) ell(-80 + (i * 37) % 160, -150 - (i * 61) % 280, 14, 14, ['#ff3838', '#f9ca24', '#0984e3'][i % 3], 3); txt('⭐', 0, -480, 70, '#000', 'serif'); } ctx.restore(); }
+function baguette(x, y, len, rot = 0, slices = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  if (!slices) { rr(-len / 2, -22, len, 44, 22, '#e1a95f', 5); for (let i = 0; i < 4; i++) line(-len / 2 + 40 + i * (len - 80) / 3, -14, -len / 2 + 70 + i * (len - 80) / 3, 14, '#a0663a', 5); }
+  else { const w = len / slices; for (let i = 0; i < slices; i++) rr(-len / 2 + i * (w + 6) - slices * 3, -22, w, 44, 6, '#e1a95f', 3); }
+  ctx.restore();
+}
+function dino(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const G = '#2ecc71';
+  ctx.beginPath(); ctx.moveTo(-120, -200); ctx.quadraticCurveTo(-380, -160, -420, -60); ctx.quadraticCurveTo(-300, -120, -120, -100); shape(G, 7); // queue
+  rr(-90, -120, 60, 120, 20, G, 6); rr(40, -120, 60, 120, 20, G, 6);
+  ell(0, -260, 170, 190, G, 7); ell(20, -230, 110, 130, '#a3e4b7', 0);
+  for (let i = 0; i < 5; i++) poly([[-150 + i * 40, -430 + i * 18], [-120 + i * 40, -500 + i * 18], [-100 + i * 40, -420 + i * 18]], '#27ae60', 4);
+  ctx.save(); ctx.translate(90, -460); ell(0, 0, 150, 110, G, 7); ell(40, -30, 30, 34, '#fff', 5); ell(46, -24, 13, 15, '#111', 0);
+  if (o.talk && Math.sin(g * 14) > 0) { ell(70, 60, 80, 40, '#7a2b2b', 5); } else line(-20, 60, 140, 60, OUT, 7);
+  for (let i = 0; i < 5; i++) poly([[0 + i * 28, 50], [14 + i * 28, 72], [28 + i * 28, 50]], '#fff', 3);
+  ctx.restore();
+  line(100, -260, 170, -220, OUT, 14); line(100, -260, 170, -220, G, 8); // petit bras
+  ctx.restore();
+}
+
+function spec(icon, label, val, lt, t0 = 0, col = '#ff3838') {
+  const k = t0 < 0 ? 1 : easeOutBack(clamp((lt - t0) / .35)); if (k <= 0) return;
+  ctx.save(); ctx.translate(540, 440); ctx.scale(k, k); ctx.rotate(-.03);
+  rr(-460, -95, 920, 190, 30, '#fff', 8); rr(-460, -95, 190, 190, 30, col, 8); txt(icon, -365, 6, 100, '#000', 'serif');
+  txt(label.toUpperCase(), 95, -38, 46, '#636e72', 'Anton');
+  let fs = 78; ctx.font = `${fs}px Anton`; const mw = ctx.measureText(val).width; if (mw > 660) fs = Math.floor(fs * 660 / mw); txt(val, 95, 38, fs, '#2d3436', 'Anton');
+  ctx.restore();
+}
+
+function snowForest(g) {
+  sky('#2c3e50', '#636e72');
+  for (let i = 0; i < 7; i++) { ctx.save(); ctx.globalAlpha = .5; pine(60 + i * 170, 1500, .7 + hsh(i) * .3); ctx.restore(); }
+  ctx.fillStyle = '#dfe6e9'; ctx.fillRect(-400, 1500, W + 800, 900);
+  for (let i = 0; i < 40; i++) { const h1 = hsh(i); ell(h1 * W, ((g * 70 + h1 * 1900) % 1900), 6, 6, '#fff', 0); }
+}
+function buche(x, y, len, cream = 0, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-len / 2, -80, len, 160, 80, '#6d4c41', 7);
+  if (cream > 0) { ctx.save(); ctx.beginPath(); ctx.rect(-len / 2, -100, len * cream, 200); ctx.clip(); rr(-len / 2, -80, len, 160, 80, '#a0663a', 7); for (let i = 0; i < len / 40; i++) line(-len / 2 + 20 + i * 40, -70, -len / 2 + 40 + i * 40, 70, '#6d4c41', 5); ctx.restore(); }
+  ell(len / 2, 0, 70, 80, '#d7b98e', 6); ell(len / 2, 0, 40, 46, null, 4); ell(len / 2, 0, 16, 18, null, 3);
+  if (cream >= 1) { for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(-len / 4 + i * len / 4, -100); poly([[-30, 0], [0, -50], [30, 0]], '#2ecc71', 4); ell(0, -10, 10, 10, '#e74c3c', 3); ctx.restore(); } }
+  ctx.restore();
+}
+
+window.SCENES = {
+  hook(lt, d, g) {
+    snowForest(g);
+    harvester(480, 1880, .95, g, { roll: g * 3, tx: 430, ty: -620 });
+    if (lt > 3.2) spec('🌲', 'Ponsse Scorpion King', '8 ROUES · 21 TONNES', lt, Math.max(3.2, lw(/Ponsse/i, 'hook') - .2), YEL);
+  },
+  cut(lt, d, g) {
+    snowForest(g);
+    const se = lw(/secondes/i, 'cut'), bu = lw(/bûche/i, 'cut'), me = lw(/mètres/i, 'cut');
+    if (lt < bu - .3) {
+      const fall = lt > se - .8 ? clamp((lt - se + .8) / .8) : 0;
+      ctx.save(); ctx.translate(800, 1650); ctx.rotate(fall * 1.45); pine(0, 0, 1.25, { bare: lt > se }); ctx.restore();
+      if (lt > se) for (let i = 0; i < 10; i++) { const k = clamp((lt - se) / 1.2); ctx.save(); ctx.translate(800 + (hsh(i) - .5) * 600 * k, 1100 + hsh(i + 5) * 300 + k * 400); ctx.rotate(i + k * 6); poly([[-50, 0], [0, -24], [50, 0]], '#218c74', 4); ctx.restore(); }
+      harvester(330, 1880, .75, g, { tx: 560, ty: -360, saw: lt > .5 });
+      popText('2 SECONDES ⏱️', 540, 760, 130, '#fff', se, lt, -.04);
+    } else {
+      harvester(250, 1880, .65, g, { tx: 500, ty: -500 });
+      buche(700, 1700, 600, 0, .9);
+      popText('6 MÈTRES 🪵', 540, 760, 140, YEL, me, lt, -.04);
+    }
+    spec('🪚', 'Tête d\'abattage', 'ÉBRANCHE EN 2 S', lt, -1, '#ff3838');
+  },
+  cream(lt, d, g) {
+    snowForest(g);
+    const pi = lw(/pince/i, 'cream'), ki = lw(/kilos/i, 'cream');
+    const c = clamp((lt - pi + .3) / Math.max(.5, ki - pi + .8));
+    buche(600, 1680, 620, c, .9);
+    const hx = lerp(-60, 560, c);
+    harvester(200, 1880, .6, g, { tx: hx / .6 + 200, ty: -560, holding: () => { ell(0, 210, 60, 40, '#a0663a', 4); } });
+    rr(760, 900, 260, 100, 16, '#111', 0); txt(Math.floor(c * 12) + ' kg', 890, 952, 60, YEL, 'Anton');
+    spec('🏗️', 'Grue Ponsse C50', 'CRÈME AU BEURRE À LA PINCE', lt, -1, ORA);
+  },
+  seat(lt, d, g) {
+    // intérieur de cabine
+    ctx.fillStyle = '#2d3436'; ctx.fillRect(-400, -400, W + 800, H + 800);
+    rr(60, 560, 960, 760, 40, '#a6dcef', 8); ctx.save(); ctx.beginPath(); ctx.rect(60, 560, 960, 760); ctx.clip(); snowForest(g); ctx.restore(); rr(60, 560, 960, 760, 40, null, 8);
+    const ro = lw(/rotatif/i, 'seat'), to = lw(/tournis/i, 'seat');
+    const sp = lt > ro ? (lt - ro) * (2 + (lt - ro) * 2.5) : 0;
+    ctx.save(); ctx.translate(540, 2330); ctx.scale(Math.cos(sp) || .02, 1); rr(-260, -560, 520, 560, 60, '#636e72', 7); human(0, 0, 1.0, g, { expr: lt > to ? 'shock' : 'neutral', cap: '#e74c3c' }); ctx.restore();
+    if (lt > to) { for (let i = 0; i < 5; i++) { const a = g * 5 + i * 1.25; txt('⭐', 540 + Math.cos(a) * 200, 1440 + Math.sin(a) * 60, 50, '#000', 'serif'); } }
+    spec('💺', 'Siège rotatif', 'TOURNE À 360°', lt, -1, '#6c5ce7');
+    popText('LE TOURNIS 😵', 540, 760, 130, '#fff', to, lt, -.04);
+  },
+  dino(lt, d, g) {
+    const bo = lw(/bouchée/i, 'dino'), lk = lw(/like/i, 'dino');
+    if (lt < lk - .6) {
+      snowForest(g);
+      const k = clamp((lt - bo + .3) / .4);
+      if (k < 1) buche(lerp(780, 720, k), lerp(1700, 1400, k), 500 * (1 - k * .8), 1, .7);
+      dino(340, 1950, .95, g, { talk: lt > bo - .3 && lt < bo + .3 });
+      ctx.save(); ctx.translate(340 + 85, 1950 - 460 * .95 - 100); ctx.rotate(-.15); ell(0, 0, 150, 36, '#f6e58d', 6); ctx.restore();
+      popText('EN UNE BOUCHÉE 😋', 540, 760, 110, '#fff', bo, lt, -.04);
+    } else {
+      const gr = ctx.createRadialGradient(540, 1000, 50, 540, 1000, 1200); gr.addColorStop(0, '#ffeaa7'); gr.addColorStop(1, '#c0392b'); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800);
+      dino(560, 2050, 1.4, g, { talk: true });
+      ctx.save(); ctx.translate(560 + 126, 2050 - 460 * 1.4 - 150); ctx.rotate(-.15); ell(0, 0, 200, 50, '#f6e58d', 6); ctx.restore();
+      likeButton(lt, lk, g, 400);
+      popText('🎁 MON CADEAU', 540, 760, 120, '#fff', lw(/cadeau/i, 'dino'), lt, -.04);
+    }
+  },
+  end(lt, d, g) {
+    const de = lw(/Demain/i, 'end');
+    snowForest(g);
+    if (lt < de - .2) {
+      ctx.save(); ctx.translate(540, 1720); rr(-90, -80, 180, 100, 10, '#8d6e63', 6); ell(0, -80, 90, 26, '#d7b98e', 6); ctx.restore();
+      human(260, 2330, .95, g, { expr: 'sad', cap: '#e74c3c' });
+      spec('📋', 'Bilan', 'PLUS DE BÛCHE · PLUS DE SAPIN', lt, -1, '#ff3838');
+    } else {
+      const k = easeOutBack(clamp((lt - de + .2) / .4));
+      ctx.save(); ctx.translate(540, 700); ctx.scale(k, k); ctx.rotate(-.04); rr(-450, -200, 900, 400, 40, BLK, 8); txt('DEMAIN 🎆', 0, -110, 64, YEL, 'Anton');
+      txt('LE NOUVEL AN', 0, 0, 90, '#fff', 'Anton'); txt('EN MOISSONNEUSE-BATTEUSE', 0, 110, 60, YEL, 'Anton'); ctx.restore();
+      for (let i = 0; i < 6; i++) { const a = i * 1.05, r = 120 + ((g * 200) % 200); txt('✦', 540 + Math.cos(a) * r, 1050 + Math.sin(a) * r * .4, 40, ['#f9ca24', '#ff3838', '#74b9ff'][i % 3], 'serif'); }
+      human(540, 2330, 1.0, g, { expr: 'shock', cap: '#e74c3c' });
+    }
+  },
+};
+</script></body></html>
