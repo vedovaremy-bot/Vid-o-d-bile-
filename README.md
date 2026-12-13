@@ -114,3 +114,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 49 — « La galette des rois en bulldozer Caterpillar D6 » (37 s, voix ElevenLabs, like par le dinosaure roi, teaser tracteur) — `video49_bulldozer_caterpillar_d6.mp4`
 ## Vidéo 50 — « La Chandeleur en tracteur Fendt 1050 Vario » (32 s, voix ElevenLabs, abonne-toi par le radar, teaser bûche en abatteuse) — `video50_tracteur_fendt_1050.mp4`
 ## Vidéo 51 — « La bûche de Noël en abatteuse Ponsse Scorpion King » (38 s, voix ElevenLabs, like par le dinosaure, teaser moissonneuse-batteuse) — `video51_buche_ponsse_scorpion_king.mp4`
+## Vidéo 52 — « Le Nouvel An en moissonneuse-batteuse Claas Lexion 8900 » (34 s, voix ElevenLabs, abonne-toi par le dinosaure, teaser rouleau compresseur) — `video52_moissonneuse_claas_lexion_8900.mp4`

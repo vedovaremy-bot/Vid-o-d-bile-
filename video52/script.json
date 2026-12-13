@@ -1,0 +1,31 @@
+{
+  "title": "Le Nouvel An en moissonneuse-batteuse Claas Lexion 8900",
+  "format": "court-machine",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",   "text": "Le Nouvel An... en *moissonneuse* batteuse. Une *Claas Lexion 8900*. Presque huit cents *chevaux*."},
+    {"scene": "header", "text": "Barre de coupe de presque quatorze *mètres*. Tu traverses la salle des fêtes. Tous les *cotillons* sont ramassés. Et *tonton* aussi."},
+    {"scene": "tank",   "text": "Trémie de dix-huit mille *litres*. Tu la remplis... de *confettis*."},
+    {"scene": "unload", "text": "Vidange : cent quatre-vingts litres par *seconde*. À minuit pile, tu vides tout sur les invités. *Bonne année* !"},
+    {"scene": "dino",   "text": "Le dinosaure sort des confettis. Sa résolution : arrêter de manger des *engins*. La tienne : t'*abonner*."},
+    {"scene": "end",    "text": "Demain... la gueule de bois. En *rouleau compresseur*."}
+  ],
+  "sfx": [
+    {"word": "moissonneuse", "in": "hook", "type": "engine", "dur": 2.5, "gain": 0.6},
+    {"word": "chevaux", "type": "honk", "gain": 0.5},
+    {"word": "mètres", "in": "header", "type": "whoosh", "gain": 0.6},
+    {"word": "cotillons", "type": "crunch", "gain": 0.7, "repeat": 3, "gap": 0.15},
+    {"word": "tonton", "type": "fall_whistle", "gain": 0.6},
+    {"word": "litres", "in": "tank", "type": "bubbles", "dur": 1.0, "gain": 0.5},
+    {"word": "confettis", "in": "tank", "type": "magic", "gain": 0.6},
+    {"word": "seconde", "type": "drumroll", "dur": 1.5, "gain": 0.5},
+    {"word": "invités", "type": "explosion", "gain": 0.6},
+    {"word": "année", "type": "applause", "dur": 2.0, "gain": 0.6},
+    {"word": "confettis", "in": "dino", "type": "pop", "gain": 0.6},
+    {"word": "engins", "type": "sad_trombone", "gain": 0.5},
+    {"word": "abonner", "type": "pop", "gain": 0.7},
+    {"word": "compresseur", "type": "thud", "gain": 0.8}
+  ]
+}

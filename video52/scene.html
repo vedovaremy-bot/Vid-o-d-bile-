@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "POV : tu fêtes le Nouvel An\nen moissonneuse-batteuse 🎆";
+const GRN = '#9bc53d', GRY = '#dfe6e9', BLK = '#2d3436', YEL = '#f9ca24';
+const CONF = ['#ff3838', '#f9ca24', '#2ed573', '#74b9ff', '#fd79a8', '#a29bfe'];
+const hsh = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+function dino(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const G = '#2ecc71';
+  ctx.beginPath(); ctx.moveTo(-120, -200); ctx.quadraticCurveTo(-380, -160, -420, -60); ctx.quadraticCurveTo(-300, -120, -120, -100); shape(G, 7); // queue
+  rr(-90, -120, 60, 120, 20, G, 6); rr(40, -120, 60, 120, 20, G, 6);
+  ell(0, -260, 170, 190, G, 7); ell(20, -230, 110, 130, '#a3e4b7', 0);
+  for (let i = 0; i < 5; i++) poly([[-150 + i * 40, -430 + i * 18], [-120 + i * 40, -500 + i * 18], [-100 + i * 40, -420 + i * 18]], '#27ae60', 4);
+  ctx.save(); ctx.translate(90, -460); ell(0, 0, 150, 110, G, 7); ell(40, -30, 30, 34, '#fff', 5); ell(46, -24, 13, 15, '#111', 0);
+  if (o.talk && Math.sin(g * 14) > 0) { ell(70, 60, 80, 40, '#7a2b2b', 5); } else line(-20, 60, 140, 60, OUT, 7);
+  for (let i = 0; i < 5; i++) poly([[0 + i * 28, 50], [14 + i * 28, 72], [28 + i * 28, 50]], '#fff', 3);
+  ctx.restore();
+  line(100, -260, 170, -220, OUT, 14); line(100, -260, 170, -220, G, 8); // petit bras
+  ctx.restore();
+}
+
+function spec(icon, label, val, lt, t0 = 0, col = '#ff3838') {
+  const k = t0 < 0 ? 1 : easeOutBack(clamp((lt - t0) / .35)); if (k <= 0) return;
+  ctx.save(); ctx.translate(540, 440); ctx.scale(k, k); ctx.rotate(-.03);
+  rr(-460, -95, 920, 190, 30, '#fff', 8); rr(-460, -95, 190, 190, 30, col, 8); txt(icon, -365, 6, 100, '#000', 'serif');
+  txt(label.toUpperCase(), 95, -38, 46, '#636e72', 'Anton');
+  let fs = 78; ctx.font = `${fs}px Anton`; const mw = ctx.measureText(val).width; if (mw > 660) fs = Math.floor(fs * 660 / mw); txt(val, 95, 38, fs, '#2d3436', 'Anton');
+  ctx.restore();
+}
+
+function combine(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const vib = Math.sin(g * 40) * 2;
+  // chenille avant + roue arrière
+  rr(-40, -170, 330, 170, 80, BLK, 7); for (let i = 0; i < 4; i++) ell(10 + i * 76, -85, 34, 34, '#636e72', 5);
+  for (let i = 0; i < 12; i++) { const k = ((i / 12 + (o.roll || 0)) % 1); line(-10 + k * 290, -170, -10 + k * 290, -156, '#111', 6); }
+  ell(-320, -100, 100, 100, '#222', 7); ell(-320, -100, 50, 50, '#b2bec3', 5);
+  ctx.translate(0, vib);
+  // corps
+  rr(-430, -620, 700, 440, 30, GRN, 7);
+  rr(-430, -620, 700, 60, 20, GRY, 6);
+  for (let i = 0; i < 6; i++) line(-390 + i * 50, -500, -390 + i * 50, -260, '#7ea62c', 6);
+  // trémie (couvercle) + niveau
+  rr(-400, -720, 520, 110, 20, GRY, 6);
+  if (o.fill) { const f = o.fill; ctx.save(); ctx.beginPath(); ctx.rect(-390, -720, 500, 110); ctx.clip(); for (let i = 0; i < 60 * f; i++) ell(-380 + hsh(i) * 480, -615 - hsh(i + 3) * 100 * f, 9, 6, CONF[i % 6], 0); ctx.restore(); }
+  // cabine
+  rr(120, -900, 260, 300, 26, GRY, 7); rr(140, -875, 220, 220, 14, '#a6dcef', 5);
+  ctx.save(); ctx.beginPath(); ctx.rect(140, -875, 220, 220); ctx.clip(); human(250, -655 + 470 * .42 - 20, .42, g, { expr: o.expr || 'neutral', cap: '#e74c3c', ...(o.hx || {}) }); ctx.restore(); rr(140, -875, 220, 220, 14, null, 5);
+  // vis de vidange
+  const ang = o.auger ?? 0; // 0 = repliée, 1 = déployée
+  ctx.save(); ctx.translate(-380, -650); ctx.rotate(lerp(-Math.PI + 0.12, -0.45, ang)); rr(-20, -22, 720, 44, 20, GRY, 6); ctx.restore();
+  txt('CLAAS', -160, -470, 80, '#c0392b', 'Anton'); txt('LEXION 8900', -160, -390, 50, BLK, 'Anton');
+  // convoyeur + barre de coupe
+  poly([[260, -360], [420, -200], [420, -110], [260, -230]], GRN, 7);
+  rr(400, -230, 160, 140, 16, GRY, 6); for (let i = 0; i < 6; i++) poly([[420 + i * 24, -90], [430 + i * 24, -60], [440 + i * 24, -90]], '#b2bec3', 2);
+  // rabatteur
+  ctx.save(); ctx.translate(500, -260); for (let i = 0; i < 5; i++) { const a = g * 4 + i * 1.256; line(0, 0, Math.cos(a) * 90, Math.sin(a) * 90, '#e74c3c', 8); } ell(0, 0, 18, 18, BLK, 4); ctx.restore();
+  ctx.restore();
+}
+function hall(g, night = false) {
+  ctx.fillStyle = night ? '#2c2c54' : '#706fd3'; ctx.fillRect(-400, -400, W + 800, H + 800);
+  ctx.fillStyle = '#8d6e63'; ctx.fillRect(-400, 1760, W + 800, 200);
+  for (let i = 0; i < 12; i++) { const x = i * 100; line(x, 200 + Math.sin(i) * 20, x + 100, 200 + Math.sin(i + 1) * 20, '#f9ca24', 4); poly([[x + 40, 205], [x + 50, 245], [x + 60, 205]], CONF[i % 6], 2); }
+}
+function confettiRain(g, n, x0, x1) { for (let i = 0; i < n; i++) { const h = hsh(i); ctx.save(); ctx.translate(x0 + h * (x1 - x0) + Math.sin(g * 3 + i) * 30, ((g * 300 + hsh(i + 9) * 1900) % 1900)); ctx.rotate(g * 4 + i); rr(-10, -5, 20, 10, 2, CONF[i % 6], 0); ctx.restore(); } }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    sky('#2c3e50', '#6c5ce7'); ctx.fillStyle = '#d4a84b'; ctx.fillRect(-400, 1500, W + 800, 900);
+    combine(460, 1880, .9, g, { roll: g });
+    if (lt > 3.2) spec('🌾', 'Claas Lexion 8900', 'PRESQUE 800 CHEVAUX', lt, Math.max(3.2, lw(/Claas/i, 'hook') - .2), GRN);
+  },
+  header(lt, d, g) {
+    hall(g);
+    const co = lw(/cotillons/i, 'header'), to = lw(/tonton/i, 'header');
+    const x = lerp(-200, 500, clamp(lt / (d * .8)));
+    // cotillons au sol devant
+    for (let i = 0; i < 14; i++) { const cx = 300 + hsh(i) * 760; if (cx > x + 500 * .8) { ctx.save(); ctx.translate(cx, 1740); ctx.rotate(i); rr(-20, -8, 40, 16, 4, CONF[i % 6], 3); ctx.restore(); } }
+    if (lt < to) human(900, 1760, .55, g, { shirt: '#e17055', mustache: true, bald: true, expr: lt > to - .8 ? 'shock' : 'neutral', armR: 2.4 });
+    else { const k = clamp((lt - to) / 1.2); ctx.save(); ctx.translate(lerp(900, 200, k), 1600 - Math.sin(k * Math.PI) * 700); ctx.rotate(k * 8); human(0, 200, .45, g, { shirt: '#e17055', mustache: true, bald: true, expr: 'shock', armL: -2.6, armR: 2.6 }); ctx.restore(); }
+    combine(x, 1880, .8, g, { roll: g });
+    spec('📏', 'Barre de coupe', 'JUSQU\'À 13,8 M', lt, -1, '#e67e22');
+    popText('TONTON AUSSI 😱', 540, 760, 120, '#fff', to, lt, -.04);
+  },
+  tank(lt, d, g) {
+    hall(g);
+    const li = lw(/litres/i, 'tank'), cf = lw(/confettis/i, 'tank');
+    const f = clamp((lt - cf + .3) / 1.6);
+    combine(480, 1880, .8, g, { fill: f });
+    if (lt > cf - .5) { ctx.save(); ctx.translate(380, 900); ctx.rotate(.6); rr(-90, -130, 180, 240, 30, '#fff', 7); txt('🎉', 0, 0, 80, '#000', 'serif'); ctx.restore(); confettiRain(g, 40, 200, 600); }
+    rr(780, 900, 260, 100, 16, '#111', 0); txt(Math.floor(f * 18000).toLocaleString('fr-FR') + ' L', 910, 952, 50, YEL, 'Anton');
+    spec('🪣', 'Trémie', '18 000 LITRES', lt, -1, '#0984e3');
+  },
+  unload(lt, d, g) {
+    hall(g, true);
+    const se = lw(/seconde/i, 'unload'), iv = lw(/invités/i, 'unload'), ba = lw(/année/i, 'unload');
+    const clock = lt < iv - .2 ? '23:59:5' + Math.min(9, Math.floor(lt * 2)) : '00:00';
+    rr(760, 600, 280, 120, 20, '#111', 0); txt(clock, 900, 664, 64, lt < iv - .2 ? '#ff3838' : '#2ed573', 'Anton');
+    // invités
+    for (let i = 0; i < 4; i++) human(620 + i * 130, 2050, .5, g, { shirt: CONF[i], expr: lt > iv ? 'shock' : 'neutral', longHair: i % 2 === 0, armL: lt > iv ? -2.6 : -.1, armR: lt > iv ? 2.6 : .1 });
+    const aug = clamp((lt - se + .3) / .8);
+    combine(330, 1880, .6, g, { auger: aug, fill: lt > iv ? Math.max(0, 1 - (lt - iv) / 3) : 1 });
+    if (lt > iv) { confettiRain(g, 120, 0, W); ctx.save(); ctx.globalAlpha = .9; for (let i = 0; i < 30; i++) { const k = ((g * 2 + hsh(i)) % 1); ell(lerp(480, 800, k) + (hsh(i + 2) - .5) * 200 * k, lerp(1310, 1850, k) - Math.sin(k * Math.PI) * 200, 14, 10, CONF[i % 6], 0); } ctx.restore(); for (let f = 0; f < 3; f++) { const k = ((lt - iv) * .8 + f / 3) % 1; for (let j = 0; j < 12; j++) { const a = j * .52; line(200 + f * 330 + Math.cos(a) * k * 40, 400 + Math.sin(a) * k * 40, 200 + f * 330 + Math.cos(a) * k * 160, 400 + Math.sin(a) * k * 160, CONF[(f + j) % 6], 6); } } }
+    spec('⚡', 'Vidange', '180 LITRES / SECONDE', lt, -1, '#ff3838');
+    popText('BONNE ANNÉE ! 🎆', 540, 760, 120, YEL, ba, lt, -.04);
+  },
+  dino(lt, d, g) {
+    hall(g, true);
+    const sor = clamp(lt / .8), ab = lw(/abonner/i, 'dino'), en = lw(/engins/i, 'dino');
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1760); ctx.clip(); dino(560, 2050 + (1 - sor) * 600, 1.4, g, { talk: lt > .8 }); ctx.restore();
+    ctx.save(); ctx.translate(560 + 126, 2050 + (1 - sor) * 600 - 460 * 1.4 - 150); ctx.rotate(-.15); ell(0, 0, 200, 50, '#f6e58d', 6); ctx.restore();
+    for (let i = 0; i < 80; i++) { ctx.save(); ctx.translate(hsh(i) * W, 1700 + hsh(i + 1) * 200); ctx.rotate(i); rr(-12, -6, 24, 12, 2, CONF[i % 6], 0); ctx.restore(); }
+    confettiRain(g, 30, 0, W);
+    popText('RÉSOLUTION : 0 ENGIN 🚜❌', 540, 760, 90, '#fff', en - .3, lt, -.04);
+    if (lt > ab - .2) subscribe(lt - ab + .2, 420);
+  },
+  end(lt, d, g) {
+    sky('#dfe6e9', '#b2bec3'); ctx.fillStyle = '#95a5a6'; ctx.fillRect(-400, 1500, W + 800, 900);
+    const k = easeOutBack(clamp((lt - lw(/Demain/i, 'end') + .2) / .4));
+    ctx.save(); ctx.translate(540, 700); ctx.scale(k, k); ctx.rotate(-.04); rr(-450, -200, 900, 400, 40, BLK, 8); txt('DEMAIN 🤕', 0, -110, 64, YEL, 'Anton');
+    txt('LA GUEULE DE BOIS', 0, 0, 84, '#fff', 'Anton'); txt('EN ROULEAU COMPRESSEUR', 0, 110, 64, YEL, 'Anton'); ctx.restore();
+    human(540, 2330, 1.0, g, { expr: 'sad', cap: '#e74c3c' });
+    ctx.save(); ctx.translate(540, 2330 - 790 - 70); rr(-90, -40, 180, 60, 20, '#74b9ff', 5); ctx.restore();
+    for (let i = 0; i < 5; i++) confettiRain(g, 3, 0, W);
+  },
+};
+</script></body></html>
