@@ -1,0 +1,32 @@
+{
+  "title": "La gueule de bois en rouleau compresseur Bomag BW 213",
+  "format": "court-machine",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",   "text": "Lendemain de fête. La gueule de bois... en *rouleau compresseur*. Un *Bomag BW 213*. Douze *tonnes*."},
+    {"scene": "vibe",   "text": "Il vibre trente-quatre fois par *seconde*. Ton mal de tête aussi."},
+    {"scene": "width",  "text": "Largeur : deux mètres treize. Tu ranges la salle des fêtes. Tous les gobelets : *aplatis*."},
+    {"scene": "tonton", "text": "Tonton dort par terre. Tu l'évites de *justesse*. Il ouvre un œil : lâche un *like*... ou je *chante* encore."},
+    {"scene": "shirt",  "text": "Tu repasses ta chemise avec le rouleau. Elle est toute *lisse*. Elle fait *trois mètres*."},
+    {"scene": "end",    "text": "Bilan : la salle est nickel. Demain... tu déménages. En *grue*."}
+  ],
+  "sfx": [
+    {"word": "rouleau", "in": "hook", "type": "engine", "dur": 2.5, "gain": 0.6},
+    {"word": "tonnes", "type": "thud", "gain": 0.8},
+    {"word": "vibre", "type": "buzz", "dur": 2.0, "gain": 0.6},
+    {"word": "aussi", "in": "vibe", "type": "sad_trombone", "gain": 0.4},
+    {"word": "ranges", "type": "engine", "dur": 1.5, "gain": 0.4},
+    {"word": "aplatis", "type": "crunch", "gain": 0.9, "repeat": 4, "gap": 0.12},
+    {"word": "dort", "type": "snore", "dur": 1.5, "gain": 0.6},
+    {"word": "justesse", "type": "whoosh", "gain": 0.7},
+    {"word": "like", "type": "pop", "gain": 0.7},
+    {"word": "chante", "type": "honk", "gain": 0.5},
+    {"word": "repasses", "type": "engine", "dur": 1.2, "gain": 0.4},
+    {"word": "lisse", "type": "ding", "gain": 0.5},
+    {"word": "mètres", "in": "shirt", "type": "boing", "gain": 0.6},
+    {"word": "nickel", "type": "magic", "gain": 0.5},
+    {"word": "grue", "type": "drumroll", "dur": 1.0, "gain": 0.5}
+  ]
+}

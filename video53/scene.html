@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "POV : t'as la gueule de bois\net un rouleau compresseur 🤕";
+const ORG = '#f6a400', BLK = '#2d3436', YEL = '#f9ca24';
+const CONF = ['#ff3838', '#f9ca24', '#2ed573', '#74b9ff', '#fd79a8', '#a29bfe'];
+const hsh = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+function spec(icon, label, val, lt, t0 = 0, col = '#ff3838') {
+  const k = t0 < 0 ? 1 : easeOutBack(clamp((lt - t0) / .35)); if (k <= 0) return;
+  ctx.save(); ctx.translate(540, 440); ctx.scale(k, k); ctx.rotate(-.03);
+  rr(-460, -95, 920, 190, 30, '#fff', 8); rr(-460, -95, 190, 190, 30, col, 8); txt(icon, -365, 6, 100, '#000', 'serif');
+  txt(label.toUpperCase(), 95, -38, 46, '#636e72', 'Anton');
+  let fs = 78; ctx.font = `${fs}px Anton`; const mw = ctx.measureText(val).width; if (mw > 660) fs = Math.floor(fs * 660 / mw); txt(val, 95, 38, fs, '#2d3436', 'Anton');
+  ctx.restore();
+}
+
+function roller(x, y, s, g, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const vib = o.vibe ? Math.sin(g * 200) * 6 : Math.sin(g * 40) * 1.5;
+  // pneus arrière
+  ell(-280, -130, 130, 130, '#222', 8); ell(-280, -130, 60, 60, '#b2bec3', 5);
+  // bille avant
+  ctx.save(); ctx.translate(vib * .5, 0); ell(270, -190, 190, 190, '#636e72', 8); ell(270, -190, 150, 150, '#7f8c8d', 0); for (let k = 0; k < 6; k++) { const a = k * 1.05 + (o.roll || 0); line(270 + Math.cos(a) * 60, -190 + Math.sin(a) * 60, 270 + Math.cos(a) * 140, -190 + Math.sin(a) * 140, '#636e72', 8); } ell(270, -190, 40, 40, BLK, 5);
+  rr(140, -420, 260, 70, 20, ORG, 7); line(160, -360, 200, -200, OUT, 22); line(160, -360, 200, -200, ORG, 12); ctx.restore();
+  ctx.save(); ctx.translate(0, vib);
+  rr(-440, -470, 560, 230, 30, ORG, 7); for (let i = 0; i < 6; i++) line(-400 + i * 40, -450, -400 + i * 40, -280, '#d18b00', 6);
+  rr(-470, -540, 26, 90, 6, BLK, 5);
+  rr(60, -400, 110, 70, 16, BLK, 5); // articulation
+  // cabine / arceau
+  rr(-280, -880, 20, 420, 6, BLK, 5); rr(0, -880, 20, 420, 6, BLK, 5); rr(-300, -900, 340, 40, 14, ORG, 6);
+  ctx.save(); ctx.beginPath(); ctx.rect(-260, -860, 260, 400); ctx.clip(); human(-130, -470 + 470 * .5 - 40, .5, g, { expr: o.expr || 'sad', cap: '#e74c3c', ...(o.hx || {}) }); ctx.restore();
+  txt('BOMAG', -160, -400, 70, BLK, 'Anton'); txt('BW 213', -160, -320, 46, BLK, 'Anton');
+  ctx.restore();
+  ctx.restore();
+}
+function hallDay(clean = false) {
+  ctx.fillStyle = '#a29bfe'; ctx.fillRect(-400, -400, W + 800, H + 800);
+  ctx.fillStyle = clean ? '#d7ccc8' : '#8d6e63'; ctx.fillRect(-400, 1700, W + 800, 300);
+  if (clean) for (let i = 0; i < 6; i++) txt('✦', 80 + i * 190, 1760 + (i % 2) * 40, 40, '#fff', 'serif');
+  for (let i = 0; i < 12; i++) { const x = i * 100; line(x, 200 + Math.sin(i) * 20, x + 100, 200 + Math.sin(i + 1) * 20, clean ? '#f9ca24' : '#b2bec3', 4); }
+}
+function cup(x, y, flat, i) { ctx.save(); ctx.translate(x, y); if (flat) ell(0, -6, 50, 10, CONF[i % 6], 4); else { poly([[-28, -80], [28, -80], [20, 0], [-20, 0]], CONF[i % 6], 4); } ctx.restore(); }
+function sleeper(x, y, s, g, o = {}) { ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 2); human(0, 0, s, g, { shirt: '#e17055', mustache: true, bald: true, expr: o.awake ? 'neutral' : 'sleep' }); ctx.restore(); }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    hallDay();
+    for (let i = 0; i < 10; i++) cup(60 + hsh(i) * 960, 1760 + hsh(i + 3) * 120, false, i);
+    roller(470, 1890, .85, g, { expr: 'sad' });
+    if (lt > 3.2) spec('🚧', 'Bomag BW 213', 'ENVIRON 12 TONNES', lt, Math.max(3.2, lw(/Bomag/i, 'hook') - .2), ORG);
+  },
+  vibe(lt, d, g) {
+    const v = lw(/vibre/i, 'vibe');
+    ctx.save(); if (lt > v) ctx.translate(Math.sin(g * 90) * 12, Math.cos(g * 70) * 8);
+    hallDay();
+    roller(470, 1890, .85, g, { vibe: lt > v, expr: 'shock' });
+    ctx.restore();
+    if (lt > v) { for (let i = 0; i < 5; i++) { const a = g * 6 + i * 1.25; txt('⭐', 420 + Math.cos(a) * 160, 1080 + Math.sin(a) * 50, 50, '#000', 'serif'); } }
+    spec('〰️', 'Vibration', 'JUSQU\'À 34 FOIS / SECONDE', lt, -1, '#6c5ce7');
+    popText('🤕 TA TÊTE AUSSI', 540, 760, 110, '#fff', lw(/tête/i, 'vibe'), lt, -.04);
+  },
+  width(lt, d, g) {
+    hallDay();
+    const ap = lw(/aplatis/i, 'width');
+    const x = lerp(150, 760, clamp((lt - .3) / (d - .8)));
+    const front = x + 270 * .75 + 190 * .75;
+    for (let i = 0; i < 14; i++) { const cx = 40 + i * 75; cup(cx, 1800 + (i % 2) * 40, cx < front - 60, i); }
+    roller(x, 1890, .75, g, { roll: -g * 2, expr: 'neutral' });
+    spec('📏', 'Largeur de travail', '2,13 M', lt, -1, '#0984e3');
+    popText('APLATIS 🥤', 540, 760, 140, '#fff', ap, lt, -.04);
+  },
+  tonton(lt, d, g) {
+    const ju = lw(/justesse/i, 'tonton'), lk = lw(/like/i, 'tonton'), ch = lw(/chante/i, 'tonton');
+    if (lt < lk - .7) {
+      hallDay();
+      sleeper(540, 1700, .55, g, { awake: lt > ju + .4 });
+      if (lt < ju + .4) for (let i = 0; i < 3; i++) txt('Z', 900 + i * 40, 1420 - i * 50 - ((g * 40) % 30), 50 + i * 15, '#2d3436', 'Anton');
+      const x = lt < ju ? lerp(-200, 170, clamp(lt / ju)) : 170;
+      roller(x, 1890, .7, g, { expr: lt > ju - .3 ? 'shock' : 'sad' });
+      popText('DE JUSTESSE 😰', 540, 760, 120, '#ff3838', ju, lt, -.04);
+    } else {
+      const gr = ctx.createRadialGradient(540, 1000, 50, 540, 1000, 1200); gr.addColorStop(0, '#ffeaa7'); gr.addColorStop(1, '#6c5ce7'); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800);
+      human(540, 2400, 1.3, g, { shirt: '#e17055', mustache: true, bald: true, expr: 'neutral', armR: 1.4 });
+      likeButton(lt, lk, g, 420);
+      if (lt > ch - .2) { for (let i = 0; i < 4; i++) txt('♪', 300 + i * 160, 900 - ((g * 120 + i * 60) % 200), 80, '#fff', 'serif'); popText('🎤 OU JE CHANTE', 540, 760, 110, '#ff3838', ch, lt, -.04); }
+    }
+  },
+  shirt(lt, d, g) {
+    hallDay(true);
+    const li = lw(/lisse/i, 'shirt'), me = lw(/mètres/i, 'shirt');
+    const k = clamp((lt - .3) / Math.max(.5, li - .3));
+    const sw = lerp(260, 900, clamp((lt - li + .2) / Math.max(.3, me - li + .4)));
+    ctx.save(); ctx.translate(540, 1760); ctx.scale(sw / 260, 1); rr(-130, -40, 260, 50, 10, '#fff', 5); rr(-180, -40, 60, 30, 10, '#fff', 5); rr(120, -40, 60, 30, 10, '#fff', 5); for (let i = 0; i < 4; i++) ell(0, -30 + i * 10, 4, 4, '#2d3436', 0); ctx.restore();
+    roller(lerp(-200, 1300, k), 1890, .7, g, { roll: -g * 2, expr: 'neutral' });
+    spec('💪', 'Force centrifuge', '285 kN', lt, -1, '#ff3838');
+    popText('3 MÈTRES 👔', 540, 760, 140, '#fff', me, lt, -.04);
+  },
+  end(lt, d, g) {
+    const de = lw(/Demain/i, 'end');
+    if (lt < de - .2) {
+      hallDay(true);
+      roller(470, 1890, .85, g, { expr: 'neutral' });
+      spec('📋', 'Bilan', 'SALLE NICKEL ✨', lt, -1, '#2ed573');
+    } else {
+      sky('#74b9ff', '#dff9fb'); clouds(g); ctx.fillStyle = '#95a5a6'; ctx.fillRect(-400, 1500, W + 800, 900);
+      const k = easeOutBack(clamp((lt - de + .2) / .4));
+      ctx.save(); ctx.translate(540, 700); ctx.scale(k, k); ctx.rotate(-.04); rr(-450, -200, 900, 400, 40, BLK, 8); txt('DEMAIN 📦', 0, -110, 64, YEL, 'Anton');
+      txt('TU DÉMÉNAGES', 0, 0, 90, '#fff', 'Anton'); txt('EN GRUE', 0, 110, 100, YEL, 'Anton'); ctx.restore();
+      ctx.save(); ctx.translate(540, 1080); line(0, -120, 0, 0, OUT, 6); rr(-80, 0, 160, 110, 8, '#c8a165', 6); txt('📦', 0, 56, 50, '#000', 'serif'); ctx.restore();
+      human(540, 2330, 1.0, g, { expr: 'shock', cap: '#e74c3c' });
+    }
+  },
+};
+</script></body></html>
