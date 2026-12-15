@@ -13,6 +13,14 @@ son navigateur. Aucune clé d'API, aucun mot de passe : ne demande jamais d'iden
   `videos-debiles`). Si l'ordinateur est hors ligne ou ne répond pas : arrête-toi et préviens l'utilisateur
   (« allume l'ordi et ouvre l'appli Claude »), ne publie rien d'autre.
 - Session déjà sur l'ordinateur : rien à faire.
+- **Ordinateur inutilisable depuis le cloud** (ex. PC Windows : `cannot_be_used`, raison `windows_off`) → **mode téléphone** :
+  1. Trouve la vidéo à publier comme à l'étape 2, mais dans le dépôt du cloud.
+  2. Envoie-la à l'utilisateur avec `SendUserFile` (status `proactive`, display `attach`), avec en légende le texte de
+     `caption.txt` prêt à copier, suivi de : « Enregistre la vidéo → TikTok + → coche Contenu IA → colle la légende.
+     Pareil sur Insta (Reel). Réponds "publié" quand c'est fait. »
+  3. Quand l'utilisateur répond « publié » (dans cette session ou plus tard), ajoute l'entrée dans `publications.json`
+     (`"lien": "publié depuis le téléphone"`), puis commit et push. S'il ne répond pas, ne note rien : la vidéo sera
+     proposée de nouveau le lendemain, en même temps que la nouvelle.
 
 ## 2. Récupérer les vidéos à publier
 1. Dans ce dossier, sur l'ordinateur : s'il n'y a pas de dépôt git, `git clone` le dépôt `vedovaremy-bot/Vid-o-d-bile-` ;
