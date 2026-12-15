@@ -9,6 +9,9 @@ Suis **toutes** les règles de `CLAUDE.md` et `STRATEGIE.md` (voix, bruitages, l
 séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travailler.
 
 ## 1. Choisir le sujet
+0. Lis `IDEES.md` (idées classées par le skill `analyse-tendances`) et `ANALYSE.md` s'il existe : prends la première
+   idée non cochée qui respecte l'alternance ci-dessous, et coche-la une fois la vidéo faite. Applique les « décisions »
+   d'`ANALYSE.md`, elles passent avant les habitudes.
 1. Lis `ETAT.md` : numéro de la dernière vidéo, dernier appel (like / abonne-toi), machine annoncée, compteur engins.
 2. Choix :
    - si le compteur « engins d'affilée » est < 3 → **vidéo engins** avec la machine annoncée à la fin de la précédente
@@ -34,7 +37,7 @@ séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travai
 ## 4. Livrer
 1. Copie `out/video.mp4` vers `videoNN_<slug>.mp4` à la racine, ajoute une ligne dans `README.md`.
 2. Mets à jour `ETAT.md` (numéro, dernier appel, machine annoncée, compteur).
-3. `git add -A videoNN videoNN_*.mp4 README.md ETAT.md` puis commit (« Vidéo NN : … ») et push sur
+3. `git add -A videoNN videoNN_*.mp4 README.md ETAT.md IDEES.md` puis commit (« Vidéo NN : … ») et push sur
    `ccr-ab6f6d21-vgtdlf` (`git fetch origin ccr-ab6f6d21-vgtdlf && git merge --no-edit FETCH_HEAD` avant si besoin).
    Si cette branche est refusée, pousse sur la branche de la session et dis laquelle.
 4. Envoie la vidéo à l'utilisateur (SendUserFile, status `proactive` si personne n'a parlé) avec la légende, et un
