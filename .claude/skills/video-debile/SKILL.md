@@ -16,9 +16,10 @@ séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travai
 2. Choix : **alternance 1 sur 2** (voir `ETAT.md`, qui dit laquelle vient ensuite) :
    - **vidéo engins** avec la machine annoncée à la fin de la précédente engins (vraie marque + modèle, caractéristiques
      vérifiées par WebSearch, voix ElevenLabs, fiches à l'écran, dinosaure/tonton, fin « DEMAIN … EN <machine suivante> ») ;
-   - **« Fais le test »** (règles dans `CLAUDE.md`) : courte 15-25 s, voix Piper, la patate blasée de `video55/scene.html`
-     (copie `patate()`, `room()`, `closeBg()`, `speaking()`), un test débile jamais fait (liste dans `ETAT.md`), le piège
-     « tu viens d'essayer, hein », escalade, « Bonne journée ». Pas de teaser de machine à la fin.
+   - **« Fais le test »** (règles strictes dans `CLAUDE.md`) : 12-18 s, voix Piper, le narrateur blasé de `video55/scene.html`
+     (copie `NAR`, `TOI`, `room()`, `closeBg()`, `speaking()`/`mouth()`), un geste physique gênant jamais fait (liste dans
+     `ETAT.md`), « Tu viens d'essayer, hein. » / « Ouais. » / la vraie raison honteuse montrée en image / la chute / « Bonne
+     journée. » Pas de teaser de machine à la fin.
    - Zombies : **jamais** automatiquement (l'utilisateur donne le choix gagnant).
 3. Appel à l'action : alterne (like → abonne-toi ou rien → like…), à un moment différent de la précédente.
 

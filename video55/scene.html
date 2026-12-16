@@ -9,130 +9,78 @@ html,body{margin:0;background:#000} canvas{display:block}
 <script src="../lib/engine.js"></script>
 <script src="../lib/common.js"></script>
 <script>
-window.HOOK_TITLE = "Fais le test 👅\n(tu vas perdre)";
-const hsh = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
-const POT = '#d9a35b', POTD = '#b07b3a';
-// la patate parle-t-elle à l'instant t ? (bouche animée seulement pendant les mots)
+window.HOOK_TITLE = "Fais le test 😘\n(personne n'y arrive)";
 const speaking = t => GROUPS.some(gr => gr.some(w => t >= w.s - .03 && t <= w.e));
-// Patate blasée, narratrice de « Fais le test ». y = sol.
-function patate(x, y, s, g, o = {}) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  shadow(0, 0, 200);
-  // jambes + pieds
-  line(-80, -120, -90, -20, OUT, 22); line(80, -120, 90, -20, OUT, 22); ell(-105, -14, 55, 24, '#222'); ell(105, -14, 55, 24, '#222');
-  // bras
-  const arm = (side, up) => {
-    ctx.save(); ctx.translate(side * 230, -430);
-    const ang = up ? side * -2.3 : side * (o.wave && side > 0 ? -2.0 + Math.sin(g * 10) * .4 : .5);
-    ctx.rotate(ang); line(0, 0, 0, 200, OUT, 22); ell(0, 215, 34, 34, POT, 6);
-    if (up) { rr(-9, 175, 18, 70, 9, POT, 5); }
-    ctx.restore();
-  };
-  arm(-1, false); arm(1, !!o.finger);
-  // corps
-  ctx.save(); ctx.rotate(Math.sin(g * 2.2) * .02);
-  ell(0, -430, 260, 330, POT, 8);
-  for (let i = 0; i < 7; i++) ell(-170 + hsh(i) * 340, -680 + hsh(i + 5) * 520, 14 + hsh(i + 2) * 12, 10 + hsh(i + 4) * 8, POTD, 0);
-  // germe sur la tête
-  line(0, -755, 10, -820, '#27ae60', 10); ell(36, -830, 34, 18, '#2ecc71', 5); ell(-20, -832, 28, 15, '#2ecc71', 5);
-  // yeux blasés (paupières mi-closes)
-  const ex = [-85, 85], ey = -520, blink = ((g + 1.7) % 3.4) < .1;
-  for (const e of ex) {
-    ell(e, ey, 50, 56, '#fff', 6);
-    ell(e + (o.lookX || 0), ey + 12, 17, 19, '#222', 0);
-    const lid = blink ? 1 : (o.smug ? .62 : o.wide ? .1 : .48);
-    ctx.save(); ctx.beginPath(); ctx.ellipse(e, ey, 50, 56, 0, 0, 7); ctx.clip();
-    ctx.fillStyle = POTD; ctx.fillRect(e - 60, ey - 60, 120, 112 * lid); ctx.restore();
-    line(e - 48, ey - 56 + 112 * lid, e + 48, ey - 56 + 112 * lid, OUT, 7);
-  }
-  if (o.smug) line(40, -610, 130, -630, OUT, 9); // un sourcil levé
-  // bouche
-  const talk = o.talk ? Math.abs(Math.sin(g * 17)) : 0;
-  if (talk > .05) ell(0, -380, 55, 10 + talk * 34, '#6b2a1a', 6);
-  else if (o.smug) { ctx.beginPath(); ctx.moveTo(-50, -385); ctx.quadraticCurveTo(10, -360, 60, -400); shape(null, 8); }
-  else line(-45, -380, 45, -380, OUT, 8);
-  ctx.restore();
-  ctx.restore();
-}
+const mouth = g => speaking(g) ? .3 + Math.abs(Math.sin(g * 16)) * .7 : 0;
+// narrateur blasé (sweat violet, paupières mi-closes)
+const NAR = (g, o = {}) => ({ shirt: '#6c5ce7', hair: '#2d3436', lids: .45, talk: mouth(g), ...o });
+// toi (casquette rouge, comme dans toutes les vidéos)
+const TOI = o => ({ cap: '#e74c3c', ...o });
 function room() {
-  ctx.fillStyle = '#ffd8a8'; ctx.fillRect(-400, -400, W + 800, 1900);
-  for (let i = 0; i < 14; i++) { ctx.fillStyle = i % 2 ? 'rgba(0,0,0,.035)' : 'rgba(255,255,255,.06)'; ctx.fillRect(i * 80, -400, 80, 1900); }
-  rr(70, 560, 300, 330, 10, '#fff', 8); rr(88, 578, 264, 294, 4, '#74b9ff', 0); ell(170, 660, 60, 22, '#fff', 0); line(220, 560, 220, 890, OUT, 8); line(70, 725, 370, 725, OUT, 8);
-  rr(720, 600, 260, 200, 8, '#6d4c41', 8); rr(735, 615, 230, 170, 4, '#fdcb6e', 0); poly([[750, 770], [820, 680], [880, 740], [930, 690], [950, 770]], '#6c5ce7', 0);
-  ctx.fillStyle = '#c0703a'; ctx.fillRect(-400, 1500, W + 800, 900); line(-400, 1500, W + 400, 1500, OUT, 8);
-  ell(540, 1720, 380, 80, '#55b4b0', 6);
+  ctx.fillStyle = '#f6c28b'; ctx.fillRect(-400, -400, W + 800, 1900);
+  for (let i = 0; i < 14; i++) { ctx.fillStyle = i % 2 ? 'rgba(0,0,0,.04)' : 'rgba(255,255,255,.07)'; ctx.fillRect(i * 80, -400, 80, 1900); }
+  rr(80, 520, 300, 330, 10, '#fff', 8); rr(98, 538, 264, 294, 4, '#81ecec', 0); ell(180, 620, 60, 22, '#fff', 0); line(230, 520, 230, 850, OUT, 8); line(80, 685, 380, 685, OUT, 8);
+  rr(700, 560, 280, 210, 8, '#6d4c41', 8); rr(715, 575, 250, 180, 4, '#ffeaa7', 0); poly([[730, 740], [800, 650], [860, 710], [910, 660], [950, 740]], '#0984e3', 0);
+  ctx.fillStyle = '#a0613a'; ctx.fillRect(-400, 1500, W + 800, 900); line(-400, 1500, W + 400, 1500, OUT, 8);
 }
-const P = (lt, g, o = {}) => ({ talk: speaking(g), ...o });
-// gros plan visage (fond flou chaud)
-function closeBg() { const gr = ctx.createRadialGradient(540, 900, 100, 540, 900, 1300); gr.addColorStop(0, '#ffe0b8'); gr.addColorStop(1, '#f3a76a'); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800); }
-function tongue(x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.beginPath(); ctx.moveTo(-80, -60); ctx.lineTo(80, -60); ctx.quadraticCurveTo(100, 120, 0, 140); ctx.quadraticCurveTo(-100, 120, -80, -60); shape('#ff6b81', 8); line(0, -50, 0, 70, '#c44569', 7); ctx.restore(); }
-function toggle(x, y, label, on, icon, k) {
-  ctx.save(); ctx.translate(x, y); const s = easeOutBack(clamp(k)); ctx.scale(s, s);
-  rr(-420, -90, 840, 180, 30, '#fff', 8); txt(icon, -340, 8, 90, '#000', 'serif'); txt(label, -60, -40, 46, '#636e72', 'Anton');
-  rr(-200, 0, 280, 70, 35, on ? '#ff3838' : '#2ed573', 6); ell(on ? 45 : -165, 35, 30, 30, '#fff', 5);
-  txt(on ? 'MANUEL' : 'AUTO', 230, 30, 62, on ? '#ff3838' : '#2ed573', 'Anton');
-  ctx.restore();
+function closeBg(c1 = '#ffd9a8', c2 = '#e8935a') { const gr = ctx.createRadialGradient(540, 850, 100, 540, 850, 1300); gr.addColorStop(0, c1); gr.addColorStop(1, c2); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800); }
+function living(doorOpen = 0) {
+  ctx.fillStyle = '#b8e994'; ctx.fillRect(-400, -400, W + 800, 1900);
+  // porte à gauche
+  rr(40, 700, 300, 800, 8, '#2d3436', 0); ctx.save(); ctx.translate(40, 700); ctx.scale(1 - doorOpen * .8, 1); rr(0, 0, 300, 800, 8, '#8e6e53', 7); ell(260, 420, 16, 16, '#f9ca24', 4); ctx.restore();
+  ctx.fillStyle = '#c8a165'; ctx.fillRect(-400, 1500, W + 800, 900); line(-400, 1500, W + 400, 1500, OUT, 8);
 }
+function hearts2(g, x, y) { for (let i = 0; i < 4; i++) { const k = (g * .8 + i / 4) % 1; ctx.globalAlpha = 1 - k; txt('💋', x + Math.sin(i * 2 + g * 3) * 70, y - k * 300, 60, '#000', 'serif'); } ctx.globalAlpha = 1; }
 
 window.SCENES = {
-  hook(lt, d, g) {
+  fact(lt, d, g) {
     room();
-    patate(540, 1760, .95, g, P(lt, g, { finger: true }));
-    const dx = lw(/dix/i, 'hook'), la = lw(/langue/i, 'hook');
-    if (lt > Math.max(dx, 3.2)) { const n = Math.max(0, 10 - Math.floor((lt - 3.2) * 2.5)); popText('⏱️ ' + n, 540, 480, 120, '#fff', Math.max(dx, 3.2), lt, -.04); }
-    if (lt > la) { tongue(540, 760, easeOutBack(clamp((lt - la) / .3)) * 1.1); ctx.save(); ctx.translate(540, 790); line(-170, -170, 170, 170, '#ff3838', 26); ctx.restore(); }
+    human(540, 1950, 1.25, g, NAR(g, { armR: lt > .4 ? -2.5 : -.15 }));
+    const im = lw(/impossible/i, 'fact');
+    if (lt > 3.2) popText('😘 + 😠 = 🚫', 540, 480, 120, '#fff', 3.2, lt, -.04);
   },
-  reveal(lt, d, g) {
+  science(lt, d, g) {
     closeBg();
-    patate(540, 1840, 2.0, g, P(lt, g, { smug: true }));
-    popText('TU VIENS D\'Y PENSER 😏', 540, 560, 96, '#fff', lw(/hein/i, 'reveal') - .1, lt, -.04);
+    human(540, 2700, 2.3, g, NAR(g, { lids: .55 }));
+    popText('🔬 SCIENTIFIQUE', 540, 420, 100, '#fff', .2, lt, -.04);
   },
-  where(lt, d, g) {
-    room();
-    patate(320, 1760, .75, g, P(lt, g, { lookX: 14 }));
-    const pa = lw(/palais/i, 'where'), de = lw(/dents/i, 'where');
-    // bouche géante en coupe
-    ctx.save(); ctx.translate(790, 820);
-    ell(0, 0, 240, 200, '#8e2b3a', 8); for (let i = -3; i <= 3; i++) { rr(i * 52 - 22, -190, 44, 60, 10, '#fff', 5); rr(i * 52 - 22, 130, 44, 60, 10, '#fff', 5); }
-    const tx = lt < pa ? Math.sin(g * 5) * 60 : lt < de ? 0 : 120, ty = lt < pa ? 40 : lt < de ? -60 : 20;
-    tongue(tx, ty, .7, lt < pa ? Math.sin(g * 6) * .4 : lt < de ? Math.PI : -1.2);
+  caught(lt, d, g) {
+    closeBg('#ffe8c2', '#f0a35e');
+    const z = 1 + clamp(lt / d) * .12;
+    ctx.save(); ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900);
+    human(540, 3100, 2.8, g, NAR(g, { lids: .62, lookX: -6 }));
     ctx.restore();
-    for (let i = 0; i < 3; i++) txt('?', 620 + i * 150, 520 - Math.abs(Math.sin(g * 4 + i)) * 30, 90, '#fff', 'Anton', 'center', 8, '#000');
-    popText('LE PALAIS ?', 540, 1080, 80, '#fff', pa, lt, -.04, de - .1);
-    popText('LES DENTS ?', 540, 1080, 80, '#fff', de, lt, .04);
+    popText('TU VIENS D\'ESSAYER 😏', 540, 330, 96, '#fff', lw(/hein/i, 'caught') - .1, lt, -.04);
   },
-  big(lt, d, g) {
-    closeBg();
-    const gr = lw(/grande/i, 'big');
-    patate(540, 1840, 2.0, g, P(lt, g, { wide: lt > gr }));
-    const k = clamp((lt - gr + .2) / .8);
-    if (lt > gr - .2) tongue(540, 430, .5 + k * 1.3 + Math.sin(g * 8) * .05, Math.sin(g * 3) * .1);
-    popText('TROP GRANDE 😳', 540, 1480, 110, '#fff', gr + .3, lt, -.04);
+  ouais(lt, d, g) {
+    closeBg('#ffe8c2', '#f0a35e');
+    human(540, 3100, 2.8, g, NAR(g, { lids: .7 }));
   },
-  manual(lt, d, g) {
-    room();
-    patate(540, 1760, .8, g, P(lt, g));
-    const m1 = lw(/manuel/i, 'manual'), m2 = lw(/manuel/i, 'manual', 1);
-    toggle(540, 420, 'RESPIRATION', lt > m1, '🫁', (lt - .2) / .3);
-    toggle(540, 650, 'CLIGNEMENT DES YEUX', lt > m2, '👁️', (lt - (m1 + .2)) / .3);
+  kiss(lt, d, g) {
+    living();
+    sofa(540, 1800, .85);
+    const bi = lw(/bisou/i, 'kiss');
+    human(540, 1830, 1.0, g, TOI({ expr: 'angry', kiss: lt > bi - .4, phone: true, armR: -2.2, lookX: 6 }));
+    if (lt > bi - .4) hearts2(g, 720, 800);
+    popText('BISOU AU TÉLÉPHONE 😘', 540, 420, 92, '#fff', bi, lt, -.04);
+  },
+  mom(lt, d, g) {
+    living(clamp(lt / .25));
+    sofa(660, 1800, .85);
+    human(660, 1830, 1.0, g, TOI({ expr: 'angry', kiss: true, phone: true, armR: -2.2, lookX: -10 }));
+    human(220, 1830, .95, g, { longHair: true, hair: '#6d4c41', shirt: '#fd79a8', skirt: '#e84393', expr: 'shock' });
+    popText('TA MÈRE T\'A VU 😳', 540, 420, 110, '#ff3838', lw(/vu/i, 'mom') - .1, lt, -.04);
   },
   bye(lt, d, g) {
     closeBg();
-    patate(540, 1840, 2.0, g, P(lt, g, { smug: true }));
-    popText('BONNE JOURNÉE 👋', 540, 420, 110, '#fff', lw(/journée/i, 'bye'), lt, -.04);
-  },
-  like(lt, d, g) {
-    closeBg();
-    patate(540, 1840, 2.0, g, P(lt, g, { smug: lt > d - 1.3 }));
-    const lk = lw(/like/i, 'like');
-    likeButton(lt, lk, g, 430);
-    popText('EN AUTOMATIQUE 😏', 540, 1480, 100, '#ff3838', lw(/automatique/i, 'like'), lt, -.04);
+    human(540, 2700, 2.3, g, NAR(g, { lids: .55, armR: -2.0 + Math.sin(g * 10) * .3 }));
+    popText('BONNE JOURNÉE 👋', 540, 420, 110, '#fff', .1, lt, -.04);
   },
 };
 window.THUMB = {
-  sky(g) { closeBg(); },
-  bg(g) { ctx.save(); ctx.translate(840, 1000); ctx.rotate(.2); tongue(0, 0, .95); line(-150, -150, 150, 190, '#ff3838', 28); ctx.restore(); },
-  fg(g) { patate(420, 2200, 1.55, 1, { smug: true, finger: true }); },
-  burst: { x: 420, y: 1400, c1: '#ffe66d', c2: '#ffb347' },
+  sky(g) { living(.9); },
+  bg(g) { human(180, 2050, 1.1, 1, { longHair: true, hair: '#6d4c41', shirt: '#fd79a8', skirt: '#e84393', expr: 'shock' }); },
+  fg(g) { human(620, 2650, 1.75, 1, TOI({ expr: 'angry', kiss: true, phone: true, armR: -2.2 })); },
+  burst: { x: 620, y: 1260, c1: '#ff7eb3', c2: '#ffb8d1' },
 };
 </script></body></html>

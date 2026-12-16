@@ -4,5 +4,5 @@ Le skill `video-debile` prend la première idée non cochée qui respecte l'alte
 
 - [x] Engins – « POV : tu déménages… en grue » – grue mobile Liebherr LTM, cartons qui volent – suite annoncée de la vidéo 53
 - [ ] (1) Engins – « POV : tu installes le sapin de Noël… en chargeuse » – chargeuse sur pneus (marque + modèle à vérifier), avant Noël – annoncée à la fin de la vidéo 54
-- [ ] (2) Fais le test – « Fais le test : essaie de pas cligner des yeux » – la patate te fixe… et cligne pas non plus (elle a pas de paupières… si)
-- [ ] (2) Fais le test – « Fais le test : lis ce mot sans le dire dans ta tête » – piège de la voix intérieure
+- [ ] (2) Fais le test – « impossible de toucher ton nez avec ta langue en louchant » – raison : « je voulais te voir loucher dans le bus »
+- [ ] (2) Fais le test – « impossible de renifler en souriant » – chute : « t'as fait le cochon devant tout le monde »
