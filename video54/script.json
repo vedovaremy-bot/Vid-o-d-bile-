@@ -1,0 +1,33 @@
+{
+  "title": "Le déménagement en grue Liebherr LTM 1060-3.1",
+  "format": "court-machine",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",  "text": "Tu déménages... en *grue*. Une *Liebherr LTM 1060*. Soixante *tonnes* de levage."},
+    {"scene": "boom",  "text": "Sa flèche monte à *quarante-huit mètres*. Toi, t'habites au *premier étage*."},
+    {"scene": "sofa",  "text": "Tu accroches le canapé. Il monte... au-dessus des *nuages*."},
+    {"scene": "sub",   "text": "Le canapé te regarde : t'es pas encore *abonné* ? Je redescends *pas*."},
+    {"scene": "road",  "text": "Elle roule à quatre-vingt-cinq à l'heure. Le canapé suit... en *volant*."},
+    {"scene": "end",   "text": "Bilan : tout est déménagé. Sauf tonton, resté en *haut*. Demain : le sapin de Noël... en *chargeuse*."}
+  ],
+  "sfx": [
+    {"word": "grue", "in": "hook", "type": "engine", "dur": 2.5, "gain": 0.6},
+    {"word": "tonnes", "type": "thud", "gain": 0.8},
+    {"word": "flèche", "type": "creak", "gain": 0.6},
+    {"word": "mètres", "in": "boom", "type": "whoosh", "gain": 0.7},
+    {"word": "étage", "type": "sad_trombone", "gain": 0.4},
+    {"word": "accroches", "type": "clank", "gain": 0.7},
+    {"word": "monte", "in": "sofa", "type": "whoosh", "gain": 0.6},
+    {"word": "nuages", "type": "wind", "dur": 1.5, "gain": 0.5},
+    {"word": "regarde", "type": "boing", "gain": 0.5},
+    {"word": "abonné", "type": "pop", "gain": 0.7},
+    {"word": "pas", "in": "sub", "n": 1, "type": "knock", "gain": 0.5},
+    {"word": "roule", "type": "engine", "dur": 2.5, "gain": 0.5},
+    {"word": "volant", "type": "whoosh", "gain": 0.7},
+    {"word": "déménagé", "type": "ding", "gain": 0.5},
+    {"word": "haut", "in": "end", "type": "fall_whistle", "gain": 0.4},
+    {"word": "chargeuse", "type": "drumroll", "dur": 1.0, "gain": 0.5}
+  ]
+}

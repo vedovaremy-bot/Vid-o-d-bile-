@@ -116,3 +116,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 51 — « La bûche de Noël en abatteuse Ponsse Scorpion King » (38 s, voix ElevenLabs, like par le dinosaure, teaser moissonneuse-batteuse) — `video51_buche_ponsse_scorpion_king.mp4`
 ## Vidéo 52 — « Le Nouvel An en moissonneuse-batteuse Claas Lexion 8900 » (34 s, voix ElevenLabs, abonne-toi par le dinosaure, teaser rouleau compresseur) — `video52_moissonneuse_claas_lexion_8900.mp4`
 ## Vidéo 53 — « La gueule de bois en rouleau compresseur Bomag BW 213 » (32 s, voix ElevenLabs, like par tonton, teaser grue) — `video53_rouleau_bomag_bw213.mp4`
+## Vidéo 54 — « Le déménagement en grue Liebherr LTM 1060-3.1 » (30 s, voix ElevenLabs, abonne-toi par le canapé, teaser sapin de Noël en chargeuse, + miniature) — `video54_demenagement_grue_liebherr.mp4`

@@ -15,7 +15,7 @@ son navigateur. Aucune clé d'API, aucun mot de passe : ne demande jamais d'iden
 - Session déjà sur l'ordinateur : rien à faire.
 - **Ordinateur inutilisable depuis le cloud** (ex. PC Windows : `cannot_be_used`, raison `windows_off`) → **mode téléphone** :
   1. Trouve la vidéo à publier comme à l'étape 2, mais dans le dépôt du cloud.
-  2. Envoie-la à l'utilisateur avec `SendUserFile` (status `proactive`, display `attach`), avec en légende le texte de
+  2. Envoie-la à l'utilisateur avec `SendUserFile` (status `proactive`, display `attach`), **avec sa miniature dans le même envoi**, avec en légende le texte de
      `caption.txt` prêt à copier, suivi de : « Enregistre la vidéo → TikTok + → coche Contenu IA → colle la légende.
      Pareil sur Insta (Reel). Réponds "publié" quand c'est fait. »
   3. Quand l'utilisateur répond « publié » (dans cette session ou plus tard), ajoute l'entrée dans `publications.json`
@@ -28,8 +28,9 @@ son navigateur. Aucune clé d'API, aucun mot de passe : ne demande jamais d'iden
 2. Lis `publications.json`. Les vidéos à publier = les `videoNN_*.mp4` de la racine **numéro ≥ 54** (les plus anciennes ont
    déjà été postées à la main) qui ne sont pas dans `publiees` pour la plateforme visée. Par défaut : **la plus ancienne non
    publiée, une seule** (1 vidéo par jour). Si l'utilisateur demande « toutes », publie-les une par une.
-3. Légende : `videoNN/caption.txt` (sinon écris-en une courte à partir du titre dans `script.json`).
-4. Chemin absolu du fichier sur l'ordinateur : nécessaire pour l'envoyer dans le navigateur.
+3. Miniature : `videoNN_*_miniature.jpg` (à mettre en couverture sur les deux plateformes).
+4. Légende : `videoNN/caption.txt` (sinon écris-en une courte à partir du titre dans `script.json`).
+5. Chemin absolu du fichier sur l'ordinateur : nécessaire pour l'envoyer dans le navigateur.
 
 ## 3. Publier
 Charge d'abord le skill du navigateur disponible (`anthropic-skills:chrome-browser` si Claude in Chrome est là, sinon

@@ -32,3 +32,6 @@
   (ex. « une abatteuse Ponsse Scorpion King », porteur Ponsse / John Deere, pelle Caterpillar, tracteur Fendt…), dans la voix
   et sur les fiches à l'écran, avec des caractéristiques **vérifiées** du modèle (WebSearch avant d'écrire le script).
   **Voix ElevenLabs pour cette série** (demande de l'utilisateur à partir de la vidéo 47).
+- **Miniature à chaque vidéo** (demande de l'utilisateur) : `videoNN_<slug>_miniature.jpg` 1080x1920 faite avec `lib/thumbnail.js`
+  (gros visage expressif, titre de 2-4 mots, tout dans la zone centrale 3:4), envoyée **avec** la vidéo dans le même envoi.
+  Règles détaillées : skill `video-debile`, étape 3.

@@ -30,15 +30,30 @@ séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travai
   `NODE_PATH=$(npm root -g) node ../lib/render.js`.
 - Si `voices/` est vide, télécharge la voix Piper (lien dans `CLAUDE.md`).
 
-## 3. Légende (obligatoire, lue par le skill `publier-video`)
+## 3. Miniature (obligatoire, à chaque vidéo)
+Couverture à mettre sur TikTok (« Modifier la couverture » → importer) et Instagram (« Modifier la couverture » → pellicule).
+Règles tirées de ce qui marche (études vidIQ / guides TikTok et Insta 2026) :
+- **Un visage net, grand et expressif** (choc, joie, colère) du personnage principal, au centre : c'est le facteur n°1.
+- **Titre de 2 à 4 mots**, curiosité ou absurde, différent de la 1re phrase (ex. « DÉMÉNAGER EN GRUE »). Jamais plus de ~8 mots.
+- Couleurs vives, fort contraste (fond sombre en haut, sujet clair), 2-3 éléments maximum : lisible en tout petit dans la grille.
+- **Tout ce qui compte dans le rectangle central 3:4** (y 240 → 1680 sur 1920) : les grilles de profil TikTok et Insta coupent
+  le haut et le bas. Rien d'important dans les 320 px du bas.
+- **Même modèle à chaque fois** (titre Anton blanc/jaune contour noir, étiquette rouge) pour une grille de profil reconnaissable.
+  Étiquette = marque + modèle (engins), « ÉPISODE N » (séries), ou rien.
+Fabrication : dans `scene.html`, écris `window.THUMB = g => { … }` qui dessine une scène exprès pour la miniature (gros plan du
+personnage en bas-centre, `human(700, 2650, 1.55, …)` environ, l'objet ou la machine au milieu), puis
+`node ../lib/thumbnail.js 0 "TITRE|LIGNE 2" "ÉTIQUETTE"` → `out/miniature.jpg`. Vérifie l'image ET son recadrage 3:4
+(y 240-1680) : visage pas coupé ni caché par le titre ou l'étiquette.
+
+## 4. Légende (obligatoire, lue par le skill `publier-video`)
 Écris `videoNN/caption.txt` : 1-2 phrases qui poussent au commentaire + 3-5 hashtags (#humour #drole #pov … + thème,
 + marque pour les engins). Pas plus de 2 000 caractères.
 
-## 4. Livrer
-1. Copie `out/video.mp4` vers `videoNN_<slug>.mp4` à la racine, ajoute une ligne dans `README.md`.
+## 5. Livrer
+1. Copie `out/video.mp4` vers `videoNN_<slug>.mp4` et `out/miniature.jpg` vers `videoNN_<slug>_miniature.jpg` à la racine, ajoute une ligne dans `README.md`.
 2. Mets à jour `ETAT.md` (numéro, dernier appel, machine annoncée, compteur).
-3. `git add -A videoNN videoNN_*.mp4 README.md ETAT.md IDEES.md` puis commit (« Vidéo NN : … ») et push sur
+3. `git add -A videoNN videoNN_*.mp4 videoNN_*_miniature.jpg README.md ETAT.md IDEES.md` puis commit (« Vidéo NN : … ») et push sur
    `ccr-ab6f6d21-vgtdlf` (`git fetch origin ccr-ab6f6d21-vgtdlf && git merge --no-edit FETCH_HEAD` avant si besoin).
    Si cette branche est refusée, pousse sur la branche de la session et dis laquelle.
-4. Envoie la vidéo à l'utilisateur (SendUserFile, status `proactive` si personne n'a parlé) avec la légende, et un
+4. Envoie **la vidéo et la miniature ensemble** (un seul SendUserFile avec les 2 fichiers, pour qu'il les télécharge l'un après l'autre ; status `proactive` si personne n'a parlé) avec la légende, et un
    résumé de 3 lignes. N'ajoute pas l'entrée dans `publications.json` : c'est le travail de `publier-video`.
