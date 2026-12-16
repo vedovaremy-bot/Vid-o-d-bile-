@@ -40,10 +40,19 @@ Règles tirées de ce qui marche (études vidIQ / guides TikTok et Insta 2026) :
   le haut et le bas. Rien d'important dans les 320 px du bas.
 - **Même modèle à chaque fois** (titre Anton blanc/jaune contour noir, étiquette rouge) pour une grille de profil reconnaissable.
   Étiquette = marque + modèle (engins), « ÉPISODE N » (séries), ou rien.
-Fabrication : dans `scene.html`, écris `window.THUMB = g => { … }` qui dessine une scène exprès pour la miniature (gros plan du
-personnage en bas-centre, `human(700, 2650, 1.55, …)` environ, l'objet ou la machine au milieu), puis
-`node ../lib/thumbnail.js 0 "TITRE|LIGNE 2" "ÉTIQUETTE"` → `out/miniature.jpg`. Vérifie l'image ET son recadrage 3:4
-(y 240-1680) : visage pas coupé ni caché par le titre ou l'étiquette.
+Fabrication : dans `scene.html`, définis une miniature composée exprès (pas une image de la vidéo) :
+```js
+window.THUMB = {
+  sky: g => { /* fond : ciel, sol (sous les rayons) */ },
+  bg:  g => { /* machine, objets, personnage secondaire qui fait la blague (canapé, dino…) */ },
+  fg:  g => { human(640, 2620, 1.6, 1, { expr: 'shock', armL: 2.7, armR: 2.7, ... }); },  // HÉROS en gros plan
+  burst: { x: 640, y: 1330, c1: '#ffe66d', c2: '#ff9f1a' },  // rayons + halo derrière la tête du héros
+};
+```
+`lib/thumbnail.js` dessine en 2x puis réduit (net), détoure le héros (contour blanc + ombre, effet autocollant), ajoute
+rayons, halo, vignette, titre en relief 3D et étiquette. Commande : `node ../lib/thumbnail.js 0 "TITRE|LIGNE 2" "ÉTIQUETTE"`
+→ `out/miniature.jpg` + `out/miniature_crop34.jpg` (aperçu de la grille). Regarde les DEUX : visage entier et pas caché,
+blague secondaire visible (pas sous le titre), rien d'important coupé. Exemple complet : `video54/scene.html`.
 
 ## 4. Légende (obligatoire, lue par le skill `publier-video`)
 Écris `videoNN/caption.txt` : 1-2 phrases qui poussent au commentaire + 3-5 hashtags (#humour #drole #pov … + thème,

@@ -141,6 +141,156 @@ window.SCENES = {
     }
   },
 };
+// miniature : gros visage choqué (détouré) + grue géante + canapé qui pend dans le ciel
+window.THUMB = {
+  sky(g) {
+    sky('#1e1b4b', '#4f7cff');
+    ctx.fillStyle = '#7f8c8d'; ctx.fillRect(0, 1700, W, 300);
+  },
+  bg(g) {
+    for (let i = 0; i < 5; i++) ell(100 + i * 230, 1500 + (i % 2) * 40, 170, 70, '#fff', 0);
+    const c = crane(-210, 1760, .5, 1, { ang: 1.05, ext: 1900, rope: 330 });
+    talkSofa(c.hx + 10, c.hy + 200, .48, 1, { look: 14, angry: true });
+    for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(860 + (i % 2) * 90, 1060 - i * 120); ctx.rotate(-.3 + i * .25); rr(-55, -45, 110, 90, 8, '#c8a165', 5); line(-55, -10, 55, -10, '#8e6e53', 5); ctx.restore(); }
+  },
+  fg(g) { human(640, 2620, 1.6, 1, { cap: '#e74c3c', expr: 'shock', armL: 2.7, armR: 2.7 }); },
+  burst: { x: 640, y: 1330, c1: '#ffe66d', c2: '#ffb347' },
+};
+</script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "POV : tu déménages avec\nune grue de 60 tonnes 📦";
+const ORG = '#f6a400', BLK = '#2d3436', YEL = '#f9ca24';
+const CONF = ['#ff3838', '#f9ca24', '#2ed573', '#74b9ff', '#fd79a8', '#a29bfe'];
+const hsh = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+function spec(icon, label, val, lt, t0 = 0, col = '#ff3838') {
+  const k = t0 < 0 ? 1 : easeOutBack(clamp((lt - t0) / .35)); if (k <= 0) return;
+  ctx.save(); ctx.translate(540, 440); ctx.scale(k, k); ctx.rotate(-.03);
+  rr(-460, -95, 920, 190, 30, '#fff', 8); rr(-460, -95, 190, 190, 30, col, 8); txt(icon, -365, 6, 100, '#000', 'serif');
+  txt(label.toUpperCase(), 95, -38, 46, '#636e72', 'Anton');
+  let fs = 78; ctx.font = `${fs}px Anton`; const mw = ctx.measureText(val).width; if (mw > 660) fs = Math.floor(fs * 660 / mw); txt(val, 95, 38, fs, '#2d3436', 'Anton');
+  ctx.restore();
+}
+
+const LYEL = '#f5c400';
+// grue mobile Liebherr LTM 1060-3.1 (vue de côté). y = sol. Renvoie la position du crochet (monde).
+function crane(x, y, s, g, o = {}) {
+  const ang = o.ang ?? .1, ext = o.ext ?? 0, rope = o.rope ?? 200, L = 700 + ext;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const bob = Math.sin(g * 30) * (o.drive ? 2 : 0);
+  // roues (3 essieux)
+  for (const wx of [-380, -120, 300]) { ctx.save(); ctx.translate(wx, -95); ctx.rotate(o.roll || 0); ell(0, 0, 95, 95, '#222', 8); ell(0, 0, 45, 45, '#b2bec3', 5); line(-40, 0, 40, 0, '#636e72', 6); ctx.restore(); }
+  ctx.save(); ctx.translate(0, bob);
+  rr(-560, -300, 1120, 150, 24, LYEL, 7);
+  txt('LIEBHERR', -170, -225, 70, BLK, 'Anton');
+  // cabine de conduite (avant, à droite)
+  rr(330, -470, 220, 190, 26, LYEL, 7); rr(380, -445, 140, 100, 14, '#74b9ff', 5);
+  ctx.save(); ctx.beginPath(); ctx.rect(380, -445, 140, 100); ctx.clip(); human(450, -445 + 210, .28, g, { cap: '#e74c3c', expr: o.expr || 'neutral' }); ctx.restore();
+  // tourelle + cabine grutier
+  rr(-470, -430, 480, 140, 22, LYEL, 7); txt('LTM 1060', -230, -360, 54, BLK, 'Anton');
+  // flèche télescopique
+  ctx.save(); ctx.translate(-380, -400); ctx.rotate(-ang);
+  for (let i = 3; i >= 0; i--) { const len = 700 + ext * i / 3, w = 84 - i * 14; rr(0, -w / 2, len, w, 12, i ? '#ffd84d' : LYEL, 6); }
+  ell(0, 0, 34, 34, BLK, 5); ell(L, 0, 26, 26, BLK, 5);
+  ctx.restore();
+  line(-120, -360, -380 + Math.cos(ang) * 380, -400 - Math.sin(ang) * 380, OUT, 30); line(-120, -360, -380 + Math.cos(ang) * 380, -400 - Math.sin(ang) * 380, '#b2bec3', 16);
+  ctx.restore();
+  ctx.restore();
+  const tx = x + s * (-380 + Math.cos(ang) * L), ty = y + s * (-400 + bob - Math.sin(ang) * L);
+  if (!o.noRope) { line(tx, ty, tx, ty + rope, '#2d3436', 5); rr(tx - 22, ty + rope - 10, 44, 50, 10, '#e74c3c', 5); line(tx, ty + rope + 40, tx, ty + rope + 70, '#2d3436', 8); }
+  return { tx, ty, hx: tx, hy: ty + rope + 70 };
+}
+function house(x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-200, -520, 400, 520, 10, '#fab1a0', 7); poly([[-240, -510], [0, -700], [240, -510]], '#d63031', 7);
+  for (const wy of [-440, -230]) for (const wx of [-110, 110]) { rr(wx - 55, wy - 60, 110, 120, 8, '#74b9ff', 5); line(wx, wy - 60, wx, wy + 60, OUT, 4); }
+  rr(-50, -130, 100, 130, 8, '#8e6e53', 5);
+  ctx.restore();
+}
+function ground(c = '#95a5a6') { ctx.fillStyle = c; ctx.fillRect(-400, 1800, W + 800, 400); }
+// canapé qui parle (yeux sur le dossier)
+function talkSofa(x, y, s, g, o = {}) {
+  sofa(x, y, s);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const bl = (g % 3) < .12 ? .15 : 1;
+  for (const ex of [-110, 110]) { ell(ex, -240, 48, 56 * bl, '#fff', 5); ell(ex + (o.look || 0), -236, 22, 26 * bl, '#000', 0); }
+  if (o.angry) { line(-170, -320, -60, -290, OUT, 12); line(170, -320, 60, -290, OUT, 12); }
+  const m = o.talk ? Math.abs(Math.sin(g * 14)) * 30 : 6;
+  ell(0, -150, 70, 8 + m, '#5d2a1a', 5);
+  ctx.restore();
+}
+function tonton(x, y, s, g, o = {}) { human(x, y, s, g, { shirt: '#e17055', mustache: true, bald: true, expr: o.expr || 'shock', armL: 2.6, armR: 2.6 }); }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    sky(); clouds(g); ground();
+    const x = lerp(-500, 520, easeOutBack(clamp(lt / 2.2)) );
+    crane(x, 1820, .72, g, { drive: lt < 2.2, roll: -lt * 3, ang: .08, rope: 120, expr: 'neutral' });
+    human(880, 2330, .75, g, { cap: '#e74c3c', expr: lt > 2 ? 'shock' : 'neutral' });
+    if (lt > 3.2) spec('🏗️', 'Liebherr LTM 1060-3.1', '60 TONNES DE LEVAGE', lt, Math.max(3.2, lw(/tonnes/i, 'hook') - .3), LYEL);
+  },
+  boom(lt, d, g) {
+    sky(); clouds(g); ground(); house(860, 1800, .55);
+    const k = clamp((lt - .2) / (lw(/mètres/i, 'boom') + .3));
+    crane(380, 1820, .55, g, { ang: lerp(.08, 1.3, k), ext: lerp(0, 3200, k), noRope: true, expr: 'shock' });
+    spec('📏', 'Flèche télescopique', '48 MÈTRES', lt, -1, '#0984e3');
+    popText('T\'HABITES AU 1er 🤦', 540, 760, 105, '#fff', lw(/étage/i, 'boom'), lt, -.04);
+  },
+  sofa(lt, d, g) {
+    const mo = lw(/monte/i, 'sofa'), rise = clamp((lt - mo) / (d - mo - .2));
+    const r = easeOutBack(rise) * 2600;
+    sky(rise > .5 ? '#0c2461' : '#7ec8f2', '#d6f0ff');
+    ctx.save(); ctx.translate(0, r);
+    ground(); house(860, 1800, .55); human(300, 2330, .75, g, { cap: '#e74c3c', expr: lt > mo ? 'shock' : 'neutral', armR: lt > mo ? 2.6 : 0 });
+    for (let i = 0; i < 6; i++) { const cy = 600 - i * 500; ell(150 + hsh(i) * 800, cy, 200, 70, '#fff', 0); ell(250 + hsh(i) * 800, cy - 40, 140, 70, '#fff', 0); }
+    ctx.restore();
+    const sy = lerp(1780, 1640, clamp(rise * 3));
+    line(540, -50, 540, sy - 330, '#2d3436', 6);
+    talkSofa(540, sy, .55, g, { look: lt > mo ? -10 : 0 });
+    popText('AU-DESSUS DES NUAGES ☁️', 540, 760, 92, '#fff', lw(/nuages/i, 'sofa'), lt, -.04);
+  },
+  sub(lt, d, g) {
+    sky('#0c2461', '#74b9ff');
+    for (let i = 0; i < 7; i++) { ell(i * 180 - 40, 1880 + (i % 2) * 40, 190, 110, '#fff', 0); }
+    line(540, -50, 540, 1430, '#2d3436', 6);
+    const ab = lw(/abonné/i, 'sub');
+    talkSofa(540, 1780, .95, g, { talk: true, angry: lt > ab + .6, look: 0 });
+    if (lt > ab - .1) subscribe(lt - ab + .1, 440);
+    popText('JE REDESCENDS PAS 😤', 540, 720, 100, '#ff3838', lw(/pas/i, 'sub', 1), lt, -.04);
+  },
+  road(lt, d, g) {
+    sky(); clouds(g * 4);
+    ctx.fillStyle = '#636e72'; ctx.fillRect(-400, 1800, W + 800, 400);
+    for (let i = 0; i < 8; i++) { const x = ((i * 220 - g * 900) % 1760 + 1760) % 1760 - 300; rr(x, 1880, 120, 20, 6, '#fff', 0); }
+    for (let i = 0; i < 4; i++) { const x = ((i * 420 - g * 500) % 1680 + 1680) % 1680 - 300; rr(x - 14, 1560, 28, 240, 6, '#8e6e53', 4); ell(x, 1520, 90, 110, '#27ae60', 5); }
+    const c = crane(600, 1820, .5, g, { drive: true, roll: -g * 12, ang: .3, ext: 150, noRope: true, expr: 'neutral' });
+    const sx = 300 + Math.sin(g * 3) * 40, sy = 1050 + Math.sin(g * 4.2) * 50;
+    line(c.tx, c.ty, sx + 120, sy - 300, '#2d3436', 5);
+    ctx.save(); ctx.translate(sx, sy); ctx.rotate(Math.sin(g * 3) * .12); talkSofa(0, 0, .4, g, { look: 10 }); ctx.restore();
+    for (let i = 0; i < 4; i++) line(sx - 260 - i * 30, sy - 200 + i * 50, sx - 400 - i * 30, sy - 200 + i * 50, '#fff', 6);
+    spec('⚡', 'Vitesse sur route', '85 KM/H', lt, -1, '#ff3838');
+    popText('EN VOLANT 🛋️', 540, 760, 120, '#fff', lw(/volant/i, 'road'), lt, -.04);
+  },
+  end(lt, d, g) {
+    const de = lw(/Demain/i, 'end'), to = lw(/tonton/i, 'end');
+    if (lt < de - .2) {
+      sky(); clouds(g); ground(); house(860, 1800, .55);
+      const c = crane(330, 1820, .5, g, { ang: 1.25, ext: 1300, rope: 160, expr: 'neutral' });
+      if (lt > to - .3) { tonton(c.hx, c.hy + 330 * .35, .35, g); popText('HÉ HO !', c.hx + 220, c.hy + 40, 60, '#fff', to + .3, lt, .05); }
+      sofa(540, 1800, .4);
+      human(880, 2330, .75, g, { cap: '#e74c3c', expr: 'neutral' });
+      spec('📋', 'Bilan', 'TOUT EST DÉMÉNAGÉ ✅', lt, -1, '#2ed573');
+      popText('SAUF TONTON 😅', 540, 625, 90, '#ff3838', to, lt, -.04);
+    } else {
+      sky('#0c2461', '#1e3799'); for (let i = 0; i < 30; i++) txt('❄', hsh(i) * W, ((g * 60 + hsh(i + 9) * H) % H), 30, '#fff', 'serif');
+      ctx.fillStyle = '#dfe6e9'; ctx.fillRect(-400, 1500, W + 800, 900);
+      const k = easeOutBack(clamp((lt - de + .2) / .4));
+      ctx.save(); ctx.translate(540, 700); ctx.scale(k, k); ctx.rotate(-.04); rr(-450, -200, 900, 400, 40, BLK, 8); txt('DEMAIN 🎄', 0, -110, 64, YEL, 'Anton');
+      txt('LE SAPIN DE NOËL', 0, 0, 84, '#fff', 'Anton'); txt('EN CHARGEUSE', 0, 110, 96, YEL, 'Anton'); ctx.restore();
+      human(540, 2330, 1.0, g, { expr: 'shock', cap: '#e74c3c' });
+    }
+  },
+};
 // miniature : gros visage choqué + grue géante + canapé dans le ciel
 window.THUMB = (g) => {
   sky('#0c2461', '#7ec8f2');
