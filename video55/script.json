@@ -1,23 +1,71 @@
 {
   "title": "Fais le test : le bisou impossible",
   "format": "court-fais-le-test",
-  "length_scale": 0.82,
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
   "tail": 0.4,
   "segments": [
-    {"scene": "fact",    "text": "Il est *impossible* de faire un *bisou* en fronçant les *sourcils*."},
-    {"scene": "science", "text": "Raison scientifique. Très *simple*."},
-    {"scene": "caught",  "text": "Tu viens d'essayer, *hein*."},
-    {"scene": "ouais",   "text": "Ouais."},
-    {"scene": "kiss",    "text": "Je voulais juste que tu fasses un *bisou* à ton téléphone."},
-    {"scene": "mom",     "text": "Et ta mère t'a *vu*."},
-    {"scene": "bye",     "text": "Bonne journée."}
+    {
+      "scene": "fact",
+      "text": "Il est *impossible* de faire un *bisou* en fronçant les *sourcils*."
+    },
+    {
+      "scene": "science",
+      "text": "Raison scientifique. Très *simple*."
+    },
+    {
+      "scene": "caught",
+      "text": "Tu viens d'essayer, *hein*."
+    },
+    {
+      "scene": "ouais",
+      "text": "Ouais."
+    },
+    {
+      "scene": "kiss",
+      "text": "Je voulais juste que tu fasses un *bisou* à ton téléphone."
+    },
+    {
+      "scene": "mom",
+      "text": "Et ta mère t'a *vu*."
+    },
+    {
+      "scene": "bye",
+      "text": "Bonne journée."
+    }
   ],
   "sfx": [
-    {"word": "impossible", "type": "ding", "gain": 0.4},
-    {"word": "simple", "type": "tick", "dur": 0.6, "gain": 0.4},
-    {"word": "hein", "type": "boing", "gain": 0.6},
-    {"word": "bisou", "in": "kiss", "type": "pop", "gain": 0.6},
-    {"word": "vu", "type": "door_slam", "gain": 0.6},
-    {"word": "journée", "type": "sad_trombone", "gain": 0.3}
+    {
+      "word": "impossible",
+      "type": "ding",
+      "gain": 0.4
+    },
+    {
+      "word": "simple",
+      "type": "tick",
+      "dur": 0.6,
+      "gain": 0.4
+    },
+    {
+      "word": "hein",
+      "type": "boing",
+      "gain": 0.6
+    },
+    {
+      "word": "bisou",
+      "in": "kiss",
+      "type": "pop",
+      "gain": 0.6
+    },
+    {
+      "word": "vu",
+      "type": "door_slam",
+      "gain": 0.6
+    },
+    {
+      "word": "journée",
+      "type": "sad_trombone",
+      "gain": 0.3
+    }
   ]
 }

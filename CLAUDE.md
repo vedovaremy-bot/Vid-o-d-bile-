@@ -36,7 +36,7 @@
   (gros visage expressif, titre de 2-4 mots, tout dans la zone centrale 3:4), envoyée **avec** la vidéo dans le même envoi.
   Règles détaillées : skill `video-debile`, étape 3.
 - **Alternance 1 sur 2 (demande de l'utilisateur, vidéo 55)** : une vidéo **engins**, puis une vidéo débile **« Fais le test »**, etc.
-  « Fais le test » = TRÈS courte (12-18 s, voix Piper ~0.82) : le **narrateur blasé** (sweat violet, paupières mi-closes,
+  « Fais le test » = TRÈS courte (12-18 s, **voix ElevenLabs** `3Tp5mYhT9wrfnry9pzvV`, demande de l'utilisateur) : le **narrateur blasé** (sweat violet, paupières mi-closes,
   `video55/scene.html`) affirme un faux fait « il est impossible de … » qui pousse le spectateur à faire un **geste physique un peu
   gênant** → « Tu viens d'essayer, hein. » → « Ouais. » → la vraie raison, honteuse (« je voulais juste que tu fasses un bisou à ton
   téléphone ») → une chute qui l'enfonce (« et ta mère t'a vu ») → « Bonne journée. » Phrases sèches, pas d'explication, pas

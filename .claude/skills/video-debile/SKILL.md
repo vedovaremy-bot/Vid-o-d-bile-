@@ -16,7 +16,7 @@ séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travai
 2. Choix : **alternance 1 sur 2** (voir `ETAT.md`, qui dit laquelle vient ensuite) :
    - **vidéo engins** avec la machine annoncée à la fin de la précédente engins (vraie marque + modèle, caractéristiques
      vérifiées par WebSearch, voix ElevenLabs, fiches à l'écran, dinosaure/tonton, fin « DEMAIN … EN <machine suivante> ») ;
-   - **« Fais le test »** (règles strictes dans `CLAUDE.md`) : 12-18 s, voix Piper, le narrateur blasé de `video55/scene.html`
+   - **« Fais le test »** (règles strictes dans `CLAUDE.md`) : 12-18 s, **voix ElevenLabs** (`"engine": "elevenlabs"`), le narrateur blasé de `video55/scene.html`
      (copie `NAR`, `TOI`, `room()`, `closeBg()`, `speaking()`/`mouth()`), un geste physique gênant jamais fait (liste dans
      `ETAT.md`), « Tu viens d'essayer, hein. » / « Ouais. » / la vraie raison honteuse montrée en image / la chute / « Bonne
      journée. » Pas de teaser de machine à la fin.
