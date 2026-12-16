@@ -55,9 +55,12 @@ rayons, halo, vignette, titre en relief 3D et étiquette. Commande : `node ../li
 → `out/miniature.jpg` + `out/miniature_crop34.jpg` (aperçu de la grille). Regarde les DEUX : visage entier et pas caché,
 blague secondaire visible (pas sous le titre), rien d'important coupé. Exemple complet : `video54/scene.html`.
 
-## 4. Légende (obligatoire, lue par le skill `publier-video`)
-Écris `videoNN/caption.txt` : 1-2 phrases qui poussent au commentaire + 3-5 hashtags (#humour #drole #pov … + thème,
-+ marque pour les engins). Pas plus de 2 000 caractères.
+## 4. Titre + hashtags (obligatoire, lu par le skill `publier-video`)
+Écris `videoNN/caption.txt` :
+- ligne 1 (et 2 au besoin) : **un titre court**, pas une description (ex. « Personne n'y arrive… et toi ? 😏😘 »),
+  1-2 emojis, qui pousse à regarder jusqu'au bout ou à commenter ;
+- dernière ligne : **exactement 5 hashtags** (thème + #humour #drole … ; marque pour les engins, #faisletest pour la série).
+Recopie-le tel quel dans le message envoyé avec la vidéo, dans un bloc prêt à copier.
 
 ## 5. Livrer
 1. Copie `out/video.mp4` vers `videoNN_<slug>.mp4` et `out/miniature.jpg` vers `videoNN_<slug>_miniature.jpg` à la racine, ajoute une ligne dans `README.md`.

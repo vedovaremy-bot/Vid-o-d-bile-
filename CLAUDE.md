@@ -44,3 +44,6 @@
   « ne pense pas à ta langue » = jugé nul par l'utilisateur : trop long, piège mental mou.)
   Une blague/un test différent à chaque fois, jamais copié d'un autre créateur. `HOOK_TITLE` « Fais le test … », miniature avec
   étiquette « FAIS LE TEST ».
+- **Titre TikTok/Insta à chaque vidéo** (demande de l'utilisateur) : `videoNN/caption.txt` = **1 ou 2 lignes de titre courtes**
+  (accroche qui donne envie de regarder/commenter, 1-2 emojis) + **exactement 5 hashtags** sur la ligne suivante.
+  À mettre aussi dans le message qui accompagne la vidéo, prêt à copier.
