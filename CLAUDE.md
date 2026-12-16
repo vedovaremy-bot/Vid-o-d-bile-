@@ -35,3 +35,9 @@
 - **Miniature à chaque vidéo** (demande de l'utilisateur) : `videoNN_<slug>_miniature.jpg` 1080x1920 faite avec `lib/thumbnail.js`
   (gros visage expressif, titre de 2-4 mots, tout dans la zone centrale 3:4), envoyée **avec** la vidéo dans le même envoi.
   Règles détaillées : skill `video-debile`, étape 3.
+- **Alternance 1 sur 2 (demande de l'utilisateur, vidéo 55)** : une vidéo **engins**, puis une vidéo débile **« Fais le test »**, etc.
+  « Fais le test » = courte (15-25 s, voix Piper `length_scale` 0.8) : la **patate blasée** (narratrice récurrente, `video55/scene.html`)
+  parle face caméra et fait faire un truc idiot et inoffensif au spectateur (ne pas penser à…, essayer de…), puis le piège :
+  « tu viens d'essayer, hein » → escalade → « Bonne journée ». Le but : qu'il rigole « ah le bâtard il m'a eu » et lâche un like.
+  Une blague/un test différent à chaque fois, jamais copié d'un autre créateur. `HOOK_TITLE` « Fais le test … », miniature avec
+  étiquette « FAIS LE TEST ».

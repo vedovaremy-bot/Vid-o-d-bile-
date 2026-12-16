@@ -13,12 +13,12 @@ séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travai
    idée non cochée qui respecte l'alternance ci-dessous, et coche-la une fois la vidéo faite. Applique les « décisions »
    d'`ANALYSE.md`, elles passent avant les habitudes.
 1. Lis `ETAT.md` : numéro de la dernière vidéo, dernier appel (like / abonne-toi), machine annoncée, compteur engins.
-2. Choix :
-   - si le compteur « engins d'affilée » est < 3 → **vidéo engins** avec la machine annoncée à la fin de la précédente
-     (vraie marque + modèle, caractéristiques vérifiées par WebSearch, voix ElevenLabs, fiches à l'écran, dinosaure/tonton,
-     fin « DEMAIN … EN <machine suivante> ») ;
-   - sinon → **courte relatable qui boucle** (15-30 s, voix Piper `length_scale` 0.8, `tail` 0.15, `HOOK_TITLE` « POV : … »),
-     sujet jamais traité (vérifie `README.md`). Remets le compteur à 0. La série engins reprend ensuite avec la machine annoncée.
+2. Choix : **alternance 1 sur 2** (voir `ETAT.md`, qui dit laquelle vient ensuite) :
+   - **vidéo engins** avec la machine annoncée à la fin de la précédente engins (vraie marque + modèle, caractéristiques
+     vérifiées par WebSearch, voix ElevenLabs, fiches à l'écran, dinosaure/tonton, fin « DEMAIN … EN <machine suivante> ») ;
+   - **« Fais le test »** (règles dans `CLAUDE.md`) : courte 15-25 s, voix Piper, la patate blasée de `video55/scene.html`
+     (copie `patate()`, `room()`, `closeBg()`, `speaking()`), un test débile jamais fait (liste dans `ETAT.md`), le piège
+     « tu viens d'essayer, hein », escalade, « Bonne journée ». Pas de teaser de machine à la fin.
    - Zombies : **jamais** automatiquement (l'utilisateur donne le choix gagnant).
 3. Appel à l'action : alterne (like → abonne-toi ou rien → like…), à un moment différent de la précédente.
 

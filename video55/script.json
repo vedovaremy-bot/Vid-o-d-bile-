@@ -1,0 +1,28 @@
+{
+  "title": "Fais le test : ne pense pas à ta langue",
+  "format": "court-fais-le-test",
+  "length_scale": 0.8,
+  "tail": 0.15,
+  "segments": [
+    {"scene": "hook",   "text": "Fais le test. Pendant dix secondes... ne pense surtout pas à ta *langue*."},
+    {"scene": "reveal", "text": "Tu viens d'y penser, *hein*."},
+    {"scene": "where",  "text": "Elle est où, là ? Collée au *palais* ? Derrière les *dents* ?"},
+    {"scene": "big",    "text": "Elle est trop *grande*, hein. Elle sait plus où se mettre."},
+    {"scene": "manual", "text": "Et maintenant, tu respires en *manuel*. Et tu clignes des yeux en *manuel*."},
+    {"scene": "bye",    "text": "Voilà. Bonne *journée*."},
+    {"scene": "like",   "text": "Par contre, le *like*... il est en automatique."}
+  ],
+  "sfx": [
+    {"word": "dix", "type": "tick", "dur": 1.2, "gain": 0.5},
+    {"word": "langue", "in": "hook", "type": "ding", "gain": 0.5},
+    {"word": "hein", "in": "reveal", "type": "boing", "gain": 0.6},
+    {"word": "palais", "type": "pop", "gain": 0.6},
+    {"word": "dents", "type": "pop", "gain": 0.6},
+    {"word": "grande", "type": "shrink", "gain": 0.5},
+    {"word": "manuel", "type": "clank", "gain": 0.7},
+    {"word": "manuel", "n": 1, "type": "clank", "gain": 0.7},
+    {"word": "journée", "type": "sad_trombone", "gain": 0.35},
+    {"word": "like", "type": "pop", "gain": 0.7},
+    {"word": "automatique", "type": "cash", "gain": 0.5}
+  ]
+}
