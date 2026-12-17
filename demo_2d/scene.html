@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = null; window.hideSubs = () => true;
+const speaking = t => GROUPS.some(gr => gr.some(w => t >= w.s - .03 && t <= w.e));
+const mouth = g => speaking(g) ? .3 + Math.abs(Math.sin(g * 16)) * .7 : 0;
+const NAR = (g, o = {}) => ({ shirt: '#6c5ce7', hair: '#2d3436', lids: .45, talk: mouth(g), ...o });
+const TOI = o => ({ cap: '#e74c3c', shirt: '#fff', collar: true, ...o });
+const BOSS = o => ({ bald: true, glasses: true, mustache: true, hair: '#636e72', shirt: '#2d3436', skin: '#f0c19a', ...o });
+function room() {
+  ctx.fillStyle = '#f6c28b'; ctx.fillRect(-400, -400, W + 800, 1900);
+  for (let i = 0; i < 14; i++) { ctx.fillStyle = i % 2 ? 'rgba(0,0,0,.04)' : 'rgba(255,255,255,.07)'; ctx.fillRect(i * 80, -400, 80, 1900); }
+  rr(80, 520, 300, 330, 10, '#fff', 8); rr(98, 538, 264, 294, 4, '#81ecec', 0); ell(180, 620, 60, 22, '#fff', 0); line(230, 520, 230, 850, OUT, 8); line(80, 685, 380, 685, OUT, 8);
+  rr(700, 560, 280, 210, 8, '#6d4c41', 8); rr(715, 575, 250, 180, 4, '#ffeaa7', 0); poly([[730, 740], [800, 650], [860, 710], [910, 660], [950, 740]], '#0984e3', 0);
+  ctx.fillStyle = '#a0613a'; ctx.fillRect(-400, 1500, W + 800, 900); line(-400, 1500, W + 400, 1500, OUT, 8);
+}
+function closeBg(c1 = '#ffd9a8', c2 = '#e8935a') { const gr = ctx.createRadialGradient(540, 850, 100, 540, 850, 1300); gr.addColorStop(0, c1); gr.addColorStop(1, c2); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800); }
+// salle de réunion : mur bleu-gris, tableau « OBJECTIFS », grande table devant
+function office() {
+  ctx.fillStyle = '#c7ecee'; ctx.fillRect(-400, -400, W + 800, 1900);
+  rr(560, 480, 420, 300, 10, '#fff', 8); txt('OBJECTIFS Q4', 770, 545, 40, '#2d3436', 'Anton');
+  ctx.lineWidth = 8; ctx.strokeStyle = '#00b894'; ctx.beginPath(); ctx.moveTo(600, 740); ctx.lineTo(700, 680); ctx.lineTo(790, 710); ctx.lineTo(940, 590); ctx.stroke();
+  rr(60, 470, 300, 360, 8, '#2d3436', 8); for (let i = 0; i < 12; i++) rr(85 + (i % 3) * 90, 500 + Math.floor(i / 3) * 80, 60, 50, 3, i % 4 ? '#74b9ff' : '#ffeaa7', 0);
+  ctx.fillStyle = '#95a5a6'; ctx.fillRect(-400, 1500, W + 800, 900); line(-400, 1500, W + 400, 1500, OUT, 8);
+}
+function table(y = 1560) { rr(-60, y, W + 120, 90, 14, '#8d5524', 8); rr(-60, y + 80, W + 120, 400, 0, '#6d3f16', 0); }
+function laptop(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rr(-110, -150, 220, 150, 10, '#b2bec3', 7); rr(-95, -137, 190, 120, 4, '#74b9ff', 0); rr(-140, -8, 280, 22, 8, '#dfe6e9', 6); ctx.restore(); }
+function tie(x, y, s, c = '#d63031') { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); poly([[0, -660], [-22, -630], [-14, -470], [0, -440], [14, -470], [22, -630]], c, 5); ctx.restore(); }
+
+window.SCENES = {
+  fact(lt, d, g) {
+    room();
+    human(540, 1950, 1.25, g, NAR(g, { armR: lt > .4 ? -2.5 : -.15 }));
+    if (lt > 3.1) popText('😉 + 🤐 = 🚫', 540, 480, 120, '#fff', 3.1, lt, -.04);
+  },
+  neuro(lt, d, g) {
+    closeBg();
+    human(540, 2700, 2.3, g, NAR(g, { lids: .55 }));
+    popText('🧠 NEUROLOGIQUE', 540, 420, 100, '#fff', .15, lt, -.04);
+  },
+  caught(lt, d, g) {
+    closeBg('#ffe8c2', '#f0a35e');
+    const z = 1 + clamp(lt / d) * .12;
+    ctx.save(); ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900);
+    human(540, 3100, 2.8, g, NAR(g, { lids: .62, lookX: -6 }));
+    ctx.restore();
+    popText('TU VIENS D\'ESSAYER 😏', 540, 330, 96, '#fff', lw(/hein/i, 'caught') - .1, lt, -.04);
+  },
+  ouais(lt, d, g) {
+    closeBg('#ffe8c2', '#f0a35e');
+    human(540, 3100, 2.8, g, NAR(g, { lids: .7 }));
+  },
+  meeting(lt, d, g) {
+    office();
+    const bo = lw(/boss/i, 'meeting'), wk = lt > bo - .35;
+    // le boss au fond à gauche, toi à droite, les collègues
+    human(250, 1700, .8, g, BOSS({ armR: -.3 }));
+    tie(250, 1700, .8, '#0984e3');
+    human(840, 1720, .95, g, TOI({ expr: wk ? 'happy' : undefined, wink: wk ? 'R' : null, lookX: -10 }));
+    tie(840, 1720, .95);
+    table(); laptop(250, 1600, .9); laptop(840, 1600, .9);
+    popText('EN RÉUNION 💼', 540, 420, 100, '#fff', lw(/réunion/i, 'meeting'), lt, -.04, bo - .35);
+    popText('À TON BOSS 😳', 540, 420, 110, '#ff3838', bo - .3, lt, .04);
+  },
+  boss(lt, d, g) {
+    office();
+    const au = lw(/aussi/i, 'boss'), wk = lt > au - .25;
+    const z = 1 + clamp(lt / d) * .1;
+    ctx.save(); ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900);
+    human(540, 2650, 2.2, g, BOSS({ wink: wk ? 'L' : null, expr: wk ? 'happy' : undefined }));
+    tie(540, 2650, 2.2, '#0984e3');
+    ctx.restore();
+    if (wk) popText('IL A RÉPONDU 😳', 540, 420, 100, '#fff', au - .2, lt, -.04);
+  },
+  bye(lt, d, g) {
+    closeBg();
+    human(540, 2700, 2.3, g, NAR(g, { lids: .55, armR: -2.0 + Math.sin(g * 10) * .3 }));
+    popText('BONNE JOURNÉE 👋', 540, 420, 110, '#fff', .1, lt, -.04);
+  },
+};
+window.THUMB = {
+  sky(g) { office(); },
+  bg(g) { human(200, 2000, 1.0, 1, TOI({ wink: 'R', expr: 'happy' })); tie(200, 2000, 1.0); },
+  fg(g) { human(640, 2650, 1.75, 1, BOSS({ wink: 'L', expr: 'happy' })); tie(640, 2650, 1.75, '#0984e3'); },
+  burst: { x: 640, y: 1260, c1: '#74b9ff', c2: '#a29bfe' },
+};
+</script></body></html>
