@@ -118,3 +118,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 53 — « La gueule de bois en rouleau compresseur Bomag BW 213 » (32 s, voix ElevenLabs, like par tonton, teaser grue) — `video53_rouleau_bomag_bw213.mp4`
 ## Vidéo 54 — « Le déménagement en grue Liebherr LTM 1060-3.1 » (30 s, voix ElevenLabs, abonne-toi par le canapé, teaser sapin de Noël en chargeuse, + miniature) — `video54_demenagement_grue_liebherr.mp4`
 ## Vidéo 55 — « Fais le test : le bisou impossible » (COURTE 14 s, voix ElevenLabs, série « Fais le test » avec le narrateur blasé, sans like/abonne-toi, + miniature) — `video55_fais_le_test_bisou.mp4`
+## Vidéo 56 — « Le sapin de Noël en chargeuse Volvo L120H » (1re vidéo en **3D** Three.js, 29 s, voix ElevenLabs, like par la chargeuse, teaser chasse-neige, + miniature) — `video56_sapin_chargeuse_volvo_3d.mp4`

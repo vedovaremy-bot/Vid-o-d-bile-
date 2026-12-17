@@ -47,3 +47,11 @@
 - **Titre TikTok/Insta à chaque vidéo** (demande de l'utilisateur) : `videoNN/caption.txt` = **1 ou 2 lignes de titre courtes**
   (accroche qui donne envie de regarder/commenter, 1-2 emojis) + **exactement 5 hashtags** sur la ligne suivante.
   À mettre aussi dans le message qui accompagne la vidéo, prêt à copier.
+- **Style visuel 3D (demande de l'utilisateur, vidéo 56)** : « plus fluide, plus pro, moins 2D ». Les vidéos se font maintenant en **3D**
+  avec `lib/three3d.js` (Three.js r158 dans `lib/vendor/`, rendu WebGL recopié sur le canvas 2D : sous-titres, fiches, popText,
+  like/abonne-toi restent en 2D par-dessus). Modèle : `video56/scene.html` (monde construit une fois, `world()` met à jour l'état,
+  `G3.camMove()` pour des mouvements de caméra doux, `G3.draw()` puis overlays). Briques dispo : `person()` (visage avec
+  `face({mouth, shock, kiss, lids, look})`, bras `armL/armR`), `loader()`, `xmasTree()`, `house()`, `snowman()`, `gnome()`,
+  `pine()`, `snowfall()`, `ground()`, `rbox()` pour modéliser d'autres machines. Miniature 3D : `THUMB.bg` dessine le décor avec
+  `G3.draw('noSky')`, `THUMB.fg` filme le héros avec **sa propre caméra** de face et `G3.draw([hero.g])`.
+  Si `import piper` échoue dans un nouveau conteneur : `pip install piper-tts`.

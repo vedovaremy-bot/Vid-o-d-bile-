@@ -24,6 +24,7 @@ séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travai
 3. Appel à l'action : alterne (like → abonne-toi ou rien → like…), à un moment différent de la précédente.
 
 ## 2. Fabriquer
+- **Style 3D par défaut** (voir `CLAUDE.md` et `video56/scene.html`) : Three.js via `lib/three3d.js`, caméra qui bouge, overlays 2D.
 - Nouveau dossier `videoNN` (NN = dernier + 1), `script.json` + `scene.html` en réutilisant les fonctions des vidéos
   précédentes de la même série (machines, `spec()`, `dino()`, `human()`…).
 - `cd videoNN && python3 ../lib/tts.py` puis vérifie des images fixes (`node ../lib/render.js 1 5 10 …`) : textes qui

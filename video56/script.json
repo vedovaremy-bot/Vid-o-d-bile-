@@ -1,0 +1,31 @@
+{
+  "title": "Le sapin de Noël en chargeuse Volvo L120H (3D)",
+  "format": "court-machine-3d",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",   "text": "Le sapin de Noël... en *chargeuse*. Une *Volvo L120H*. Vingt *tonnes*."},
+    {"scene": "power",  "text": "Deux cent soixante-dix *chevaux*... pour un sapin d'un mètre *cinquante*."},
+    {"scene": "bucket", "text": "Le godet prend jusqu'à neuf mètres *cubes*. Tu ramasses le sapin... le *bonhomme de neige*... et le *nain de jardin*."},
+    {"scene": "like",   "text": "La chargeuse te regarde : lâche un *like*... ou je décore la maison avec *toi*."},
+    {"scene": "lift",   "text": "Tu lèves les bras. Le sapin passe au-dessus du *toit*."},
+    {"scene": "end",    "text": "Bilan : le plus beau sapin du quartier. Demain... tu déneiges. En *chasse-neige*."}
+  ],
+  "sfx": [
+    {"word": "chargeuse", "in": "hook", "type": "engine", "dur": 3.0, "gain": 0.6},
+    {"word": "tonnes", "type": "thud", "gain": 0.8},
+    {"word": "chevaux", "type": "engine", "dur": 1.5, "gain": 0.7},
+    {"word": "cinquante", "type": "sad_trombone", "gain": 0.35},
+    {"word": "godet", "type": "clank", "gain": 0.6},
+    {"word": "sapin", "in": "bucket", "type": "whoosh", "gain": 0.6},
+    {"word": "bonhomme", "type": "pop", "gain": 0.6},
+    {"word": "nain", "type": "boing", "gain": 0.6},
+    {"word": "regarde", "type": "boing", "gain": 0.4},
+    {"word": "like", "type": "pop", "gain": 0.7},
+    {"word": "lèves", "type": "engine", "dur": 1.6, "gain": 0.5},
+    {"word": "toit", "type": "magic", "gain": 0.5},
+    {"word": "quartier", "type": "applause", "dur": 1.5, "gain": 0.4},
+    {"word": "chasse-neige", "type": "drumroll", "dur": 1.0, "gain": 0.5}
+  ]
+}

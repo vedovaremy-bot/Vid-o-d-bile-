@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script src="../lib/vendor/three.min.js"></script>
+<script src="../lib/three3d.js"></script>
+<script>
+const ORG = '#f6a400', BLK = '#2d3436', YEL = '#f9ca24';
+const CONF = ['#ff3838', '#f9ca24', '#2ed573', '#74b9ff', '#fd79a8', '#a29bfe'];
+const hsh = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+function spec(icon, label, val, lt, t0 = 0, col = '#ff3838') {
+  const k = t0 < 0 ? 1 : easeOutBack(clamp((lt - t0) / .35)); if (k <= 0) return;
+  ctx.save(); ctx.translate(540, 440); ctx.scale(k, k); ctx.rotate(-.03);
+  rr(-460, -95, 920, 190, 30, '#fff', 8); rr(-460, -95, 190, 190, 30, col, 8); txt(icon, -365, 6, 100, '#000', 'serif');
+  txt(label.toUpperCase(), 95, -38, 46, '#636e72', 'Anton');
+  let fs = 78; ctx.font = `${fs}px Anton`; const mw = ctx.measureText(val).width; if (mw > 660) fs = Math.floor(fs * 660 / mw); txt(val, 95, 38, fs, '#2d3436', 'Anton');
+  ctx.restore();
+}
+
+window.HOOK_TITLE = "POV : tu installes le sapin\navec une chargeuse de 20 tonnes 🎄";
+const { THREE } = G3;
+G3.skyGrad('#7fa9dd', '#eef4ff');
+G3.scene.fog = new THREE.Fog(0xe6eef9, 25, 70);
+G3.ground();
+G3.snowfall(900);
+const HOUSE = G3.add(G3.house()); HOUSE.position.set(-1, 0, -9);
+for (const [x, z, h] of [[-12, -6, 5], [-9, -14, 6], [9, -12, 5.5], [14, -5, 4.5], [-16, 2, 5], [13, 6, 4]]) G3.add(G3.pine(h)).position.set(x, 0, z);
+const L = G3.loader(); G3.add(L);
+const DRV = G3.person({}); DRV.g.scale.setScalar(.5); DRV.g.position.set(-.45, 2.45, 0); DRV.g.rotation.y = Math.PI / 2; L.g.children.find(c => c.position.y === 3.45).add(DRV.g); DRV.g.position.set(-.1, -1.0, 0);
+const TREE = G3.xmasTree(1.6); G3.add(TREE);
+const SNOWM = G3.snowman(); G3.add(SNOWM);
+const GNOME = G3.gnome(); G3.add(GNOME);
+// copies dans le godet
+const inB = { tree: G3.xmasTree(1.3), snow: G3.snowman(), gnome: G3.gnome() };
+inB.tree.g.position.set(.1, 0, 0); inB.snow.scale.setScalar(.6); inB.snow.position.set(.3, 0, -.85); inB.gnome.position.set(.5, 0, .9);
+L.content.add(inB.tree.g, inB.snow, inB.gnome);
+// toi, pour la miniature
+const TOI = G3.person({}); G3.add(TOI); TOI.g.visible = false;
+const mouthAmt = g => (GROUPS.some(gr => gr.some(w => g >= w.s - .03 && g <= w.e)) ? .3 + Math.abs(Math.sin(g * 15)) * .7 : 0);
+function world(o) {
+  G3.setT(o.g);
+  L.g.position.set(o.lx ?? 0, 0, 0); L.pose({ lift: o.lift || 0, tilt: o.tilt ?? 0, roll: o.roll || 0, t: o.g });
+  L.eyes.visible = !!o.eyes;
+  const got = o.got || {};
+  TREE.g.visible = !got.tree; SNOWM.visible = !got.snow; GNOME.visible = !got.gnome;
+  inB.tree.g.visible = !!got.tree; inB.snow.visible = !!got.snow; inB.gnome.visible = !!got.gnome;
+  TREE.g.position.set(7.2, 0, 0); SNOWM.position.set(7.4, 0, -2.4); GNOME.position.set(7.0, 0, 2.3);
+  TREE.balls.forEach((b, i) => b.material.emissiveIntensity = .2 + .5 * Math.max(0, Math.sin(o.g * 4 + i)));
+  DRV.face({ mouth: 0, shock: o.drvShock, lids: o.drvLids || 0 });
+}
+window.SCENES = {
+  hook(lt, d, g) {
+    const k = clamp(lt / 3.0), e = 1 - Math.pow(1 - k, 3);
+    world({ g, lx: lerp(-14, 0, e), roll: lerp(-14, 0, e) / .98 });
+    G3.camMove([[13, 2.4, 15], [0, 2.4, 0]], [[9.5, 3.2, 12], [1.2, 2.6, 0]], clamp(lt / d), 40);
+    G3.draw();
+    if (lt > 3.2) spec('🚜', 'Volvo L120H', 'ENVIRON 20 TONNES', lt, Math.max(3.2, lw(/tonnes/i, 'hook') - .3), '#f2b705');
+  },
+  power(lt, d, g) {
+    world({ g, lx: 0, drvShock: lt > lw(/cinquante/i, 'power') });
+    G3.camMove([[11, 1.0, 5.5], [7.2, 1.0, 0]], [[10, 1.4, 4.2], [6.2, 1.6, 0]], clamp(lt / d), 36);
+    G3.draw();
+    spec('🐎', 'Puissance', 'ENVIRON 270 CH', lt, -1, '#ff3838');
+    popText('POUR 1,50 M 🎄', 540, 760, 120, '#fff', lw(/cinquante/i, 'power'), lt, -.04);
+  },
+  bucket(lt, d, g) {
+    const s1 = lw(/sapin/i, 'bucket'), s2 = lw(/bonhomme/i, 'bucket'), s3 = lw(/nain/i, 'bucket');
+    const adv = clamp((lt - .3) / (s1 - .3));
+    world({ g, lx: lerp(0, 2.2, adv), roll: lerp(0, 2.2, adv) / .98, lift: lt > s3 + .4 ? .18 : 0, tilt: lt > s3 + .4 ? .35 : 0, got: { tree: lt > s1, snow: lt > s2, gnome: lt > s3 } });
+    G3.camMove([[15, 6, 11], [4, 1.5, 0]], [[12.5, 4.5, 9], [5, 1.6, 0]], clamp(lt / d), 40);
+    G3.draw();
+    spec('🪣', 'Godet', 'JUSQU\'À 9,5 M³', lt, -1, '#0984e3');
+    popText('⛄ AUSSI', 360, 760, 100, '#fff', s2, lt, -.05, s3);
+    popText('LE NAIN AUSSI 🧙', 540, 760, 100, '#fff', s3, lt, .04);
+  },
+  like(lt, d, g) {
+    world({ g, lx: 2.2, lift: .18, tilt: .35, got: { tree: 1, snow: 1, gnome: 1 }, eyes: true, drvLids: .5 });
+    L.eyes.children.forEach((e, i) => { if (i % 2) e.position.y = -.02 + Math.sin(g * 2) * .03; });
+    G3.camMove([[8.5, 4.0, 1.2], [1.9, 3.75, 0]], [[7.6, 3.9, .9], [1.9, 3.75, 0]], clamp(lt / d), 34);
+    G3.draw();
+    likeButton(lt, lw(/like/i, 'like'), g, 430);
+    popText('OU JE DÉCORE AVEC TOI 🎀', 540, 760, 86, '#ff3838', lw(/toi/i, 'like'), lt, -.04);
+  },
+  lift(lt, d, g) {
+    const k = clamp((lt - .2) / (lw(/toit/i, 'lift') + .2));
+    world({ g, lx: 2.2, lift: lerp(.18, 1.0, k), tilt: .35 - k * .1, got: { tree: 1, snow: 1, gnome: 1 }, drvShock: k > .8 });
+    G3.camMove([[15, 1.5, 13], [2.5, 3.5, -1]], [[14, 1.2, 12], [3, 5.0, -1]], clamp(lt / d), 44);
+    G3.draw();
+    popText('AU-DESSUS DU TOIT 🏠', 540, 760, 100, '#fff', lw(/toit/i, 'lift'), lt, -.04);
+  },
+  end(lt, d, g) {
+    const de = lw(/Demain/i, 'end');
+    world({ g, lx: 2.2, lift: 1, tilt: .25, got: { tree: 1, snow: 1, gnome: 1 } });
+    const k = clamp(lt / d);
+    G3.cam([18 * Math.cos(.7 + k * .6), 6, 18 * Math.sin(.7 + k * .6)], [3, 3.5, 0], 40);
+    G3.draw();
+    if (lt < de - .2) spec('🏆', 'Bilan', 'PLUS BEAU SAPIN DU QUARTIER', lt, -1, '#2ed573');
+    else {
+      ctx.fillStyle = 'rgba(10,20,40,.45)'; ctx.fillRect(0, 0, W, H);
+      const kk = easeOutBack(clamp((lt - de + .2) / .4));
+      ctx.save(); ctx.translate(540, 700); ctx.scale(kk, kk); ctx.rotate(-.04); rr(-450, -200, 900, 400, 40, BLK, 8); txt('DEMAIN ❄️', 0, -110, 64, YEL, 'Anton');
+      txt('TU DÉNEIGES', 0, 0, 96, '#fff', 'Anton'); txt('EN CHASSE-NEIGE', 0, 110, 90, YEL, 'Anton'); ctx.restore();
+    }
+  },
+};
+window.THUMB = {
+  sky(g) { const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#5d8fd6'); gr.addColorStop(1, '#eef4ff'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); },
+  bg(g) { G3.hiRes(true); TOI.g.visible = false; world({ g: 3, lx: 2.2, lift: 1, tilt: .25, got: { tree: 1, snow: 1, gnome: 1 }, eyes: true });
+    G3.cam([15, 2.4, 12], [2.5, 4.6, 0], 44); G3.draw('noSky'); },
+  fg(g) { TOI.g.visible = true; TOI.g.position.set(0, 0, 30); TOI.g.rotation.y = -.25; TOI.face({ shock: true, look: [.3, .3] });
+    TOI.armL.rotation.z = -2.6; TOI.armR.rotation.z = 2.6; TOI.head.rotation.x = -.08;
+    G3.cam([.3, 2.3, 35.5], [0, 2.42, 30], 30); G3.draw([TOI.g]); TOI.g.visible = false; },
+  burst: { x: 560, y: 1280, c1: '#ffe66d', c2: '#9ad0ff' },
+};
+</script>
+</body></html>
