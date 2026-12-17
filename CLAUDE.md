@@ -55,3 +55,6 @@
   `pine()`, `snowfall()`, `ground()`, `rbox()` pour modéliser d'autres machines. Miniature 3D : `THUMB.bg` dessine le décor avec
   `G3.draw('noSky')`, `THUMB.fg` filme le héros avec **sa propre caméra** de face et `G3.draw([hero.g])`.
   Si `import piper` échoue dans un nouveau conteneur : `pip install piper-tts`.
+- **Ton et style « moins enfant » (demande de l'utilisateur, vidéo 57)** : humour d'adulte (boulot, réunions, situations gênantes),
+  personnages aux proportions adultes `G3.adult()` (assis : `seated:true`, groupe à y -0.42), décors réalistes (`G3.office()`),
+  lumière de film + grain/vignette avec `G3.post(g)` après `G3.draw()`, caméra à l'épaule légère. Plus de gnome/bonhomme de neige.

@@ -6,3 +6,9 @@
 - Série Zombies : en pause après l'épisode 3 (attendre le choix gagnant que l'utilisateur donne)
 - Rythme : 1 vidéo par jour, en alternant **1 sur 2** : engins, puis « Fais le test » (narrateur blasé), puis engins… → la prochaine = **Fais le test** (en 3D)
 - Tests « Fais le test » déjà faits : bisou en fronçant les sourcils (55). Raté/refusé : « ne pense pas à ta langue » (trop mou)
+
+
+## Mise à jour 2026-12-17
+- Dernière vidéo : 57 (Fais le test : clin d'œil en réunion, 3D style ADULTE : personnages `G3.adult()`, décor `G3.office()`, étalonnage `G3.post()`). Pas de like/abonne-toi.
+- Prochaine : engins = chasse-neige (Unimog + lame, vérifier les specs). Appel : abonne-toi ou rien.
+- Tests faits : bisou (55), clin d'œil réunion (57).

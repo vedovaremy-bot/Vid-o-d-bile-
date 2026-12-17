@@ -1,0 +1,23 @@
+{
+  "title": "Fais le test : le clin d'œil en réunion",
+  "format": "court-fais-le-test-3d-adulte",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.5,
+  "segments": [
+    {"scene": "fact",    "text": "Il est *impossible* de faire un clin d'œil... sans ouvrir la *bouche*."},
+    {"scene": "neuro",   "text": "C'est neurologique."},
+    {"scene": "caught",  "text": "Tu viens d'essayer, *hein*."},
+    {"scene": "ouais",   "text": "Ouais."},
+    {"scene": "meeting", "text": "Sauf que t'es en *réunion*. Et tu viens de faire un clin d'œil à ton *boss*."},
+    {"scene": "boss",    "text": "Il t'en a fait un *aussi*."},
+    {"scene": "bye",     "text": "Bonne journée."}
+  ],
+  "sfx": [
+    {"word": "impossible", "type": "ding", "gain": 0.3},
+    {"word": "hein", "type": "boing", "gain": 0.4},
+    {"word": "réunion", "type": "crowd", "dur": 1.2, "gain": 0.25},
+    {"word": "boss", "type": "drumroll", "dur": 0.6, "gain": 0.4},
+    {"word": "aussi", "type": "glass", "gain": 0.35}
+  ]
+}
