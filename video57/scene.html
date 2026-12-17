@@ -8,72 +8,35 @@ html,body{margin:0;background:#000} canvas{display:block}
 <body><canvas id="c" width="1080" height="1920"></canvas>
 <script src="../lib/engine.js"></script>
 <script src="../lib/common.js"></script>
-<script src="../lib/vendor/three.min.js"></script>
-<script src="../lib/three3d.js"></script>
+<script src="photos.js"></script>
+<script src="../lib/photo.js"></script>
 <script>
 window.HOOK_TITLE = "Fais le test 😉\n(personne n'y arrive)";
-const { THREE } = G3;
-const S = G3.scene;
-S.background = new THREE.Color(0x0b0d12); S.fog = new THREE.Fog(0x0b0d12, 12, 30);
-G3.hemi.color.set(0xbcd0ff); G3.hemi.groundColor.set(0x3a3028); G3.hemi.intensity = .8;
-G3.sun.color.set(0xffd2a0); G3.sun.intensity = 2.2; G3.sun.position.set(-4, 6, 6);
-const key = new THREE.PointLight(0xffc48a, 6, 8, 1.6); key.position.set(3.2, 2.2, -1.6); S.add(key);
-const rim = new THREE.PointLight(0x7fb2ff, 5, 9, 1.6); rim.position.set(0, 2.4, -4.8); S.add(rim);
-G3.add(G3.office());
-const over = new THREE.PointLight(0xfff0d8, 7, 6, 1.5); over.position.set(1.3, 2.6, 0); S.add(over);
-// narrateur blasé (adulte)
-const NAR = G3.adult({ shirt: 0x2c3e50, pants: 0x22262e, hair: 0x2a1c12, beard: 0x2a1c12 }); G3.add(NAR); NAR.g.position.set(4.6, 0, -3.4); NAR.g.rotation.y = -.15;
-// toi et le boss, assis face à face
-const TOI = G3.adult({ seated: true, shirt: 0xcfe0f2, tie: 0xb02a22, hair: 0x5a3a22 }); G3.add(TOI); TOI.g.position.set(1.3, -.42, -1.15);
-const BOSS = G3.adult({ seated: true, bald: true, glasses: true, jacket: 0x2b2e34, shirt: 0xf2f2f0, tie: 0x1f3a6b, beard: 0x8a8a8a, skin: 0xe0b394 }); G3.add(BOSS); BOSS.g.position.set(1.3, -.42, 1.15); BOSS.g.rotation.y = Math.PI;
-const COL = [G3.adult({ seated: true, shirt: 0xe9d8c4, hair: 0x1a1a1a, longHair: true }), G3.adult({ seated: true, shirt: 0x9fb3a0, hair: 0x7a5a3a })];
-COL[0].g.position.set(-1.3, -.42, 1.15); COL[0].g.rotation.y = Math.PI; COL[1].g.position.set(-1.3, -.42, -1.15); COL.forEach(c => G3.add(c));
-const talk = g => (GROUPS.some(gr => gr.some(w => g >= w.s - .03 && g <= w.e)) ? .25 + Math.abs(Math.sin(g * 15)) * .75 : 0);
-const hand = (g, a = .006) => [Math.sin(g * 1.3) * a, Math.sin(g * 1.9 + 1) * a, 0];
-function narShot(g, lt, d, dist0, dist1, f = {}) {
-  NAR.face({ mouth: talk(g), lids: f.lids ?? .45, look: [0, 0], smirk: f.smirk, brow: f.brow });
-  NAR.head.rotation.set(Math.sin(g * .7) * .03, Math.sin(g * .5) * .05, 0);
-  const k = clamp(lt / d), e = k * k * (3 - 2 * k), dist = lerp(dist0, dist1, e), h = hand(g);
-  G3.cam([4.6 - .12 * dist + h[0], 1.72 + h[1], -3.4 + dist], [4.6 + h[0], 1.74 - .1 * dist + h[1], -3.4], 30);
-  G3.draw(); G3.post(g);
-}
+const { shot, post, flash } = PHOTO;
+const sm = k => k * k * (3 - 2 * k);
+const nar = (g, lt, d, z0, z1, fy = .42) => shot('nar', { zoom: lerp(z0, z1, sm(clamp(lt / d))), fx: .46, fy, t: g });
 window.SCENES = {
-  fact(lt, d, g) {
-    NAR.armR.rotation.x = lt > .5 && lt < 2.6 ? -1.1 : 0; NAR.armR.userData.fore.rotation.x = lt > .5 && lt < 2.6 ? -1.2 : 0;
-    narShot(g, lt, d, 2.6, 2.1, {});
-    if (lt > 3.2) popText('IMPOSSIBLE 😉', 540, 470, 100, '#fff', 3.2, lt, -.03);
-  },
-  neuro(lt, d, g) { NAR.armR.rotation.x = 0; NAR.armR.userData.fore.rotation.x = 0; narShot(g, lt, d, 2.0, 1.8, { lids: .5 }); },
-  caught(lt, d, g) { narShot(g, lt, d, 1.7, 1.5, { lids: .55, smirk: true, brow: .6 }); popText('TU VIENS D\'ESSAYER', 540, 420, 90, '#fff', lw(/hein/i, 'caught') - .1, lt, -.03); },
-  ouais(lt, d, g) { narShot(g, lt, d, 1.5, 1.45, { lids: .7, smirk: true }); },
+  fact(lt, d, g) { nar(g, lt, d, 1.0, 1.08, .4); post(g); if (lt > 3) popText('IMPOSSIBLE', 540, 470, 110, '#fff', 3, lt, -.03); },
+  neuro(lt, d, g) { nar(g, lt, d, 1.1, 1.16, .41); post(g); popText('🧠 NEUROLOGIQUE', 540, 470, 90, '#fff', .2, lt, .02); },
+  caught(lt, d, g) { const h = lw(/hein/i, 'caught'); nar(g, lt, d, lt < h ? 1.3 : 1.42, lt < h ? 1.34 : 1.45, .44); post(g); flash(lt, h, .1);
+    popText('TU VIENS D\'ESSAYER 😏', 540, 430, 88, '#fff', .3, lt, -.03); },
+  ouais(lt, d, g) { nar(g, lt, d, 1.6, 1.66, .38); post(g); },
   meeting(lt, d, g) {
-    const bo = lw(/boss/i, 'meeting'), wink = lt > bo - .5 && lt < bo + .4;
-    TOI.face({ wink: wink ? 'R' : null, mouth: 0, brow: wink ? .8 : 0 }); TOI.head.rotation.set(0, 0, wink ? .08 : 0);
-    BOSS.face({ lids: .2, look: [0, 0] }); COL.forEach(c => c.face({ lids: .4, look: [0, -.6] }));
-    const k = clamp(lt / d), e = k * k * (3 - 2 * k), h = hand(g, .008);
-    G3.cam([lerp(1.75, 1.6, e) + h[0], 1.5 + h[1], lerp(2.6, 2.1, e)], [1.3, 1.22, -1.15], lerp(30, 24, e));
-    G3.draw(); G3.post(g);
-    popText('EN RÉUNION 💼', 540, 420, 100, '#fff', lw(/réunion/i, 'meeting'), lt, -.03, bo - .2);
-    popText('À TON BOSS 😳', 540, 420, 110, '#ff4d4d', bo, lt, .03);
+    const bo = lw(/boss/i, 'meeting'), wk = lt > bo - .35;
+    if (!wk) shot('toi', { zoom: lerp(1, 1.15, sm(clamp(lt / (bo - .35)))), fx: .54, fy: .38, t: g });
+    else shot('toiW', { zoom: lerp(1.4, 1.46, clamp((lt - bo) / 1.5)), fx: .56, fy: .3, t: g });
+    post(g, { tint: 'rgba(120,170,255,.12)' }); flash(lt, bo - .35, .1);
+    popText('EN RÉUNION 💼', 540, 430, 100, '#fff', lw(/réunion/i, 'meeting'), lt, -.03, bo - .35);
+    popText('À TON BOSS 😳', 540, 430, 110, '#ff4d4d', bo - .3, lt, .03);
   },
   boss(lt, d, g) {
-    const au = lw(/aussi/i, 'boss'), wink = lt > au - .3 && lt < au + .5;
-    BOSS.face({ wink: wink ? 'L' : null, smirk: lt > au - .3, look: [0, 0], brow: wink ? .8 : 0 });
-    BOSS.head.rotation.set(0, 0, wink ? -.06 : 0);
-    const k = clamp(lt / d), h = hand(g, .004);
-    G3.cam([1.3 + h[0], 1.4 + h[1], lerp(-.45, -.25, k)], [1.3, 1.24, 1.15], 26);
-    G3.draw(); G3.post(g);
-    if (lt > au) popText('😉', 880, 380, 150, '#fff', au, lt, .1);
+    const au = lw(/aussi/i, 'boss'), wk = lt > au - .25;
+    if (!wk) shot('boss', { zoom: lerp(1.05, 1.2, sm(clamp(lt / au))), fx: .5, fy: .38, t: g, shake: .6 });
+    else shot('bossW', { zoom: lerp(1.38, 1.42, clamp((lt - au) / 1)), fx: .5, fy: .34, t: g, shake: .5 });
+    post(g); flash(lt, au - .25, .1);
+    if (wk) popText('IL A RÉPONDU 😳', 540, 430, 100, '#fff', au - .2, lt, -.03);
   },
-  bye(lt, d, g) { narShot(g, lt, d, 1.8, 1.9, { lids: .55 }); },
+  bye(lt, d, g) { nar(g, lt, d, 1.12, 1.18, .42); post(g); },
 };
-window.THUMB = {
-  sky(g) { ctx.fillStyle = '#0b0d12'; ctx.fillRect(0, 0, W, H); },
-  bg(g) { G3.hiRes(true); BOSS.face({ wink: 'L', smirk: true, brow: .8 }); COL.forEach(c => c.face({ lids: .4, look: [0, -.6] })); TOI.g.visible = false;
-    G3.cam([1.3, 1.42, -.6], [1.3, 1.2, 1.15], 40); G3.draw('noSky'); TOI.g.visible = true; },
-  fg(g) { TOI.g.visible = true; TOI.face({ wink: 'R', brow: .8, smirk: true }); TOI.head.rotation.set(0, 0, .08);
-    const p = TOI.g.position; TOI.g.rotation.y = Math.PI * 0 - .2;
-    G3.cam([1.15, 1.36, -1.15 + 1.6], [1.3, 1.42, -1.15], 30); G3.draw([TOI.g]); },
-  burst: { x: 540, y: 1250, c1: '#ff9f43', c2: '#ffd29a' },
-};
+window.THUMB = function () { ctx.fillStyle = '#0a0b0e'; ctx.fillRect(0, 0, W, H); shot('bossW', { zoom: 1.3, fx: .5, fy: .17, t: 0, shake: 0, free: true }); post(0, { grain: .05 }); };
 </script></body></html>

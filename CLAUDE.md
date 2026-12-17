@@ -55,6 +55,10 @@
   `pine()`, `snowfall()`, `ground()`, `rbox()` pour modéliser d'autres machines. Miniature 3D : `THUMB.bg` dessine le décor avec
   `G3.draw('noSky')`, `THUMB.fg` filme le héros avec **sa propre caméra** de face et `G3.draw([hero.g])`.
   Si `import piper` échoue dans un nouveau conteneur : `pip install piper-tts`.
-- **Ton et style « moins enfant » (demande de l'utilisateur, vidéo 57)** : humour d'adulte (boulot, réunions, situations gênantes),
-  personnages aux proportions adultes `G3.adult()` (assis : `seated:true`, groupe à y -0.42), décors réalistes (`G3.office()`),
-  lumière de film + grain/vignette avec `G3.post(g)` après `G3.draw()`, caméra à l'épaule légère. Plus de gnome/bonhomme de neige.
+- **Style PHOTORÉALISTE « comme un film » (demande de l'utilisateur, vidéo 57)** : la 3D en formes simples faisait « Minecraft / enfant ».
+  Maintenant : plans **photoréalistes générés** avec `lib/gen_photo.py` (RealVisXL V4 Lightning, CPU, ~2 min/image ; installer
+  `pip install torch torchvision diffusers transformers accelerate` si absent, 1er téléchargement avec `HF_HUB_DISABLE_XET=1`),
+  clin d'œil / yeux fermés par inpainting `lib/inpaint_eye.py`, montage avec `lib/photo.js` (`PHOTO.shot()` zoom lent + caméra
+  à l'épaule, `PHOTO.post()` étalonnage + grain, `PHOTO.flash()` pour les coupes) ; images embarquées dans `videoNN/photos.js`
+  (data URL). Modèle : `video57/scene.html`. Humour d'adulte (boulot, réunions, situations gênantes). Pas d'animation du visage
+  par IA (bloquée) : on raconte par des coupes entre images (ouvert → clin d'œil, neutre → sourire).

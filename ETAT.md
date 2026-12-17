@@ -9,6 +9,6 @@
 
 
 ## Mise à jour 2026-12-17
-- Dernière vidéo : 57 (Fais le test : clin d'œil en réunion, 3D style ADULTE : personnages `G3.adult()`, décor `G3.office()`, étalonnage `G3.post()`). Pas de like/abonne-toi.
+- Dernière vidéo : 57 (Fais le test : clin d'œil en réunion, refaite en PHOTORÉALISTE : images générées + lib/photo.js (la version 3D a été jugée « trop enfant / Minecraft »)). Pas de like/abonne-toi.
 - Prochaine : engins = chasse-neige (Unimog + lame, vérifier les specs). Appel : abonne-toi ou rien.
 - Tests faits : bisou (55), clin d'œil réunion (57).
