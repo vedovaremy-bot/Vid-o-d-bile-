@@ -6,4 +6,5 @@ Le skill `video-debile` prend la première idée non cochée qui respecte l'alte
 - [x] (1) Engins – « POV : tu installes le sapin de Noël… en chargeuse » – chargeuse sur pneus (marque + modèle à vérifier), avant Noël – annoncée à la fin de la vidéo 54
 - [ ] (2) Fais le test – « impossible de toucher ton nez avec ta langue en louchant » – raison : « je voulais te voir loucher dans le bus »
 - [ ] (2) Fais le test – « impossible de renifler en souriant » – chute : « t'as fait le cochon devant tout le monde »
-- [ ] (1) Engins – « POV : tu déneiges… en chasse-neige » – annoncée à la fin de la vidéo 56
+- [x] (1) Engins – « POV : tu déneiges… en chasse-neige » – annoncée à la fin de la vidéo 56
+- [ ] (1) Engins – « POV : tu fais ton jardin… en tracteur » (Fendt, specs à vérifier) – annoncée à la fin de la vidéo 58

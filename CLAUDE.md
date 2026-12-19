@@ -55,7 +55,7 @@
   `pine()`, `snowfall()`, `ground()`, `rbox()` pour modéliser d'autres machines. Miniature 3D : `THUMB.bg` dessine le décor avec
   `G3.draw('noSky')`, `THUMB.fg` filme le héros avec **sa propre caméra** de face et `G3.draw([hero.g])`.
   Si `import piper` échoue dans un nouveau conteneur : `pip install piper-tts`.
-- **Style PHOTORÉALISTE « comme un film » (demande de l'utilisateur, vidéo 57)** : la 3D en formes simples faisait « Minecraft / enfant ».
+- **Style PHOTORÉALISTE (essai vidéo 57, JUGÉ NUL par l'utilisateur → ne plus l'utiliser sauf demande ; style par défaut = 3D de la vidéo 56 en attendant son choix parmi `demo_style1-4.mp4`)** : la 3D en formes simples faisait « Minecraft / enfant ».
   Maintenant : plans **photoréalistes générés** avec `lib/gen_photo.py` (RealVisXL V4 Lightning, CPU, ~2 min/image ; installer
   `pip install torch torchvision diffusers transformers accelerate` si absent, 1er téléchargement avec `HF_HUB_DISABLE_XET=1`),
   clin d'œil / yeux fermés par inpainting `lib/inpaint_eye.py`, montage avec `lib/photo.js` (`PHOTO.shot()` zoom lent + caméra

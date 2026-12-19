@@ -120,3 +120,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 55 — « Fais le test : le bisou impossible » (COURTE 14 s, voix ElevenLabs, série « Fais le test » avec le narrateur blasé, sans like/abonne-toi, + miniature) — `video55_fais_le_test_bisou.mp4`
 ## Vidéo 56 — « Le sapin de Noël en chargeuse Volvo L120H » (1re vidéo en **3D** Three.js, 29 s, voix ElevenLabs, like par la chargeuse, teaser chasse-neige, + miniature) — `video56_sapin_chargeuse_volvo_3d.mp4`
 - video57_fais_le_test_clin_doeil.mp4 — Fais le test : le clin d'œil en réunion (14 s, photoréaliste style film, ElevenLabs)
+- video58_deneiger_unimog_u530.mp4 — Engins : déneiger ta rue en Mercedes-Benz Unimog U 530 (25 s, 3D, ElevenLabs, abonne-toi par le voisin)

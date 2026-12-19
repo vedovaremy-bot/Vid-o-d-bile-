@@ -12,3 +12,8 @@
 - Dernière vidéo : 57 (Fais le test : clin d'œil en réunion, refaite en PHOTORÉALISTE : images générées + lib/photo.js (la version 3D a été jugée « trop enfant / Minecraft »)). Pas de like/abonne-toi.
 - Prochaine : engins = chasse-neige (Unimog + lame, vérifier les specs). Appel : abonne-toi ou rien.
 - Tests faits : bisou (55), clin d'œil réunion (57).
+
+## Mise à jour 2026-12-19
+- Dernière vidéo : 58 (engins : chasse-neige Unimog U 530, 3D style vidéo 56). Dernier appel : **abonne-toi** (le voisin) → la prochaine a un **like** ou rien.
+- Prochaine : **Fais le test** (alternance). Prochaine machine annoncée = **le tracteur** (« demain tu fais ton jardin en tracteur ») → ex. Fendt (vérifier les specs).
+- Style : la photo réaliste (57) a été jugée « nulle » → retour à la 3D de la vidéo 56 en attendant que l'utilisateur choisisse parmi les démos `demo_style1-4.mp4`.

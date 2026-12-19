@@ -1,0 +1,172 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script src="../lib/vendor/three.min.js"></script>
+<script src="../lib/three3d.js"></script>
+<script>
+const ORG = '#f6a400', BLK = '#2d3436', YEL = '#f9ca24';
+const CONF = ['#ff3838', '#f9ca24', '#2ed573', '#74b9ff', '#fd79a8', '#a29bfe'];
+const hsh = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+function spec(icon, label, val, lt, t0 = 0, col = '#ff3838') {
+  const k = t0 < 0 ? 1 : easeOutBack(clamp((lt - t0) / .35)); if (k <= 0) return;
+  ctx.save(); ctx.translate(540, 440); ctx.scale(k, k); ctx.rotate(-.03);
+  rr(-460, -95, 920, 190, 30, '#fff', 8); rr(-460, -95, 190, 190, 30, col, 8); txt(icon, -365, 6, 100, '#000', 'serif');
+  txt(label.toUpperCase(), 95, -38, 46, '#636e72', 'Anton');
+  let fs = 78; ctx.font = `${fs}px Anton`; const mw = ctx.measureText(val).width; if (mw > 660) fs = Math.floor(fs * 660 / mw); txt(val, 95, 38, fs, '#2d3436', 'Anton');
+  ctx.restore();
+}
+
+
+window.HOOK_TITLE = "POV : tu déneiges ta rue\navec un camion de 300 chevaux ❄️";
+const { THREE } = G3;
+const { M, rbox, sph, cyl, at } = G3;
+G3.skyGrad('#8fb2df', '#eef4ff');
+G3.scene.fog = new THREE.Fog(0xe6eef9, 25, 75);
+G3.ground();
+G3.snowfall(1000);
+// route déneigée qui apparaît derrière la lame
+const road = new THREE.Mesh(new THREE.PlaneGeometry(1, 5), M(0x55595e, { r: .9 })); road.rotation.x = -Math.PI / 2; road.position.y = .02; road.receiveShadow = true; G3.add(road);
+for (const [x, z] of [[-14, -9], [-2, -10], [10, -9.5]]) G3.add(G3.house()).position.set(x, 0, z);
+for (const [x, z, h] of [[-20, -4, 5], [18, -5, 5.5], [-8, -16, 6], [4, -17, 5], [22, 6, 4.5]]) G3.add(G3.pine(h)).position.set(x, 0, z);
+
+// ---------- Unimog U 530 avec lame de déneigement ----------
+function unimog() {
+  const g = new THREE.Group();
+  const O = M(0xf07a12, { r: .35, m: .15 }), D = M(0x2b2b2b, { r: .6 }), rub = M(0x1b1b1b, { r: .9 }), W = M(0xeeeeee, { r: .4 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x2b4a63, roughness: .05, metalness: .2, transparent: true, opacity: .8, clearcoat: 1 });
+  g.add(at(rbox(5.4, .45, 1.9, .1, D), -.3, 1.25, 0)); // châssis
+  // cabine
+  const cab = new THREE.Group(); cab.position.set(1.15, 2.55, 0); g.add(cab);
+  cab.add(at(rbox(1.9, 1.75, 2.35, .22, O), 0, 0, 0));
+  cab.add(at(rbox(.08, .85, 2.05, .04, glass), .96, .35, 0)); // pare-brise
+  for (const z of [-1.18, 1.18]) cab.add(at(rbox(1.2, .75, .06, .03, glass), .2, .35, z));
+  cab.add(at(rbox(1.95, .14, 2.4, .06, W), 0, .95, 0));
+  const beacon = at(rbox(.5, .16, .3, .06, M(0xffa000, { x: { emissive: 0xff8c00, emissiveIntensity: 1 } })), 0, 1.1, 0); cab.add(beacon);
+  // yeux (pour l'abonne-toi, cachés)
+  const eyes = new THREE.Group(); eyes.position.set(.99, .35, 0); cab.add(eyes); eyes.visible = false;
+  for (const z of [-.45, .45]) { eyes.add(at(sph(.3, M(0xffffff, { r: .2 }), .3, 1, 1), 0, 0, z)); eyes.add(at(sph(.13, M(0x111111), .3, 1, 1), .07, -.03, z)); }
+  // capot avant court + calandre étoile
+  g.add(at(rbox(1.0, 1.0, 2.1, .15, O), 2.55, 2.0, 0));
+  g.add(at(rbox(.08, .5, 1.4, .03, D), 3.07, 2.0, 0));
+  const star = cyl(.2, .2, .05, M(0xdddddd, { m: .9, r: .2 }), 24); star.rotation.z = Math.PI / 2; star.position.set(3.12, 2.05, 0); g.add(star);
+  for (const z of [-.8, .8]) g.add(at(sph(.13, M(0xffffee, { x: { emissive: 0xffffcc, emissiveIntensity: 1.2 } }), .4, 1, 1), 3.08, 1.7, z));
+  // plateau arrière + saleuse
+  g.add(at(rbox(3.0, .25, 2.3, .06, O), -1.6, 1.65, 0));
+  g.add(at(rbox(2.6, 1.3, 2.0, .15, M(0xd9d9d9, { r: .5, m: .4 })), -1.6, 2.45, 0));
+  // roues (grandes, typées Unimog)
+  const wheels = [];
+  for (const x of [1.9, -2.0]) for (const z of [-1.15, 1.15]) {
+    const w = new THREE.Group(); w.position.set(x, .72, z); g.add(w);
+    const t = cyl(.72, .72, .55, rub, 36); t.rotation.x = Math.PI / 2; w.add(t);
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, b = rbox(.2, .1, .57, .03, rub); b.position.set(Math.cos(a) * .72, Math.sin(a) * .72, 0); b.rotation.z = a; w.add(b); }
+    const h = cyl(.36, .36, .58, O, 24); h.rotation.x = Math.PI / 2; w.add(h); wheels.push(w);
+  }
+  // lame de déneigement (pivote vers le bas)
+  const bladeP = new THREE.Group(); bladeP.position.set(3.3, 1.5, 0); g.add(bladeP);
+  bladeP.add(at(rbox(.5, .2, .8, .05, D), .25, 0, 0));
+  const blade = new THREE.Group(); blade.position.set(.8, 0, 0); blade.rotation.y = -.35; bladeP.add(blade);
+  blade.add(at(rbox(.25, 1.1, 3.6, .08, M(0xf07a12, { r: .4 })), 0, 0, 0));
+  for (const z of [-1.8, 1.8]) blade.add(at(rbox(.3, .5, .05, .02, M(0xd63031)), .1, .7, z));
+  blade.add(at(rbox(.3, .12, 3.6, .03, W), .05, -.55, 0));
+  return { g, cab, eyes, beacon, wheels, bladeP, pose(p) {
+    bladeP.position.y = 1.5 - (p.down || 0) * 1.0; wheels.forEach(w => w.rotation.z = -(p.roll || 0));
+    beacon.material.emissiveIntensity = .4 + Math.abs(Math.sin((p.t || 0) * 8)) * 1.2;
+  } };
+}
+const U = unimog(); G3.add(U.g);
+const DRV = G3.person({}); DRV.g.scale.setScalar(.42); DRV.g.position.set(.2, -.95, -.3); DRV.g.rotation.y = Math.PI / 2; U.cab.add(DRV.g);
+// voiture du voisin
+const CAR = new THREE.Group(); G3.add(CAR); CAR.position.set(12, 0, 3.2);
+CAR.add(at(rbox(4, .8, 1.8, .3, M(0x2e86de, { r: .3, m: .3 })), 0, .75, 0)); CAR.add(at(rbox(2.2, .7, 1.6, .3, M(0x2e86de, { r: .3, m: .3 })), -.2, 1.45, 0));
+CAR.add(at(rbox(2.1, .55, 1.62, .25, new THREE.MeshPhysicalMaterial({ color: 0x1f3550, roughness: .05, clearcoat: 1 })), -.2, 1.47, 0));
+for (const x of [-1.3, 1.3]) for (const z of [-.85, .85]) { const w = cyl(.38, .38, .3, M(0x1b1b1b), 24); w.rotation.x = Math.PI / 2; w.position.set(x, .38, z); CAR.add(w); }
+const PILE = new THREE.Group(); CAR.add(PILE);
+const snowM = M(0xffffff, { r: .9 });
+for (let i = 0; i < 26; i++) { const s = sph(.6 + hsh(i) * .7, snowM, 1, .7, 1); s.position.set((hsh(i + 5) - .5) * 4.6, .4 + hsh(i + 9) * 2.4, (hsh(i + 13) - .5) * 2.4); PILE.add(s); }
+// neige projetée par la lame
+const SPRAY = []; for (let i = 0; i < 60; i++) { const s = sph(.12 + hsh(i) * .18, snowM); G3.add(s); SPRAY.push(s); }
+// voisin en pyjama
+const VOI = G3.person({ cap: false, hair: 0x6b6b6b, mustache: true, shirt: 0x9ad0ff, pants: 0x9ad0ff }); G3.add(VOI);
+const TOI = G3.person({}); G3.add(TOI); TOI.g.visible = false;
+const mouthAmt = g => (GROUPS.some(gr => gr.some(w => g >= w.s - .03 && g <= w.e)) ? .3 + Math.abs(Math.sin(g * 15)) * .7 : 0);
+
+function world(o) {
+  G3.setT(o.g);
+  const x = o.ux ?? 0; U.g.position.set(x, 0, 0); U.pose({ down: o.down || 0, roll: x / .72, t: o.g });
+  road.scale.x = Math.max(.01, x + 14); road.position.x = (x - 14) / 2 - 2; road.position.z = 0; road.visible = (o.down || 0) > .5;
+  U.eyes.visible = !!o.eyes;
+  const pk = o.pile || 0; PILE.scale.set(1, pk, 1); PILE.visible = pk > .02;
+  SPRAY.forEach((s, i) => { const sp = o.spray || 0; s.visible = sp > 0; if (!sp) return;
+    const k = ((o.g * 1.3 + hsh(i)) % 1); s.position.set(x + 4.3 + k * 5, 1 + Math.sin(k * Math.PI) * (2 + hsh(i + 3) * 2), 1.5 + k * (1.5 + hsh(i + 7) * 1.5)); });
+  VOI.g.visible = !!o.voi; VOI.g.position.set(o.vx ?? 9.5, 0, 6.2); VOI.g.rotation.y = o.vr ?? -.5;
+  VOI.face({ mouth: o.voiTalk ? mouthAmt(o.g) : 0, shock: o.voiShock && !o.voiTalk });
+  VOI.armR.rotation.z = o.voiTalk ? 1.6 + Math.sin(o.g * 9) * .5 : 0;
+  DRV.face({ shock: o.drvShock, lids: o.drvLids || 0 });
+}
+window.SCENES = {
+  hook(lt, d, g) {
+    const k = clamp(lt / 3.0), e = 1 - Math.pow(1 - k, 3);
+    world({ g, ux: lerp(-16, -4, e) });
+    G3.camMove([[2, 2.2, 13], [-4, 2.2, 0]], [[1, 3.0, 11], [-3, 2.4, 0]], clamp(lt / d), 40);
+    G3.draw();
+    if (lt > 3) spec('🚛', 'Mercedes-Benz', 'UNIMOG U 530', lt, Math.max(3, lw(/Mercedes/i, 'hook') + .2), '#f07a12');
+  },
+  power(lt, d, g) {
+    world({ g, ux: -4, drvShock: lt > lw(/centimètres/i, 'power') });
+    G3.camMove([[5, 2.6, 7.5], [-2.6, 2.4, 0]], [[3.6, 2.9, 6], [-2.6, 2.6, 0]], clamp(lt / d), 36);
+    G3.draw();
+    const t2 = lw(/tonnes/i, 'power');
+    if (lt < t2 - .1) spec('🐎', 'Moteur 6 cylindres', '299 CH', lt, -1, '#ff3838');
+    else spec('⚖️', 'Poids en charge', '16,5 TONNES', lt, t2 - .1, '#0984e3');
+    popText('POUR 10 CM ❄️', 540, 760, 120, '#fff', lw(/centimètres/i, 'power'), lt, -.04);
+  },
+  plough(lt, d, g) {
+    const la = lw(/lame/i, 'plough'), ne = lw(/neige/i, 'plough'), vo = lw(/voisin/i, 'plough');
+    const down = clamp((lt - la) / .4), adv = clamp((lt - la - .3) / (d - la));
+    world({ g, ux: lerp(-4, 4, adv), down, spray: lt > ne ? 1 : 0, pile: clamp((lt - ne) / (vo - ne + .6)) });
+    G3.camMove([[2, 6, 17], [2, 1.2, 1]], [[9, 6.5, 19], [10, 1.2, 2]], clamp(lt / d), 44);
+    G3.draw();
+    spec('❄️', 'Lame de déneigement', 'BAISSÉE', lt, la, '#00a8ff');
+    popText('LA VOITURE DU VOISIN 🚗', 540, 760, 84, '#fff', vo, lt, -.04);
+  },
+  abo(lt, d, g) {
+    const py = lw(/pyjama/i, 'abo'), ab = lw(/abonne/i, 'abo');
+    world({ g, ux: 4, down: 1, pile: 1, voi: true, vx: lerp(13, 10, clamp(lt / .8)), voiTalk: lt > ab - .2, voiShock: true, drvLids: .5 });
+    G3.camMove([[11, 2.4, 13], [10, 1.35, 6.2]], [[10.6, 2.3, 12], [10, 1.4, 6.2]], clamp(lt / d), 36);
+    G3.draw();
+    if (lt > ab - .1) subscribe(lt - ab + .1, 430);
+    popText('OU JE TE DÉNONCE 🏛️', 540, 760, 92, '#ff3838', lw(/mairie/i, 'abo'), lt, -.04);
+  },
+  end(lt, d, g) {
+    const de = lw(/Demain/i, 'end');
+    world({ g, ux: 4, down: 1, pile: 1.15, voi: true, vx: 10, voiShock: true });
+    const k = clamp(lt / d);
+    G3.cam([6 + 17 * Math.cos(.9 + k * .5), 7, 17 * Math.sin(.9 + k * .5)], [6, 1.5, 2], 42);
+    G3.draw();
+    if (lt < de - .2) spec('🏆', 'Bilan', 'RUE NICKEL, VOITURE DISPARUE', lt, -1, '#2ed573');
+    else {
+      ctx.fillStyle = 'rgba(10,20,40,.45)'; ctx.fillRect(0, 0, W, H);
+      const kk = easeOutBack(clamp((lt - de + .2) / .4));
+      ctx.save(); ctx.translate(540, 700); ctx.scale(kk, kk); ctx.rotate(-.04); rr(-450, -200, 900, 400, 40, BLK, 8); txt('DEMAIN 🌱', 0, -110, 64, YEL, 'Anton');
+      txt('TON JARDIN', 0, 0, 96, '#fff', 'Anton'); txt('EN TRACTEUR', 0, 110, 90, YEL, 'Anton'); ctx.restore();
+    }
+  },
+};
+window.THUMB = {
+  sky(g) { const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#5d8fd6'); gr.addColorStop(1, '#eef4ff'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); },
+  bg(g) { G3.hiRes(true); world({ g: 3, ux: 4, down: 1, pile: 1, spray: 1, voi: false });
+    G3.cam([7, 4, 17], [7.5, 2.4, 2], 50); G3.draw('noSky'); },
+  fg(g) { TOI.g.visible = true; TOI.g.position.set(0, 0, 30); TOI.g.rotation.y = -.25; TOI.face({ shock: true, look: [.3, .3] });
+    TOI.armL.rotation.z = -2.6; TOI.armR.rotation.z = 2.6; TOI.head.rotation.x = -.08;
+    G3.cam([.3, 2.3, 35.5], [0, 2.42, 30], 30); G3.draw([TOI.g]); TOI.g.visible = false; },
+  burst: { x: 560, y: 1280, c1: '#ffe66d', c2: '#9ad0ff' },
+};
+</script>
+</body></html>

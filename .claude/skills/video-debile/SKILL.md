@@ -24,7 +24,7 @@ séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travai
 3. Appel à l'action : alterne (like → abonne-toi ou rien → like…), à un moment différent de la précédente.
 
 ## 2. Fabriquer
-- **Style PHOTORÉALISTE par défaut** (voir `CLAUDE.md` et `video57/scene.html`) : plans générés avec `lib/gen_photo.py` (+ `lib/inpaint_eye.py` pour un clin d'œil), montés avec `lib/photo.js` (zoom lent, caméra à l'épaule, grain, coupes). Plus de 3D en formes simples (jugée « Minecraft »). Compter ~2 min par image : 4-6 images par vidéo.
+- **Style 3D de la vidéo 56 par défaut** (`lib/three3d.js`, voir `video56/scene.html` et `video58/scene.html`). La photo réaliste (57) a été jugée nulle : ne pas l'utiliser sauf demande. Si l'utilisateur choisit un style parmi `demo_style1-4.mp4`, suivre son choix.
 - Nouveau dossier `videoNN` (NN = dernier + 1), `script.json` + `scene.html` en réutilisant les fonctions des vidéos
   précédentes de la même série (machines, `spec()`, `dino()`, `human()`…).
 - `cd videoNN && python3 ../lib/tts.py` puis vérifie des images fixes (`node ../lib/render.js 1 5 10 …`) : textes qui

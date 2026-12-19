@@ -1,0 +1,28 @@
+{
+  "title": "Déneiger ta rue en Unimog U 530 (3D)",
+  "format": "court-machine-3d",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.3,
+  "segments": [
+    {"scene": "hook",   "text": "Tu déneiges ta rue... en *Unimog*. Un *Mercedes-Benz* Unimog U 530."},
+    {"scene": "power",  "text": "Trois cents *chevaux*. Seize tonnes et demie en charge... pour dix *centimètres* de neige."},
+    {"scene": "plough", "text": "Tu baisses la *lame*. Toute la neige de la rue part sur la voiture du *voisin*."},
+    {"scene": "abo",    "text": "Le voisin sort en *pyjama* : abonne-toi... ou je te dénonce à la *mairie*."},
+    {"scene": "end",    "text": "Bilan : rue nickel, voiture *disparue*. Demain... tu fais ton jardin. En *tracteur*."}
+  ],
+  "sfx": [
+    {"word": "Unimog", "in": "hook", "type": "engine", "dur": 3.0, "gain": 0.6},
+    {"word": "chevaux", "type": "engine", "dur": 1.5, "gain": 0.7},
+    {"word": "tonnes", "type": "thud", "gain": 0.8},
+    {"word": "centimètres", "type": "sad_trombone", "gain": 0.35},
+    {"word": "lame", "type": "clank", "gain": 0.7},
+    {"word": "neige", "in": "plough", "type": "whoosh", "gain": 0.7},
+    {"word": "voisin", "type": "crunch", "gain": 0.7},
+    {"word": "pyjama", "type": "door_slam", "gain": 0.6},
+    {"word": "abonne-toi", "type": "pop", "gain": 0.7},
+    {"word": "mairie", "type": "siren", "dur": 1.2, "gain": 0.3},
+    {"word": "disparue", "type": "sad_trombone", "gain": 0.4},
+    {"word": "tracteur", "type": "drumroll", "dur": 1.0, "gain": 0.5}
+  ]
+}
