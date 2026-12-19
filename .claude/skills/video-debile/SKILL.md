@@ -13,7 +13,7 @@ séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travai
    idée non cochée qui respecte l'alternance ci-dessous, et coche-la une fois la vidéo faite. Applique les « décisions »
    d'`ANALYSE.md`, elles passent avant les habitudes.
 1. Lis `ETAT.md` : numéro de la dernière vidéo, dernier appel (like / abonne-toi), machine annoncée, compteur engins.
-2. **ACTUELLEMENT (voir la décision en tête de `CLAUDE.md`) : uniquement des vidéos débiles nonsense comme au début (2D, voix Piper tom). Engins et « Fais le test » en pause.**
+2. **ACTUELLEMENT (voir la décision en tête de `CLAUDE.md`) : uniquement des vidéos débiles nonsense comme au début (2D, voix ElevenLabs). Engins et « Fais le test » en pause.**
    Ancien choix (en pause) : **alternance 1 sur 2** (voir `ETAT.md`, qui dit laquelle vient ensuite) :
    - **vidéo engins** avec la machine annoncée à la fin de la précédente engins (vraie marque + modèle, caractéristiques
      vérifiées par WebSearch, voix ElevenLabs, fiches à l'écran, dinosaure/tonton, fin « DEMAIN … EN <machine suivante> ») ;

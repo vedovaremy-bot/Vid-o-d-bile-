@@ -121,4 +121,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 ## Vidéo 56 — « Le sapin de Noël en chargeuse Volvo L120H » (1re vidéo en **3D** Three.js, 29 s, voix ElevenLabs, like par la chargeuse, teaser chasse-neige, + miniature) — `video56_sapin_chargeuse_volvo_3d.mp4`
 - video57_fais_le_test_clin_doeil.mp4 — Fais le test : le clin d'œil en réunion (14 s, photoréaliste style film, ElevenLabs)
 - video58_deneiger_unimog_u530.mp4 — Engins : déneiger ta rue en Mercedes-Benz Unimog U 530 (25 s, 3D, ElevenLabs, abonne-toi par le voisin)
-- video59_chaussette_gauche.mp4 — Ta chaussette gauche est partie (42 s, 2D, voix Piper tom, like par la chaussette) — retour aux vidéos débiles du début
+- video59_chaussette_gauche.mp4 — Ta chaussette gauche est partie (40 s, 2D, voix ElevenLabs, like par la chaussette) — retour aux vidéos débiles du début

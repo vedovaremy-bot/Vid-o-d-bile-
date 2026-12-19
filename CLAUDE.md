@@ -2,7 +2,7 @@
 
 - **⚠️ DÉCISION ACTUELLE (demande de l'utilisateur, 2026-12-19, après la vidéo 58)** : les vidéos **engins ne marchent pas → ARRÊTÉES**
   (et l'alternance engins / « Fais le test » aussi). On **revient aux vidéos débiles du début** (pigeon, escargot, caca…) :
-  histoire **sans aucun sens**, racontée à « tu », objets/animaux qui parlent, **voix Piper tom (voix 1)**, **dessin animé 2D**
+  histoire **sans aucun sens**, racontée à « tu », objets/animaux qui parlent, **voix ElevenLabs** (`"engine": "elevenlabs"`, `"el_voice": "3Tp5mYhT9wrfnry9pzvV"`, demande de l'utilisateur, vidéo 59), **dessin animé 2D**
   (`lib/engine.js`), hook à l'écran, bruitages, like/abonne-toi en alternance. Pas de 3D, pas de photo réaliste, sauf demande.
 
 - **Voix off : la voix 1 d'origine = `fr_FR-tom-medium` (Piper)**, défaut de `lib/tts.py` (length_scale 0.86, noise 0.667,
