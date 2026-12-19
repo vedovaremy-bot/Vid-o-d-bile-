@@ -1,0 +1,32 @@
+{
+  "title": "Ta chaussette gauche est partie",
+  "format": "debile-nonsense-2d",
+  "segments": [
+    {"scene": "hook",    "text": "Ce matin, ta *chaussette gauche* t'a laissé un mot : « Je pars. Tu *pues*. »"},
+    {"scene": "search",  "text": "Tu la cherches partout. Sous le lit : rien. Dans le *frigo* : un yaourt qui te *juge*."},
+    {"scene": "machine", "text": "Et là, derrière la *machine à laver*... tu découvres un *royaume*. Des milliers de chaussettes perdues."},
+    {"scene": "king",    "text": "Leur roi, c'est une chaussette de *Père Noël*, avec une couronne en *capsule de bière*. Il dit : « Tu nous as tous *abandonnées*. »"},
+    {"scene": "like",    "text": "Ta chaussette s'approche : « Mets un *like*... ou cette nuit, on vient te *chatouiller* les pieds. »"},
+    {"scene": "war",     "text": "Elles te déclarent la *guerre*. Elles te lancent des *moutons de poussière*. Toi, tu sors ton arme secrète : le *sèche-cheveux*."},
+    {"scene": "end",     "text": "Tu gagnes. Le soir, tu enfiles tes *chaussons*... et ils te disent : « Ta chaussette gauche t'a laissé un *mot*. »"}
+  ],
+  "sfx": [
+    {"word": "chaussette", "in": "hook", "type": "pop", "gain": 0.6},
+    {"word": "pues", "type": "fart", "gain": 0.5},
+    {"word": "lit", "type": "creak", "gain": 0.5},
+    {"word": "frigo", "type": "door_slam", "gain": 0.5},
+    {"word": "juge", "type": "boing", "gain": 0.5},
+    {"word": "machine", "type": "washer", "dur": 2.0, "gain": 0.4},
+    {"word": "royaume", "type": "magic", "gain": 0.6},
+    {"word": "perdues", "type": "crowd", "dur": 2.0, "gain": 0.4},
+    {"word": "capsule", "type": "clank", "gain": 0.6},
+    {"word": "abandonnées", "type": "sad_trombone", "gain": 0.35},
+    {"word": "like", "type": "pop", "gain": 0.7},
+    {"word": "chatouiller", "type": "boing", "gain": 0.5},
+    {"word": "guerre", "type": "drumroll", "dur": 1.2, "gain": 0.5},
+    {"word": "poussière", "type": "whoosh", "gain": 0.6},
+    {"word": "sèche-cheveux", "type": "wind", "dur": 2.5, "gain": 0.6},
+    {"word": "gagnes", "type": "applause", "dur": 1.5, "gain": 0.4},
+    {"word": "mot", "in": "end", "type": "ding", "gain": 0.5}
+  ]
+}

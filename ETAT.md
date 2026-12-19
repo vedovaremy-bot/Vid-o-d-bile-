@@ -17,3 +17,7 @@
 - Dernière vidéo : 58 (engins : chasse-neige Unimog U 530, 3D style vidéo 56). Dernier appel : **abonne-toi** (le voisin) → la prochaine a un **like** ou rien.
 - Prochaine : **Fais le test** (alternance). Prochaine machine annoncée = **le tracteur** (« demain tu fais ton jardin en tracteur ») → ex. Fendt (vérifier les specs).
 - Style : la photo réaliste (57) a été jugée « nulle » → retour à la 3D de la vidéo 56 en attendant que l'utilisateur choisisse parmi les démos `demo_style1-4.mp4`.
+
+## Mise à jour 2026-12-19 (bis) — CHANGEMENT DE CAP
+- Engins **arrêtés** (ne marchent pas) et « Fais le test » en pause : retour aux **vidéos débiles nonsense du début** (2D, voix Piper tom).
+- Dernière vidéo : 59 (la chaussette gauche partie rejoindre le royaume des chaussettes perdues). Dernier appel : **like** (la chaussette) → la prochaine : abonne-toi ou rien.

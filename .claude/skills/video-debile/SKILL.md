@@ -13,7 +13,8 @@ séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travai
    idée non cochée qui respecte l'alternance ci-dessous, et coche-la une fois la vidéo faite. Applique les « décisions »
    d'`ANALYSE.md`, elles passent avant les habitudes.
 1. Lis `ETAT.md` : numéro de la dernière vidéo, dernier appel (like / abonne-toi), machine annoncée, compteur engins.
-2. Choix : **alternance 1 sur 2** (voir `ETAT.md`, qui dit laquelle vient ensuite) :
+2. **ACTUELLEMENT (voir la décision en tête de `CLAUDE.md`) : uniquement des vidéos débiles nonsense comme au début (2D, voix Piper tom). Engins et « Fais le test » en pause.**
+   Ancien choix (en pause) : **alternance 1 sur 2** (voir `ETAT.md`, qui dit laquelle vient ensuite) :
    - **vidéo engins** avec la machine annoncée à la fin de la précédente engins (vraie marque + modèle, caractéristiques
      vérifiées par WebSearch, voix ElevenLabs, fiches à l'écran, dinosaure/tonton, fin « DEMAIN … EN <machine suivante> ») ;
    - **« Fais le test »** (règles strictes dans `CLAUDE.md`) : 12-18 s, **voix ElevenLabs** (`"engine": "elevenlabs"`), le narrateur blasé de `video55/scene.html`
@@ -24,7 +25,7 @@ séries). Ce skill ne les remplace pas : il dit seulement dans quel ordre travai
 3. Appel à l'action : alterne (like → abonne-toi ou rien → like…), à un moment différent de la précédente.
 
 ## 2. Fabriquer
-- **Style 3D de la vidéo 56 par défaut** (`lib/three3d.js`, voir `video56/scene.html` et `video58/scene.html`). La photo réaliste (57) a été jugée nulle : ne pas l'utiliser sauf demande. Si l'utilisateur choisit un style parmi `demo_style1-4.mp4`, suivre son choix.
+- **Style 2D dessin animé par défaut** (`lib/engine.js`, comme les vidéos du début : `video01`-`video03`, `video10`). Ancien style 3D (en pause) : (`lib/three3d.js`, voir `video56/scene.html` et `video58/scene.html`). La photo réaliste (57) a été jugée nulle : ne pas l'utiliser sauf demande. Si l'utilisateur choisit un style parmi `demo_style1-4.mp4`, suivre son choix.
 - Nouveau dossier `videoNN` (NN = dernier + 1), `script.json` + `scene.html` en réutilisant les fonctions des vidéos
   précédentes de la même série (machines, `spec()`, `dino()`, `human()`…).
 - `cd videoNN && python3 ../lib/tts.py` puis vérifie des images fixes (`node ../lib/render.js 1 5 10 …`) : textes qui
