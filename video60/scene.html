@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "La voix de mes vidéos ?\nJe vous dis tout 🎙️";
+const speaking = t => GROUPS.some(gr => gr.some(w => t >= w.s - .03 && t <= w.e));
+const mouth = g => speaking(g) ? .3 + Math.abs(Math.sin(g * 16)) * .7 : 0;
+const ME = (g, o = {}) => ({ cap: '#e74c3c', talk: mouth(g), ...o });
+function studio() {
+  ctx.fillStyle = '#2d3436'; ctx.fillRect(-400, -400, W + 800, 1900);
+  for (let x = 0; x < W; x += 120) for (let y = 300; y < 1500; y += 120) { poly([[x, y], [x + 60, y + 30], [x + 120, y], [x + 60, y + 60]], (x / 120 + y / 120) % 2 ? '#3d4548' : '#353b3e', 0); }
+  ell(880, 520, 70, 70, 'rgba(255,90,90,.9)', 6); txt('ON AIR', 880, 528, 34, '#fff', 'Anton');
+  ctx.fillStyle = '#6d4c41'; ctx.fillRect(-400, 1500, W + 800, 900); line(-400, 1500, W + 400, 1500, OUT, 8);
+}
+// micro de studio, grille ouvrable (le pigeon dedans)
+function mic(x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-14, 0, 28, 260, 8, '#636e72', 5); rr(-90, 250, 180, 30, 10, '#2d3436', 5);
+  ell(0, -120, 120, 150, '#b2bec3', 8);
+  if (o.bird) { ctx.save(); ctx.beginPath(); ctx.ellipse(0, -120, 112, 142, 0, 0, 7); ctx.clip(); ctx.fillStyle = '#dfe6e9'; ctx.fillRect(-120, -270, 240, 300); pigeon(0, -10, .62, t, { beak: o.beak, look: 1 }); ctx.restore(); }
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, -120, 112, 142, 0, 0, 7); ctx.clip(); ctx.strokeStyle = 'rgba(45,52,54,.55)'; ctx.lineWidth = 5;
+  for (let i = -130; i < 140; i += 26) { line(i, -280, i, 40, 'rgba(45,52,54,.55)', 4); line(-130, i - 120, 130, i - 120, 'rgba(45,52,54,.55)', 4); } ctx.restore();
+  ell(0, -120, 120, 150, null, 8);
+  ctx.restore();
+}
+function laptop(x, y, s, label) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rr(-200, -280, 400, 280, 14, '#b2bec3', 7); rr(-180, -260, 360, 240, 6, '#111', 0);
+  for (let i = 0; i < 26; i++) { const h = 20 + Math.abs(Math.sin(i * 1.7 + (label ? performance.now() : 0))) * 0; } txt(label || '', 0, -140, 46, '#fff', 'Mont'); rr(-250, -10, 500, 34, 10, '#dfe6e9', 6); ctx.restore(); }
+function wave(x, y, w, g, on) { for (let i = 0; i < 22; i++) { const h = on ? 10 + Math.abs(Math.sin(g * 12 + i * .9)) * 70 : 8; rr(x - w / 2 + i * (w / 22), y - h / 2, w / 22 - 8, h, 4, '#55efc4', 0); } }
+function badge() { ctx.save(); ctx.translate(900, 160); rr(-150, -36, 300, 72, 36, 'rgba(0,0,0,.65)', 0); txt('🔗 LIEN AFFILIÉ', 0, 6, 34, '#fff', 'Mont'); ctx.restore(); }
+window.SCENES = {
+  hook(lt, d, g) { studio(); mic(760, 1000, 1.2, g); human(380, 1950, 1.2, g, ME(g, { expr: 'happy' })); badge();
+    popText('C\'EST QUOI LA VOIX ? 🤔', 540, 640, 90, '#fff', lw(/voix/i, 'hook'), lt, -.04); },
+  pigeon(lt, d, g) { studio();
+    const pi = lw(/pigeon/i, 'pigeon'), mi = lw(/miettes/i, 'pigeon');
+    const z = 1 + clamp((lt - pi + .2) / .4) * .5;
+    ctx.save(); ctx.translate(600, 850); ctx.scale(z, z); ctx.translate(-600, -850);
+    mic(600, 980, 1.3, g, { bird: lt > pi - .2, beak: speaking(g) });
+    ctx.restore();
+    if (lt > mi) for (let i = 0; i < 10; i++) { const k = ((lt - mi) * 1.2 + i / 10) % 1; ell(450 + i * 30, 600 + k * 700, 9, 7, '#e1b12c', 3); }
+    badge(); popText('UN PIGEON 🐦', 540, 470, 110, '#ffeaa7', pi, lt, -.04, mi - .1); popText('PAYÉ EN MIETTES 🥖', 540, 470, 96, '#fff', mi, lt, .03); },
+  real(lt, d, g) { studio(); const el = lw(/ElevenLabs/i, 'real');
+    laptop(540, 1050, 1.3, lt > el - .2 ? 'ElevenLabs' : '');
+    wave(540, 640, 440, g, speaking(g));
+    human(170, 2050, 1.0, g, ME(g, { expr: 'happy', armR: -1.0 }));
+    badge(); popText('JE RIGOLE 😅', 540, 400, 110, '#fff', 0, lt, -.04, el - .3); popText('🎙️ VOIX IA : ELEVENLABS', 540, 400, 80, '#55efc4', el, lt, .03); },
+  sfx(lt, d, g) { studio(); mic(540, 1080, 1.7, g, { bird: true, beak: lt > lw(/bruitages/i, 'sfx') });
+    badge(); popText('🐦 = BRUITAGES', 540, 470, 110, '#ffeaa7', lw(/bruitages/i, 'sfx') - .1, lt, -.04);
+    if (lt > lw(/bruitages/i, 'sfx')) popText('POUET !', 840, 700, 90, '#ff7675', lw(/bruitages/i, 'sfx'), lt, .1); },
+  link(lt, d, g) { studio(); const bi = lw(/bio/i, 'link'), ri = lw(/rien/i, 'link');
+    human(330, 1950, 1.2, g, ME(g, { expr: 'happy', armR: -2.3 }));
+    mic(800, 1050, 1.1, g, { bird: true });
+    if (lt > ri - .2) popText('😢', 800, 700, 110, '#fff', ri - .2, lt, 0);
+    badge();
+    const k = easeOutBack(clamp((lt - bi + .2) / .4));
+    if (k > 0) { ctx.save(); ctx.translate(540, 560); ctx.scale(k, k); rr(-400, -90, 800, 180, 90, '#fff', 8); txt('🔗 LIEN EN BIO', 0, 10, 96, '#2d3436', 'Anton'); ctx.restore(); }
+  },
+};
+window.THUMB = {
+  sky(g) { studio(); },
+  bg(g) { badge(); },
+  fg(g) { mic(560, 1800, 2.5, 1, { bird: true, beak: true }); },
+  burst: { x: 560, y: 1300, c1: '#55efc4', c2: '#ffeaa7' },
+};
+</script></body></html>

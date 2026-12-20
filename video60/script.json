@@ -1,0 +1,24 @@
+{
+  "title": "La voix de mes vidéos (lien affilié ElevenLabs)",
+  "format": "court-debile-affiliation",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.4,
+  "segments": [
+    {"scene": "hook",   "text": "Tout le monde me demande : c'est quoi la *voix* de tes vidéos ?"},
+    {"scene": "pigeon", "text": "La vérité... c'est un *pigeon*. Enfermé dans mon *micro*. Payé en *miettes*."},
+    {"scene": "real",   "text": "Non, je rigole. C'est *ElevenLabs*, une IA qui fait des voix."},
+    {"scene": "sfx",    "text": "Le pigeon, lui, il fait juste les *bruitages*."},
+    {"scene": "link",   "text": "Le lien est dans ma *bio*. Et le pigeon... il touche *rien*."}
+  ],
+  "sfx": [
+    {"word": "voix", "type": "pop", "gain": 0.6},
+    {"word": "pigeon", "in": "pigeon", "type": "boing", "gain": 0.5},
+    {"word": "micro", "type": "knock", "gain": 0.6},
+    {"word": "miettes", "type": "crunch", "gain": 0.6},
+    {"word": "ElevenLabs", "type": "magic", "gain": 0.5},
+    {"word": "bruitages", "type": "honk", "gain": 0.5},
+    {"word": "bio", "type": "ding", "gain": 0.5},
+    {"word": "rien", "type": "sad_trombone", "gain": 0.4}
+  ]
+}

@@ -122,3 +122,4 @@ Helpers de scène partagés : `lib/common.js`. Nouveaux bruitages : squeak, thun
 - video57_fais_le_test_clin_doeil.mp4 — Fais le test : le clin d'œil en réunion (14 s, photoréaliste style film, ElevenLabs)
 - video58_deneiger_unimog_u530.mp4 — Engins : déneiger ta rue en Mercedes-Benz Unimog U 530 (25 s, 3D, ElevenLabs, abonne-toi par le voisin)
 - video59_chaussette_gauche.mp4 — Ta chaussette gauche est partie (40 s, 2D, voix ElevenLabs, like par la chaussette) — retour aux vidéos débiles du début
+- video60_la_voix_lien_affilie.mp4 — Coulisses débiles : la voix de mes vidéos (pigeon dans le micro) + lien affilié ElevenLabs en bio (19 s, 2D)
