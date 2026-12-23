@@ -1,0 +1,163 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(../lib/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Anton;src:url(../lib/fonts/Anton.ttf)}
+html,body{margin:0;background:#000} canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../lib/engine.js"></script>
+<script src="../lib/common.js"></script>
+<script>
+window.HOOK_TITLE = "L'histoire vraie\nde ton grille-pain 🍞";
+const speaking = t => GROUPS.some(gr => gr.some(w => t >= w.s - .03 && t <= w.e));
+const mouth = g => speaking(g) ? .3 + Math.abs(Math.sin(g * 16)) * .7 : 0;
+const TOI = o => ({ cap: '#e74c3c', ...o });
+const H2 = i => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+// ---------------- LE GRILLE-PAIN ----------------
+// o: { talk, shock, sad, happy, angry, mic, fire, toast, shades, sing, run, glow, cord }
+
+// support sous le grille-pain (plan de travail en cuisine, ampli sur scène) pour garder son visage au-dessus des sous-titres
+function stand(x, y, w, kind) { if (kind === 'amp') { rr(x - w / 2, y, w, 1500 - y + 200, 16, '#2d3436', 8); ell(x, y + 160, w * .3, w * .3, '#636e72', 8); ell(x, y + 160, w * .12, w * .12, '#111', 0); }
+  else { rr(x - w / 2, y, w, 40, 8, '#dfe6e9', 7); rr(x - w / 2 + 20, y + 40, w - 40, 1500 - y + 200, 6, '#b2bec3', 7); } }
+function toaster(x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.flip ? -1 : 1), s);
+  shadow(0, 0, 150);
+  const hop = o.run ? -Math.abs(Math.sin(t * 16)) * 30 : (o.sing ? Math.sin(t * 8) * 8 : Math.sin(t * 3) * 4);
+  ctx.translate(0, hop);
+  // pieds
+  for (const fx of [-100, 100]) { const a = o.run ? Math.sin(t * 16 + (fx > 0 ? 3 : 0)) * 20 : 0; line(fx, -40, fx + a, 0, OUT, 14); rr(fx + a - 22, -8, 50, 18, 8, '#2d3436', 4); }
+  // corps chromé
+  const gr = ctx.createLinearGradient(-170, -330, 170, -40); gr.addColorStop(0, '#f5f6fa'); gr.addColorStop(.5, '#b2bec3'); gr.addColorStop(1, '#dfe6e9');
+  rr(-170, -330, 340, 300, 60, gr, 8);
+  rr(-120, -350, 90, 34, 10, '#2d3436', 6); rr(30, -350, 90, 34, 10, '#2d3436', 6);
+  if (o.toast) { const k = clamp(o.toast); rr(-112, -350 - k * 110, 74, 110, 14, '#e1a95f', 5); rr(38, -350 - k * 110, 74, 110, 14, k > .99 && o.perfect ? '#d4a15a' : '#e1a95f', 5); }
+  rr(150, -250, 50, 26, 8, '#2d3436', 5); // manette
+  ell(-60, -290, 40, 14, 'rgba(255,255,255,.6)', 0);
+  if (o.glow) { ctx.globalAlpha = .4 + .3 * Math.sin(t * 9); rr(-120, -352, 90, 14, 6, '#ff7f50', 0); rr(30, -352, 90, 14, 6, '#ff7f50', 0); ctx.globalAlpha = 1; }
+  // visage
+  const fy = -190;
+  if (o.shades) { rr(-110, fy - 40, 90, 50, 16, '#111', 5); rr(20, fy - 40, 90, 50, 16, '#111', 5); line(-20, fy - 20, 20, fy - 20, OUT, 6); }
+  else if (o.happy) { ctx.lineWidth = 8; ctx.strokeStyle = OUT; for (const ex of [-55, 55]) { ctx.beginPath(); ctx.arc(ex, fy, 22, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); } }
+  else for (const ex of [-55, 55]) { const r = o.shock ? 30 : 23; ell(ex, fy - 10, r, r + 6, '#fff', 6); ell(ex + (o.lookX || 0), fy - 4, 11, 12, '#222', 0); }
+  if (o.sad) { line(-85, fy - 40, -30, fy - 56, OUT, 8); line(85, fy - 40, 30, fy - 56, OUT, 8); }
+  if (o.angry) { line(-85, fy - 60, -30, fy - 40, OUT, 9); line(85, fy - 60, 30, fy - 40, OUT, 9); }
+  const m = o.talk || 0;
+  if (o.shock) ell(0, fy + 70, 26, 32, '#6b1f1f', 6);
+  else if (m > .05) ell(0, fy + 65, 36, 8 + m * 26, '#6b1f1f', 6);
+  else { ctx.beginPath(); if (o.sad) ctx.arc(0, fy + 95, 30, Math.PI * 1.15, Math.PI * 1.85); else ctx.arc(0, fy + 45, 32, Math.PI * .15, Math.PI * .85); ctx.lineWidth = 8; ctx.strokeStyle = OUT; ctx.stroke(); }
+  // bras
+  const up = o.armsUp ? -1.2 : .6;
+  for (const sd of [-1, 1]) { ctx.save(); ctx.translate(sd * 165, -180); ctx.rotate(sd * (o.mic && sd > 0 ? -1.0 : up)); line(0, 0, sd * 90, 0, OUT, 14); ell(sd * 96, 0, 16, 16, '#dfe6e9', 5);
+    if (o.mic && sd > 0) { ctx.translate(96, 0); rr(-12, -10, 24, 70, 8, '#2d3436', 4); ell(0, -24, 24, 26, '#636e72', 5); }
+    ctx.restore(); }
+  // fil + prise
+  if (o.cord) { ctx.beginPath(); ctx.moveTo(-170, -80); ctx.bezierCurveTo(-300, -40, -260, 40, -380 - (o.cordLen || 0), 20); ctx.lineWidth = 10; ctx.strokeStyle = OUT; ctx.stroke(); rr(-420 - (o.cordLen || 0), 0, 50, 40, 8, '#2d3436', 4); }
+  if (o.fire) for (let i = 0; i < 7; i++) { const k = (t * 2 + i / 7) % 1; ctx.globalAlpha = 1 - k; ell(-120 + i * 40, -360 - k * 220, 26 - k * 14, 40 - k * 20, i % 2 ? '#ff9f1a' : '#ff3838', 0); } ctx.globalAlpha = 1;
+  ctx.restore();
+}
+function kitchen(night) {
+  ctx.fillStyle = night ? '#2c3e50' : '#81ecec'; ctx.fillRect(-400, -400, W + 800, 1900);
+  for (let x = -40; x < W + 40; x += 90) for (let y = 300; y < 1300; y += 90) rr(x, y, 86, 86, 4, night ? ((x / 90 + y / 90) % 2 ? '#34495e' : '#2f4558') : ((x / 90 + y / 90) % 2 ? '#dff9fb' : '#c7ecee'), 0);
+  rr(-60, 1300, W + 120, 60, 8, '#a0522d', 8); rr(-60, 1360, W + 120, 900, 0, '#8d5524', 0);
+}
+function windowK(x, y, open, night) { rr(x - 180, y - 220, 360, 440, 10, '#fff', 8); rr(x - 160, y - 200, 320, 400, 4, night ? '#0c2461' : '#74b9ff', 0);
+  if (night) { ell(x + 80, y - 120, 40, 40, '#f9ca24', 0); for (let i = 0; i < 8; i++) ell(x - 140 + H2(i) * 280, y - 180 + H2(i + 4) * 300, 4, 4, '#fff', 0); }
+  if (!open) { line(x, y - 200, x, y + 200, '#fff', 10); line(x - 160, y, x + 160, y, '#fff', 10); } }
+function stage(t, col1 = '#6c5ce7', col2 = '#fd79a8') {
+  const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0b0b1e'); gr.addColorStop(1, '#2d1b4e'); ctx.fillStyle = gr; ctx.fillRect(-400, -400, W + 800, H + 800);
+  for (let i = 0; i < 5; i++) { const a = Math.sin(t * 1.5 + i) * .35; ctx.save(); ctx.translate(100 + i * 220, 250); ctx.rotate(a); ctx.globalAlpha = .18; poly([[0, 0], [-160, 1300], [160, 1300]], i % 2 ? col1 : col2, 0); ctx.globalAlpha = 1; ctx.restore(); }
+  rr(-60, 1450, W + 120, 80, 0, '#3d3d5c', 8); rr(-60, 1530, W + 120, 600, 0, '#22223b', 0);
+}
+function crowdSil(t, y, n = 14, wave = 1) { for (let i = 0; i < n; i++) { const x = 40 + i * 78, b = Math.abs(Math.sin(t * 6 + i)) * 20 * wave; ell(x, y - 40 - b, 34, 38, '#111', 0); rr(x - 45, y - 10 - b, 90, 200, 30, '#111', 0);
+  if (wave && i % 3 === 0) { line(x + 30, y - b, x + 50, y - 110 - b, '#111', 16); } } }
+function jury(x, y, s, turned) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rr(-90, -260, 180, 280, 40, '#c0392b', 6); if (turned) { ell(0, -150, 50, 55, '#f3c9a4', 5); ell(-18, -158, 8, 10, '#222', 0); ell(18, -158, 8, 10, '#222', 0); ell(0, -122, 12, 16, '#6b1f1f', 3); } ctx.restore(); }
+function tokyo(t, dark) {
+  ctx.fillStyle = dark ? '#000' : '#140c2e'; ctx.fillRect(-400, -400, W + 800, H + 800);
+  if (dark) return;
+  for (let i = 0; i < 14; i++) { const bx = i * 80 - 20, bh = 400 + H2(i) * 600; rr(bx, 1450 - bh, 74, bh, 0, '#1e1a3c', 0); for (let wy = 1450 - bh + 20; wy < 1430; wy += 40) for (let wx = bx + 10; wx < bx + 64; wx += 22) if (H2(wx * 3 + wy) > .45) rr(wx, wy, 12, 18, 2, H2(wx + wy) > .5 ? '#fd79a8' : '#74b9ff', 0); }
+}
+function bread(x, y, r, s) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.scale(s, s); rr(-40, -45, 80, 90, 22, '#e1a95f', 5); rr(-30, -34, 60, 70, 16, '#f6d7a7', 0); ctx.restore(); }
+
+window.SCENES = {
+  hook(lt, d, g) {
+    kitchen(); windowK(820, 700, false);
+    const di = lw(/disparu/i, 'hook'), pi = lw(/pire/i, 'hook');
+    if (lt < di) stand(400, 1080, 420); if (lt < di) toaster(400, 1080, .9, g, { happy: true });
+    else { ctx.setLineDash([16, 14]); rr(260, 1030, 280, 300, 40, null, 6); ctx.setLineDash([]); txt('?', 400, 1200, 160, '#636e72', 'Anton'); }
+    popText('DISPARU 😱', 540, 500, 120, '#fff', di, lt, -.04, pi - .2);
+    if (lt > pi - .2) { ctx.fillStyle = `rgba(0,0,0,${clamp((lt - pi + .2) / .5) * .6})`; ctx.fillRect(0, 0, W, H); popText('LA VÉRITÉ...', 540, 500, 120, '#ff3838', pi - .1, lt, .03); }
+  },
+  leave(lt, d, g) {
+    kitchen(true); windowK(760, 820, lt > lw(/fenêtre/i, 'leave') - .3, true);
+    const fe = lw(/fenêtre/i, 'leave'), de = lw(/débrancher/i, 'leave');
+    if (lt < fe - .4) { stand(380, 1080, 420); toaster(380, 1080, .85, g, { angry: true, glow: true, cord: true }); for (let i = 0; i < 3; i++) bread(150 + i * 60, 1040, .2 * i, .9); }
+    else { const k = clamp((lt - fe + .4) / 1.2); stand(380, 1080, 420); toaster(lerp(380, 760, k), 1080 - Math.sin(k * Math.PI) * 400 - k * 50, .85 * (1 - k * .5), g, { shock: true, cord: lt > de - .3, cordLen: (lt - fe) * 200, run: true }); }
+    popText('😤 MARRE', 540, 500, 120, '#fff', .3, lt, -.04, fe - .4);
+    popText('SANS SE DÉBRANCHER 🔌', 540, 500, 84, '#ffeaa7', de, lt, .03);
+  },
+  dream(lt, d, g) {
+    stage(g);
+    const di = lw(/Ding/i, 'dream');
+    stand(540, 1120, 460, 'amp'); toaster(540, 1120, 1.2, g, { mic: true, sing: lt > di - .1, talk: lt > di - .1 && lt < di + .5 ? 1 : 0, happy: lt < lw(/problème/i, 'dream') });
+    popText('🎤 SON RÊVE', 540, 450, 110, '#fff', 0, lt, -.04, lw(/problème/i, 'dream'));
+    popText('UN SEUL MOT', 540, 450, 110, '#ffeaa7', lw(/problème/i, 'dream'), lt, .03, di - .1);
+    popText('« DING »', 540, 450, 150, '#ff3838', di - .05, lt, -.05);
+  },
+  show(lt, d, g) {
+    stage(g, '#e17055', '#fdcb6e');
+    const re = lw(/retournent/i, 'show'), fe = lw(/feu/i, 'show');
+    stand(540, 1080, 400, 'amp'); toaster(540, 1080, .95, g, { mic: true, sing: true, talk: mouth(g), fire: lt > fe - .2, shock: lt > fe + .3 });
+    for (let i = 0; i < 4; i++) jury(150 + i * 260, 1900, .8, lt > re + i * .15);
+    if (lt > fe - .2) { ctx.fillStyle = `rgba(255,120,30,${.15 + .1 * Math.sin(g * 20)})`; ctx.fillRect(0, 0, W, H); }
+    popText('TÉLÉ-CROCHET 📺', 540, 450, 100, '#fff', 0, lt, -.04, fe - .2);
+    popText('🔥 LE FEU AU PLATEAU', 540, 450, 96, '#ff9f1a', fe - .1, lt, .03);
+  },
+  star(lt, d, g) {
+    stage(g);
+    stand(540, 1090, 420, 'amp'); toaster(540, 1090, 1.0, g, { mic: true, sing: true, shades: true, armsUp: lt > 1.5 });
+    crowdSil(g, 1700, 14, 1);
+    const ta = lw(/tartines/i, 'star');
+    if (lt > ta - .3) for (let i = 0; i < 9; i++) { const k = ((lt - ta + .3) * .9 + H2(i)) % 1; bread(80 + H2(i + 2) * 920, 1700 - k * 1100, k * 6, .8); }
+    popText('⭐ STAR MONDIALE', 540, 450, 100, '#ffeaa7', lw(/star/i, 'star'), lt, -.04, lw(/Stades/i, 'star'));
+    popText('STADES COMPLETS 🏟️', 540, 450, 96, '#fff', lw(/Stades/i, 'star'), lt, .03, ta - .3);
+    popText('🍞 PLUIE DE TARTINES', 540, 450, 90, '#e1a95f', ta - .2, lt, -.03);
+  },
+  abo(lt, d, g) {
+    stage(g, '#00b894', '#fd79a8');
+    const z = 1 + clamp(lt / d) * .15;
+    ctx.save(); ctx.translate(540, 1300); ctx.scale(z, z); ctx.translate(-540, -1300);
+    stand(540, 1200, 600, 'amp'); toaster(540, 1200, 1.6, g, { mic: true, talk: mouth(g), angry: lt > lw(/brioche/i, 'abo') - .4, shades: lt < .3 });
+    ctx.restore();
+    crowdSil(g, 1820, 14, 1);
+    subscribe(lt - lw(/abonne/i, 'abo') + .1, 430);
+    popText('🥐 TA BRIOCHE', 540, 610, 90, '#ffeaa7', lw(/brioche/i, 'abo'), lt, .04);
+  },
+  fall(lt, d, g) {
+    const pc = lw(/courant/i, 'fall');
+    const dark = lt > pc - .1;
+    tokyo(g, dark);
+    if (!dark) { stage(g); tokyo(g); stand(540, 1090, 420, 'amp'); toaster(540, 1090, 1.0, g, { mic: true, sing: true, shades: true }); popText('🗼 TOKYO', 540, 450, 120, '#fd79a8', 0, lt, -.04); }
+    else {
+      ctx.save(); ctx.globalAlpha = .9; ell(540 + 60, 1080, 22, 26, '#fff', 0); ell(540 - 60, 1080, 22, 26, '#fff', 0); ell(540 + 64, 1086, 9, 10, '#000', 0); ell(540 - 56, 1086, 9, 10, '#000', 0); ctx.restore();
+      popText('⚡ PANNE DE COURANT', 540, 450, 90, '#fff', pc - .1, lt, .03);
+      popText('PLUS RIEN.', 540, 640, 110, '#636e72', lw(/rien/i, 'fall'), lt, 0);
+    }
+  },
+  end(lt, d, g) {
+    kitchen(); windowK(820, 700, false);
+    const re = lw(/regardé/i, 'end'), di = lw(/ding/i, 'end'), pa = lw(/parfaite/i, 'end');
+    stand(420, 1080, 420); toaster(420, 1080, .9, g, { sad: lt < re, happy: lt > di + .2, talk: lt > di - .1 && lt < di + .3 ? 1 : 0, toast: clamp((lt - di) / .2), perfect: true });
+    human(860, 1700, .85, g, TOI({ expr: lt > di ? 'happy' : 'shock' }));
+    popText('IL EST REVENU 🥹', 540, 500, 100, '#fff', .2, lt, -.04, di - .1);
+    if (lt > di - .1) popText('« DING »', 540, 500, 150, '#ff3838', di - .05, lt, -.05, pa - .1);
+    popText('TARTINE PARFAITE ✨', 540, 500, 100, '#f9ca24', pa, lt, .03);
+  },
+};
+window.THUMB = {
+  sky(g) { stage(1); },
+  bg(g) { crowdSil(1, 1750, 14, 1); for (let i = 0; i < 7; i++) bread(100 + i * 150, 700 + H2(i) * 500, i, .9); },
+  fg(g) { toaster(560, 1650, 1.55, 1, { mic: true, shades: true, armsUp: true }); },
+  burst: { x: 560, y: 1250, c1: '#fd79a8', c2: '#ffeaa7' },
+};
+</script></body></html>

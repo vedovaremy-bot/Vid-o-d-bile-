@@ -22,3 +22,4 @@
 - Engins **arrêtés** (ne marchent pas) et « Fais le test » en pause : retour aux **vidéos débiles nonsense du début** (2D, voix ElevenLabs).
 - Dernière vidéo : 59 (la chaussette gauche partie rejoindre le royaume des chaussettes perdues). Dernier appel : **like** (la chaussette) → la prochaine : abonne-toi ou rien.
 - Vidéo 60 : vidéo d'AFFILIATION (ElevenLabs, « lien en bio », badge « LIEN AFFILIÉ » à l'écran). Pas de like/abonne-toi. À refaire de temps en temps (1 sur 6-8 max), toujours avec la mention « lien affilié ».
+- Vidéo 61 : storytelling débile (le grille-pain devenu star). Dernier appel : **abonne-toi** (le grille-pain sur scène) → la prochaine : like ou rien.

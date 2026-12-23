@@ -1,0 +1,36 @@
+{
+  "title": "L'histoire vraie de ton grille-pain",
+  "format": "storytelling-debile-2d",
+  "engine": "elevenlabs",
+  "el_voice": "3Tp5mYhT9wrfnry9pzvV",
+  "tail": 0.5,
+  "segments": [
+    {"scene": "hook",  "text": "Il y a trois ans, ton *grille-pain* a disparu. Tout le monde a dit qu'il était cassé. La vérité... est bien *pire*."},
+    {"scene": "leave", "text": "Une nuit, il en a eu marre de brûler tes tartines. Il a sauté par la *fenêtre*... et il est parti. Sans même se *débrancher*."},
+    {"scene": "dream", "text": "Son rêve : devenir *chanteur*. Le problème : il ne savait dire qu'un seul mot. *Ding*."},
+    {"scene": "show",  "text": "Il passe à un télé-crochet. Les quatre jurés se retournent... parce qu'il vient de mettre le *feu* au plateau."},
+    {"scene": "star",  "text": "Il devient une *star*. Tournée mondiale. Stades complets. Les fans lui lancent des *tartines*."},
+    {"scene": "abo",   "text": "Sur scène, il hurle : abonne-toi... ou je grille ta *brioche* !"},
+    {"scene": "fall",  "text": "Mais un soir, à Tokyo... *panne de courant*. Plus de son. Plus de lumière. Plus *rien*."},
+    {"scene": "end",   "text": "Ce matin, tu l'as retrouvé dans ta cuisine. Il t'a regardé... et il a dit : *ding*. Ta tartine était *parfaite*."}
+  ],
+  "sfx": [
+    {"word": "grille-pain", "in": "hook", "type": "ding", "gain": 0.5},
+    {"word": "pire", "type": "drumroll", "dur": 1.0, "gain": 0.4},
+    {"word": "fenêtre", "type": "glass", "gain": 0.6},
+    {"word": "débrancher", "type": "zip_", "gain": 0.6},
+    {"word": "chanteur", "type": "magic", "gain": 0.5},
+    {"word": "Ding", "in": "dream", "type": "ding", "gain": 0.8},
+    {"word": "retournent", "type": "whoosh", "gain": 0.6},
+    {"word": "feu", "type": "explosion", "gain": 0.5},
+    {"word": "star", "type": "crowd", "dur": 2.5, "gain": 0.5},
+    {"word": "tartines", "in": "star", "type": "pop", "gain": 0.6},
+    {"word": "abonne-toi", "type": "pop", "gain": 0.7},
+    {"word": "brioche", "type": "crowd", "dur": 1.2, "gain": 0.5},
+    {"word": "courant", "type": "thud", "gain": 0.8},
+    {"word": "rien", "type": "sad_trombone", "gain": 0.4},
+    {"word": "regardé", "type": "creak", "gain": 0.4},
+    {"word": "ding", "in": "end", "type": "ding", "gain": 0.8},
+    {"word": "parfaite", "type": "applause", "dur": 1.5, "gain": 0.4}
+  ]
+}
